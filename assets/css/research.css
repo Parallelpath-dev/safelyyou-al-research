@@ -1,0 +1,375 @@
+/* SafelyYou research page.
+   Adapted from the Bonnie Plants research page that Michael Benjamin art
+   directed: same bands, halves, parts, rules and blocks. Two changes for
+   this client: Parallel Path brand type (Open Sans and Merriweather, per
+   the Parallel Path Design System) and Parallel Path grounds (Cadet,
+   Current, Linen). Standalone: nothing links to another page or
+   stylesheet, fonts are in the folder, no build step, no script. */
+
+/* ---------- FONTS ----------
+   Bundled so the page runs offline. Latin set only.
+   Open Font License in assets/fonts/OFL.txt. */
+@font-face { font-family: "Open Sans"; font-weight: 300 700; font-style: normal; font-display: swap;
+  src: url("../fonts/open-sans-latin-variable.woff") format("woff"); }
+@font-face { font-family: "Merriweather"; font-weight: 400; font-style: normal; font-display: swap;
+  src: url("../fonts/merriweather-latin-400-normal.woff") format("woff"); }
+@font-face { font-family: "Merriweather"; font-weight: 400; font-style: italic; font-display: swap;
+  src: url("../fonts/merriweather-latin-400-italic.woff") format("woff"); }
+@font-face { font-family: "Merriweather"; font-weight: 700; font-style: normal; font-display: swap;
+  src: url("../fonts/merriweather-latin-700-normal.woff") format("woff"); }
+
+/* ---------- TOKENS ---------- */
+:root {
+  color-scheme: light;
+
+  /* Parallel Path brand colors. */
+  --cadet:   #233D4D;  /* Dark ground, ink on light grounds */
+  --current: #3C6E71;  /* Second dark ground, accent on Linen */
+  --linen:   #F6EDE6;  /* Light ground, ink on dark grounds */
+  --spring:  #C6EB4C;  /* Accent on dark grounds only, on whole elements */
+  --coral:   #E1885E;  /* Sparingly */
+  --sand:    #D0A684;  /* Labels on dark grounds */
+  --oat:     #E6DACB;  /* Placeholder blocks and tiles on Linen */
+
+  --sans:  "Open Sans", system-ui, sans-serif;
+  --serif: "Merriweather", Georgia, serif;
+
+  /* Geometry. Two halves: labels and headlines left, content right,
+     wide things across both. */
+  --side:      clamp(1rem, 2.5vw, 3rem);
+  --cols:      minmax(0, 880fr) minmax(0, 872fr);
+  --gap:       clamp(1.5rem, 3.75vw, 4.5rem);
+  --band-pad:  clamp(4rem, 8.5vw, 10rem);
+  --part-gap:  clamp(3rem, 5.5vw, 6.5rem);
+  --stack:     clamp(1.5rem, 2.5vw, 3rem);
+  --flow:      clamp(0.75rem, 1vw, 1.25rem);
+  --inset:     clamp(1rem, 1.25vw, 1.5rem);
+  --tile-gap:  clamp(0.5rem, 0.625vw, 0.75rem);
+  --rule:      2px;
+  --rule-fine: 1px;
+}
+
+/* ---------- PAGE ---------- */
+* { box-sizing: border-box; }
+html { background: var(--linen); -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--linen);
+  color: var(--cadet);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, video { display: block; max-width: 100%; }
+
+/* ---------- BANDS AND GROUNDS ----------
+   Every section is a band on one ground. The ground sets the
+   background, the ink, the accent (--mark) and the fill behind tiles
+   and placeholders (--tile). */
+.band {
+  --bg: var(--linen);
+  --ink: var(--cadet);
+  --mark: var(--current);
+  --tile: var(--oat);
+  background: var(--bg);
+  color: var(--ink);
+}
+.band * { margin: 0; }
+.ground-linen   { --bg: var(--linen);   --ink: var(--cadet); --mark: var(--current); --tile: var(--oat); }
+.ground-coral   { --bg: var(--coral);   --ink: var(--cadet); --mark: var(--cadet);   --tile: color-mix(in srgb, var(--cadet) 12%, transparent); }
+.ground-current { --bg: var(--current); --ink: var(--linen); --mark: var(--spring);  --tile: color-mix(in srgb, var(--linen) 14%, transparent); }
+.ground-cadet   { --bg: var(--cadet);   --ink: var(--linen); --mark: var(--spring);  --tile: color-mix(in srgb, var(--linen) 12%, transparent); }
+
+.wrap { max-width: 120rem; margin: 0 auto; padding: 0 var(--side); }
+.section > .wrap { padding-top: var(--band-pad); padding-bottom: var(--band-pad); }
+
+/* ---------- TYPE ----------
+   Parallel Path type: Open Sans Light for headings and numbers,
+   Merriweather for body, subheads and quotes, Open Sans for labels. */
+.display-1, .display-2, .display-3, .display-4, .display-5, .display-6 {
+  font-family: var(--sans);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.025em;
+  overflow-wrap: break-word;
+}
+.display-1 { font-size: clamp(4.5rem, 11.25vw, 13.5rem); }
+.display-2 { font-size: clamp(2.75rem, 8.25vw, 10rem); }
+.display-3 { font-size: clamp(3rem, 6.8vw, 8.25rem); }
+.display-4 { font-size: clamp(2.25rem, 5.2vw, 6.25rem); }
+.display-5 { font-size: clamp(1.75rem, 3.4vw, 4rem); line-height: 1.05; }
+.display-6 { font-size: clamp(1.375rem, 2.1vw, 2.5rem); line-height: 1.12; letter-spacing: -0.015em; }
+.quote {
+  font-family: var(--serif);
+  font-style: italic;
+  font-weight: 400;
+  font-size: clamp(1.5rem, 2.9vw, 3.5rem);
+  line-height: 1.2;
+  letter-spacing: -0.01em;
+}
+.quote.is-large { font-size: clamp(2.125rem, 5.4vw, 6.5rem); line-height: 1.1; }
+.quotes.is-compact .quote { font-size: clamp(1.25rem, 2vw, 2.375rem); line-height: 1.3; }
+
+.display-1, .display-2, .display-3, .display-4 { margin-left: -0.04em; }
+
+.lead          { font: 400 clamp(1.25rem, 1.9vw, 2.25rem) / 1.35 var(--serif); }
+.subhead       { font: 700 clamp(1.0625rem, 1.4vw, 1.625rem) / 1.4 var(--serif); }
+.small-heading { font: 600 clamp(0.9375rem, 1.04vw, 1.25rem) / 1.34 var(--sans); }
+.body-large    { font: 400 clamp(1.125rem, 1.6vw, 1.875rem) / 1.5 var(--serif); }
+.body          { font: 400 clamp(1rem, 1.2vw, 1.4375rem) / 1.65 var(--serif); }
+.body-small    { font: 400 clamp(0.9375rem, 1.06vw, 1.25rem) / 1.6 var(--serif); }
+.label {
+  font: 600 0.75rem / 1.34 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+.muted { color: color-mix(in srgb, var(--ink) calc(var(--tone, 60) * 1%), transparent); }
+
+/* ---------- FRAME ----------
+   The Parallel Path top line as the page header, and again as the
+   footer. Three labels on a five-column grid. */
+.frame-top, .frame-foot {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  column-gap: 1rem;
+  padding: clamp(1rem, 1.56vw, 1.875rem) 0;
+}
+.frame-top > :first-child, .frame-foot > :first-child { grid-column: span 2; }
+
+/* ---------- HERO ---------- */
+.hero > .wrap { padding-bottom: var(--band-pad); }
+.hero-title { margin-top: clamp(4rem, 11vw, 13rem); }
+.hero-title span { display: block; }
+.hero-title .h1-project,
+.hero-title .h1-sub { color: color-mix(in srgb, var(--ink) 60%, transparent); }
+
+.toc {
+  margin-top: clamp(3.5rem, 8vw, 9rem);
+  margin-left: calc((100% - var(--gap)) * 880 / 1752 + var(--gap));
+}
+.toc a {
+  display: grid;
+  grid-template-columns: clamp(3rem, 6.25vw, 7.5rem) 1fr;
+  padding: clamp(0.75rem, 1.04vw, 1.25rem) 0 clamp(1.25rem, 2.2vw, 2.625rem);
+  border-top: var(--rule) solid var(--ink);
+  color: inherit;
+  text-decoration: none;
+}
+.toc a:hover, .toc a:focus-visible { color: var(--mark); }
+
+/* ---------- SECTION ---------- */
+.section-head {
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: var(--gap);
+}
+.section-title > * + * { margin-top: var(--stack); }
+.lede { max-width: 28em; }
+
+.part {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--stack) var(--gap);
+  margin-top: var(--part-gap);
+  padding-top: var(--inset);
+  border-top: var(--rule) solid var(--ink);
+}
+.part-side { grid-column: 1; }
+.part-main { grid-column: 2; }
+.part-wide { grid-column: 1 / -1; }
+.part-side, .part-main, .part-wide { min-width: 0; }
+.part-side > * + *, .part-main > * + *, .part-wide > * + * { margin-top: var(--stack); }
+.part-side > :is(h3, h4, p) + p,
+.part-main > :is(h3, h4, p) + p,
+.part-wide > :is(h3, h4, p) + p { margin-top: var(--flow); }
+.part-side p, .part-main > p { max-width: 34em; }
+
+/* A source line under a stat, chart or screenshot. */
+.source { margin-top: var(--flow); }
+
+/* ---------- ROWS ---------- */
+.row { padding: var(--inset) 0 var(--stack); }
+.row:first-child { padding-top: 0; }
+.row:last-child { padding-bottom: 0; }
+.row + .row { border-top: var(--rule-fine) solid var(--ink); }
+.row > * + * { margin-top: var(--flow); }
+.row p { max-width: 34em; }
+
+/* ---------- STAT ROW ---------- */
+.stat {
+  display: grid;
+  grid-template-columns: minmax(0, 492fr) minmax(0, 380fr);
+  column-gap: 1rem;
+  align-items: center;
+  padding: var(--inset) 0;
+}
+.stat:first-child { padding-top: 0; }
+.stat:last-child { padding-bottom: 0; }
+.stat + .stat { border-top: var(--rule-fine) solid var(--ink); }
+.stat-num { color: var(--mark); white-space: nowrap; }
+.stat .label { margin-top: 0.5rem; }
+
+.big-stat > * + * { margin-top: var(--flow); }
+.big-stat .label { margin-top: var(--stack); }
+
+/* ---------- BARS ----------
+   --w on the fill is the value's share of the scale named in the part.
+   Never scale bars to the largest one. */
+.bars {
+  display: grid;
+  grid-template-columns: fit-content(40%) minmax(0, 1fr) max-content;
+  gap: var(--flow) clamp(0.75rem, 1.25vw, 1.5rem);
+  align-items: center;
+}
+.bar { display: contents; }
+.bar-track { display: block; height: clamp(0.75rem, 1.04vw, 1.25rem); background: var(--tile); }
+.bar-fill { display: block; width: var(--w, 0%); height: 100%; background: var(--mark); }
+.bar-value { font-variant-numeric: tabular-nums; white-space: nowrap; text-align: right; }
+
+/* ---------- DATA TABLE ---------- */
+.table-wrap { overflow-x: auto; }
+.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font: 400 clamp(0.9375rem, 1.1vw, 1.3125rem) / 1.45 var(--sans);
+}
+.data-table th, .data-table td { text-align: left; vertical-align: top; }
+.data-table thead th {
+  font: 600 0.75rem / 1.34 var(--sans);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0 1.5rem 0.75rem 0;
+  border-bottom: var(--rule-fine) solid var(--ink);
+  white-space: nowrap;
+}
+.data-table tbody th { font-weight: 600; min-width: 9em; }
+.data-table tbody th, .data-table td {
+  padding: clamp(0.625rem, 0.94vw, 1.125rem) 1.5rem clamp(0.625rem, 0.94vw, 1.125rem) 0;
+  border-bottom: var(--rule-fine) solid color-mix(in srgb, var(--ink) 30%, transparent);
+}
+.data-table tbody tr:last-child > * { border-bottom: 0; }
+.data-table tr > :last-child { padding-right: 0; }
+.data-table .num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* ---------- QUOTES ---------- */
+.quote-item { padding: var(--inset) 0 var(--stack); }
+.quote-item:first-child { padding-top: 0; }
+.quote-item:last-child { padding-bottom: 0; }
+.quote-item + .quote-item { border-top: var(--rule-fine) solid var(--ink); }
+.quote-item figcaption { margin-top: var(--inset); }
+
+/* ---------- PLACEHOLDER ---------- */
+.placeholder {
+  display: block;
+  width: 100%;
+  aspect-ratio: var(--ratio, 16 / 9);
+  padding: var(--inset);
+  background: var(--fill, var(--tile));
+  color: var(--ink);
+}
+.placeholder.is-coral { --fill: var(--coral); color: var(--cadet); }
+.photo { width: 100%; aspect-ratio: var(--ratio, 16 / 9); object-fit: cover; }
+
+/* ---------- PHOTO GRID ---------- */
+.photo-grid {
+  display: grid;
+  grid-template-columns: repeat(var(--per-row, 3), minmax(0, 1fr));
+  gap: var(--tile-gap);
+}
+.photo-grid figcaption { margin-top: var(--flow); padding-bottom: var(--flow); }
+
+/* ---------- SCREENSHOT BLOCK ---------- */
+.shot { --ratio: 16 / 10; }
+.shot > img {
+  width: 100%;
+  aspect-ratio: var(--ratio);
+  object-fit: cover;
+  object-position: top;
+  outline: 1px solid color-mix(in srgb, var(--ink) 20%, transparent);
+  outline-offset: -1px;
+}
+.shot figcaption { margin-top: var(--flow); max-width: 34em; }
+.shots {
+  display: grid;
+  grid-template-columns: var(--cols);
+  gap: var(--stack) var(--gap);
+}
+.shots.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+
+/* ---------- PANEL ---------- */
+.panel { padding: clamp(1.25rem, 1.67vw, 2rem); background: var(--tile); }
+.panel > * + * { margin-top: var(--flow); }
+.panel p { max-width: 34em; }
+
+/* ---------- TILES ---------- */
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(var(--per-row, 3), minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.25vw, 1.5rem);
+}
+.tile {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: var(--stack);
+  aspect-ratio: 592 / 420;
+  padding: clamp(1.25rem, 1.67vw, 2rem);
+  background: var(--tile);
+}
+.tile > p + p { margin-top: var(--flow); }
+
+.part-side a, .part-main p a { color: inherit; text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+.part-side a:hover, .part-main p a:hover { color: var(--mark); }
+
+/* ---------- NARROW ---------- */
+@media (max-width: 1400px) and (min-width: 901px) {
+  .tiles[style*="--per-row: 3"] .tile, .tiles[style*="--per-row: 4"] .tile { aspect-ratio: auto; min-height: 14rem; }
+}
+@media (max-width: 900px) {
+  .frame-top, .frame-foot { grid-template-columns: 1fr auto; row-gap: 0.25rem; }
+  .frame-top > :first-child, .frame-foot > :first-child { grid-column: 1 / -1; }
+  .toc { margin-left: 0; }
+  .section-head, .part { grid-template-columns: minmax(0, 1fr); }
+  .section-num { margin-bottom: 0.1em; }
+  .part-side, .part-main, .part-wide { grid-column: 1; }
+  .bars { grid-template-columns: minmax(0, 1fr) max-content; row-gap: 0.5rem; }
+  .bar-label { grid-column: 1 / -1; }
+  .bar-label:not(:first-child) { margin-top: 0.75rem; }
+  .photo-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .shots, .shots.is-three { grid-template-columns: minmax(0, 1fr); }
+  .tiles { grid-template-columns: minmax(0, 1fr); }
+  .tile { aspect-ratio: auto; min-height: 11rem; }
+}
+
+/* ---------- PRINT ---------- */
+@page { margin: 14mm; }
+@media print {
+  html, body { background: #fff; }
+  .band, .ground-linen, .ground-current, .ground-cadet, .ground-coral {
+    --bg: #fff; --ink: #000; --mark: #000; --tile: transparent;
+  }
+  .section > .wrap, .hero > .wrap { padding: 0 0 28pt; }
+  .wrap { max-width: none; padding-left: 0; padding-right: 0; }
+  .frame-top { border-bottom: 1.5pt solid #000; padding: 0 0 8pt; }
+  .frame-foot { border-top: 1.5pt solid #000; padding: 8pt 0 0; }
+  .hero-title { margin-top: 36pt; }
+  .toc { margin-top: 36pt; margin-left: 0; }
+  .toc a { padding: 6pt 0 10pt; border-top-width: 1pt; }
+  .section-head, .part { display: block; }
+  .section-num { margin-bottom: 0.1em; }
+  .part { margin-top: 24pt; padding-top: 0; border-top: 0; }
+  .part > * + * { margin-top: 14pt; }
+  .part > :first-child { padding-top: 8pt; border-top: 1.5pt solid #000; }
+  .placeholder, .placeholder.is-coral, .tile, .panel, .bar-track {
+    background: none; color: #000; outline: 0.75pt solid #000; outline-offset: -0.75pt;
+  }
+  .bar-fill { background: #000; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .photo, .shot > img { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .muted { color: #000; }
+  .table-wrap { overflow: visible; }
+  .section-head, .part-side { break-after: avoid; }
+  h1, h2, h3, h4 { break-after: avoid; }
+  .section-head, .row, .stat, .big-stat, .quote-item, .panel, .tile,
+  .shot, .placeholder, .photo, .photo-grid > *, .bar-track,
+  .data-table tr, .toc a { break-inside: avoid; }
+}
