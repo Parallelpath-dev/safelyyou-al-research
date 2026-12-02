@@ -409,3 +409,39 @@ img, video { display: block; max-width: 100%; }
 .lens-where a:hover, .lens-where a:focus-visible { color: var(--ink); }
 @media (max-width: 900px) { .lens { grid-template-columns: minmax(0, 1fr); } }
 @media print { .lens { break-inside: avoid; display: block; } .lens-where a { color: #000; } }
+
+/* ---------- THE GAP ----------
+   Two halves facing each other: demand on one side, adoption on the
+   other. The rule between them is the gap the headline names. */
+.gap {
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: var(--gap);
+}
+.gap-side + .gap-side { border-left: var(--rule) solid var(--ink); padding-left: var(--gap); margin-left: calc(var(--gap) * -1); }
+.gap-label { padding-bottom: var(--inset); color: var(--mark); }
+.facts { list-style: none; padding: 0; }
+.facts li { display: grid; grid-template-columns: minmax(0, 1fr); row-gap: 0.35rem; padding: var(--inset) 0; border-top: var(--rule-fine) solid color-mix(in srgb, var(--ink) 30%, transparent); }
+.fact-num { font: 300 clamp(1.75rem, 3.2vw, 3.75rem) / 1.05 var(--sans); letter-spacing: -0.02em; color: var(--mark); }
+.fact-text { font: 400 clamp(0.9375rem, 1.06vw, 1.25rem) / 1.55 var(--serif); max-width: 30em; }
+.facts.is-compact .fact-num { font-size: clamp(1.375rem, 2.1vw, 2.5rem); }
+.lens.is-stacked { grid-template-columns: minmax(0, 1fr); }
+@media (max-width: 900px) {
+  .gap { grid-template-columns: minmax(0, 1fr); row-gap: var(--stack); }
+  .gap-side + .gap-side { border-left: 0; padding-left: 0; margin-left: 0; border-top: var(--rule) solid var(--ink); padding-top: var(--inset); }
+}
+@media print { .facts li { break-inside: avoid; } .gap { display: block; } .gap-side + .gap-side { border-left: 0; padding-left: 0; margin-left: 0; } }
+
+/* ---------- PRESSURES ----------
+   One row per pressure: name on the left, its three numbers across. */
+.pressure { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); column-gap: var(--gap); padding: var(--inset) 0 var(--stack); border-top: var(--rule) solid var(--ink); }
+.pressure-name { color: var(--ink); }
+.facts.is-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: var(--gap); }
+.facts.is-row li:first-child { padding-top: 0; }
+.facts.is-row li { border-top: 0; padding-top: 0; align-content: start; }
+@media (max-width: 900px) {
+  .pressure { grid-template-columns: minmax(0, 1fr); row-gap: var(--inset); }
+  .facts.is-row { grid-template-columns: minmax(0, 1fr); }
+  .facts.is-row li { border-top: var(--rule-fine) solid color-mix(in srgb, var(--ink) 30%, transparent); padding-top: var(--inset); }
+}
+@media print { .pressure { break-inside: avoid; } }
