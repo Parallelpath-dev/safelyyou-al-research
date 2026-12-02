@@ -454,3 +454,22 @@ img, video { display: block; max-width: 100%; }
   .facts.is-row li { border-top: var(--rule-fine) solid color-mix(in srgb, var(--ink) 30%, transparent); padding-top: var(--inset); }
 }
 @media print { .pressure { break-inside: avoid; } }
+
+/* ---------- TRACK ----------
+   The adoption track in 03. One line, four stops, in order. The stop
+   fall detection sits on is the only Spring element in the section. */
+.track { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); column-gap: var(--gap); position: relative; }
+.track::before { content: ""; position: absolute; left: 0; right: 0; top: 7px; border-top: var(--rule) solid color-mix(in srgb, var(--ink) 35%, transparent); }
+.stage { position: relative; padding-top: calc(var(--stack) + 14px); display: grid; align-content: start; row-gap: var(--flow); }
+.stage::before { content: ""; position: absolute; top: 0; left: 0; width: 16px; height: 16px; border-radius: 50%; background: var(--bg); border: var(--rule) solid var(--ink); box-sizing: border-box; }
+.stage-step { color: var(--sand); }
+.stage-name { max-width: 14em; }
+.stage.is-now::before { top: -6px; width: 28px; height: 28px; background: var(--spring); border-color: var(--spring); }
+.stage.is-now .stage-step, .stage.is-now .stage-name { color: var(--spring); }
+@media (max-width: 900px) {
+  .track { grid-template-columns: minmax(0, 1fr); row-gap: var(--stack); }
+  .track::before { left: 7px; right: auto; top: 0; bottom: 0; border-top: 0; border-left: var(--rule) solid color-mix(in srgb, var(--ink) 35%, transparent); }
+  .stage { padding-top: 0; padding-left: calc(16px + var(--inset)); }
+  .stage.is-now::before { top: -6px; left: -6px; }
+}
+@media print { .stage.is-now::before { background: #000; border-color: #000; } .stage-step { color: #000; } }
