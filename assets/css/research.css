@@ -382,3 +382,30 @@ img, video { display: block; max-width: 100%; }
 .tile .map path { fill: var(--mark); fill-opacity: 0.85; }
 .tile.is-map p:last-child { margin-top: auto; }
 @media print { .tile .map path { fill: #000; } }
+
+/* ---------- LENSES ----------
+   The Overview: the research grouped by whose view it gives, with the
+   real sources named. The run of names is the evidence of the work. */
+.lens {
+  display: grid;
+  grid-template-columns: var(--cols);
+  column-gap: var(--gap);
+  row-gap: var(--flow);
+  padding: var(--inset) 0 var(--stack);
+}
+.lens:first-child { padding-top: 0; }
+.lens + .lens { border-top: var(--rule-fine) solid var(--ink); }
+.lens-head > * + * { margin-top: var(--flow); }
+.lens-head p { max-width: 28em; color: color-mix(in srgb, var(--ink) 80%, transparent); }
+.sources {
+  list-style: none; padding: 0;
+  font: 300 clamp(1.375rem, 2.1vw, 2.5rem) / 1.3 var(--sans);
+  letter-spacing: -0.015em;
+}
+.sources li { display: inline; white-space: nowrap; }
+.sources li:not(:last-child)::after { content: " /"; padding-right: 0.35em; color: color-mix(in srgb, var(--ink) 40%, transparent); }
+.lens-where { margin-top: var(--stack); color: color-mix(in srgb, var(--ink) 70%, transparent); }
+.lens-where a { color: var(--mark); text-decoration: none; margin-left: 0.4em; border-bottom: 1px solid currentColor; }
+.lens-where a:hover, .lens-where a:focus-visible { color: var(--ink); }
+@media (max-width: 900px) { .lens { grid-template-columns: minmax(0, 1fr); } }
+@media print { .lens { break-inside: avoid; display: block; } .lens-where a { color: #000; } }
