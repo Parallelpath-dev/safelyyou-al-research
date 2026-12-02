@@ -373,3 +373,12 @@ img, video { display: block; max-width: 100%; }
   .shot, .placeholder, .photo, .photo-grid > *, .bar-track,
   .data-table tr, .toc a { break-inside: avoid; }
 }
+
+/* ---------- MAP TILE ----------
+   A country outline at the top of a tile, as it would sit on a map.
+   Outlines: Natural Earth via world-atlas (public domain / ISC). */
+.tile.is-map { justify-content: flex-start; aspect-ratio: auto; }
+.tile .map { display: block; height: clamp(7rem, 11vw, 12rem); width: auto; max-width: 100%; margin-bottom: var(--inset); }
+.tile .map path { fill: var(--mark); fill-opacity: 0.85; }
+.tile.is-map p:last-child { margin-top: auto; }
+@media print { .tile .map path { fill: #000; } }
