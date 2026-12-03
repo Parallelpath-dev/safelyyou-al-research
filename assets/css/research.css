@@ -488,3 +488,12 @@ img, video { display: block; max-width: 100%; }
 .ad-shot img { width: 100%; height: auto; border: var(--rule-fine) solid color-mix(in srgb, var(--ink) 20%, transparent); }
 .ad-shot, .ad-shot img { aspect-ratio: auto; }
 .ad-shot img { object-fit: contain; position: static; }
+
+/* Trio table: three short bars per company. */
+.trio th:not(:first-child), .trio td { width: 26%; }
+.mini-bar { display: grid; grid-template-columns: minmax(0, 1fr) 3.25em; align-items: center; column-gap: 0.75rem; }
+.mini-val { text-align: right; font-variant-numeric: tabular-nums; }
+@media (max-width: 600px) { .mini-bar { grid-template-columns: minmax(0, 1fr); row-gap: 0.25rem; } .mini-val { text-align: left; } }
+.trio { table-layout: fixed; }
+.trio th:first-child { width: 22%; }
+.trio tr > td:last-child { padding-right: 1.5rem; } .trio tr > th:last-child { padding-right: 1.5rem; }
