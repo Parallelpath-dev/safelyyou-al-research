@@ -473,3 +473,18 @@ img, video { display: block; max-width: 100%; }
   .stage.is-now::before { top: -6px; left: -6px; }
 }
 @media print { .stage.is-now::before { background: #000; border-color: #000; } .stage-step { color: #000; } }
+
+/* ---------- AI QUOTES ----------
+   A line from an AI answer, quoted as it came back. Italic because it
+   is a quote. */
+.ai-quote { margin: 0; }
+.ai-quote-text { margin: var(--flow) 0 0; font: italic 400 clamp(1.125rem, 1.5vw, 1.75rem) / 1.45 var(--serif); max-width: 32em; }
+.bars-group { margin: var(--stack) 0 var(--flow); }
+.small-heading + .bars-group { margin-top: var(--inset); }
+
+/* Search part: the stat sits under the bars; the ad screenshot keeps its own white frame. */
+.search-stats { margin-top: var(--stack); }
+.ad-shot { margin: 0; max-width: 34rem; }
+.ad-shot img { width: 100%; height: auto; border: var(--rule-fine) solid color-mix(in srgb, var(--ink) 20%, transparent); }
+.ad-shot, .ad-shot img { aspect-ratio: auto; }
+.ad-shot img { object-fit: contain; position: static; }
