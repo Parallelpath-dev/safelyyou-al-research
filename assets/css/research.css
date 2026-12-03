@@ -516,3 +516,10 @@ img, video { display: block; max-width: 100%; }
   .vocab-side:first-child { padding-right: 0; }
   .vocab-side + .vocab-side { border-left: 0; padding-left: 0; }
 }
+
+/* ---------- NIGHT ----------
+   The hero and footer: a near-black made from Cadet, so the page opens
+   and closes darker than any section, the way Bonnie's does. */
+:root { --night: #13222B; }
+.ground-night { --bg: var(--night); --ink: var(--linen); --mark: var(--spring); --tile: color-mix(in srgb, var(--linen) 10%, transparent); }
+.work-stats .stat-num { font-weight: 300; }
