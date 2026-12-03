@@ -497,3 +497,22 @@ img, video { display: block; max-width: 100%; }
 .trio { table-layout: fixed; }
 .trio th:first-child { width: 22%; }
 .trio tr > td:last-child { padding-right: 1.5rem; } .trio tr > th:last-child { padding-right: 1.5rem; }
+
+/* ---------- VOCAB ----------
+   Two buyers' words facing each other across a rule, like the gap in 02.
+   Rules stop short of the divider on both sides. */
+.vocab { display: grid; grid-template-columns: var(--cols); }
+.vocab-side:first-child { padding-right: var(--gap); }
+.vocab-side + .vocab-side { border-left: var(--rule) solid var(--ink); padding-left: var(--gap); }
+.vocab-label { color: var(--mark); padding-bottom: var(--inset); border-bottom: var(--rule-fine) solid color-mix(in srgb, var(--ink) 40%, transparent); }
+.vocab-words { list-style: none; padding: var(--inset) 0 0; display: flex; flex-wrap: wrap; gap: 0.35em 1.1em; font-weight: 300; }
+.vocab-words li { white-space: nowrap; }
+.quotes .quote-item .ai-quote-text { margin-top: 0; }
+.quotes .quote-item figcaption { margin-top: 0.75rem; }
+.vocab-quotes { margin-top: var(--stack); }
+.profile + .profile { margin-top: var(--part-gap); }
+@media (max-width: 900px) {
+  .vocab { grid-template-columns: minmax(0, 1fr); row-gap: var(--stack); }
+  .vocab-side:first-child { padding-right: 0; }
+  .vocab-side + .vocab-side { border-left: 0; padding-left: 0; }
+}
