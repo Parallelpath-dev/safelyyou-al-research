@@ -522,14 +522,16 @@ a.jx-link > .fs-ph { flex: 1; }
 .jx-cover-note { display: block; margin-top: calc(48 * var(--u)); font-size: calc(32 * var(--u)); line-height: 1.3; letter-spacing: -0.005em; font-weight: 400; color: var(--paper-soft); }
 @media screen and (max-width: 820px) { .jx-cover-note { font-size: 15px; margin-top: 18px; } }
 
-/* A competitor logo in place of a row label, set in black like
-   Michael's logo tiles. */
-.fs-row.jx-center { align-items: center; }
-.jx-rowlogo { display: block; width: calc(var(--w) * var(--u)); height: auto; filter: brightness(0); }
-:root[data-theme="dark"] .jx-rowlogo, :root[data-theme="dark"] .jx-rowteton img { filter: brightness(0) invert(1); }
-.jx-rowteton { display: inline-flex; align-items: center; gap: calc(10 * var(--u)); font-weight: 600; letter-spacing: -0.02em; }
-.jx-rowteton img { width: calc(28 * var(--u)); filter: brightness(0); }
-@media screen and (max-width: 820px) { .jx-rowlogo { width: calc(var(--w) * 0.5px); } .jx-rowteton img { width: 16px; } }
+/* Steps that appear one after another, on screen only. */
+.fs-deck.is-live .fs-slide.is-on .jx-reveal.jx-d1 { animation-delay: 1s; }
+.fs-deck.is-live .fs-slide.is-on .jx-reveal.jx-d2 { animation-delay: 2s; }
+.fs-deck.is-live .fs-slide.is-on .jx-reveal.jx-d3 { animation-delay: 3s; }
+.fs-deck.is-live .fs-slide.is-on .jx-reveal.jx-d4 { animation-delay: 4s; }
+.jx-inline { display: inline-block; }
+
+/* The line under a way-in title. Held to two lines' height so the
+   trigger list starts at the same place on every way-in slide. */
+.jx-lead { max-width: calc(1320 * var(--u)); min-height: calc(80 * var(--u)); }
 
 /* A source line under a stat. */
 .jx-src { font-family: var(--ui); font-size: calc(18 * var(--u)); line-height: 1.4; color: var(--ink-soft); }
@@ -789,9 +791,9 @@ a.jx-link > .fs-ph { flex: 1; }
       <div class="fs-foot">
         <h3 class="fs-sub">How each one describes itself</h3>
         <div class="fs-rows wide">
-          <div class="fs-row jx-center"><div class="fs-lab"><img class="jx-rowlogo" src="_assets/logo-sage.svg" alt="Sage" style="--w: 120"></div><p class="fs-text">&ldquo;The modern nurse call and fall management platform&rdquo;</p></div>
-          <div class="fs-row jx-center"><div class="fs-lab"><img class="jx-rowlogo" src="_assets/logo-inspiren.svg" alt="Inspiren" style="--w: 160"></div><p class="fs-text">&ldquo;The unified ecosystem for senior living&rdquo;</p></div>
-          <div class="fs-row jx-center"><div class="fs-lab"><span class="jx-rowteton" role="img" aria-label="Teton"><img src="_assets/logo-teton-icon.svg" alt=""><span>Teton</span></span></div><p class="fs-text">&ldquo;Harnessing the power of AI&rdquo;</p></div>
+          <div class="fs-row"><div class="fs-lab">Sage</div><p class="fs-text">&ldquo;The modern nurse call and fall management platform&rdquo;</p></div>
+          <div class="fs-row"><div class="fs-lab">Inspiren</div><p class="fs-text">&ldquo;The unified ecosystem for senior living&rdquo;</p></div>
+          <div class="fs-row"><div class="fs-lab">Teton</div><p class="fs-text">&ldquo;Harnessing the power of AI&rdquo;</p></div>
         </div>
       </div>
     </div>
@@ -823,27 +825,37 @@ a.jx-link > .fs-ph { flex: 1; }
     </div>
   </section>
 
-  <!-- 15 Audience, Senior living executives -->
+  <!-- 15 Audience, Senior living executives. No slide name; the large
+       line is the title. "They answer to" builds one item at a time and
+       stays. -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Senior living executives">
     <div class="fs-body">
-      <h2 class="fs-name">Audience <span>Senior living executives</span></h2>
       <p class="fs-display wide">Senior living executives come first.</p>
-      <p class="fs-text mt-m fs-measure">The CEO, COO and VP of Clinical at companies with 60 or more assisted living beds. They answer to their capital partners, their board and their liability insurers.</p>
+      <p class="fs-text mt-m jx-lead">The CEO, COO and VP of Clinical at communities with 60+ assisted living beds.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d1">They answer to</h3>
+        <ul class="fs-list lg">
+          <li class="jx-reveal jx-d1">Capital partners</li>
+          <li class="jx-reveal jx-d2">Their board</li>
+          <li class="jx-reveal jx-d3">Liability insurers</li>
+        </ul>
+      </div>
     </div>
   </section>
 
-  <!-- 16 Audience, Our way in: liability. Triggers appear a moment later. -->
+  <!-- 16 Audience, Our way in: liability. Title, then "liability," then
+       each trigger. The trigger block sits at the same height on every
+       way-in slide. -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: liability">
     <div class="fs-body">
-      <h2 class="fs-name">Audience <span>Our way in: liability</span></h2>
-      <p class="fs-display wide">Catch decline before it turns into a fall or a claim.</p>
-      <p class="fs-text mt-m fs-measure">When a fall does happen, the community has a clear record of what happened and a clinician&rsquo;s guidance on what to change.</p>
-      <div class="fs-foot jx-reveal">
-        <h3 class="fs-sub">What starts the conversation</h3>
+      <p class="fs-display wide">Our way in: <span class="jx-inline jx-reveal jx-d1">liability</span></p>
+      <p class="fs-text mt-m jx-lead jx-reveal jx-d1">Catch decline before it turns into a fall or a claim. When a fall does happen, the community has a clear record of what happened and a clinician&rsquo;s guidance on what to change.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d2">What starts the conversation</h3>
         <ul class="fs-list">
-          <li>A serious fall where the warning signs were there in hindsight</li>
-          <li>A family asks how the team missed their loved one&rsquo;s decline</li>
-          <li>A claim, or a citation for poor monitoring and documentation</li>
+          <li class="jx-reveal jx-d2">A serious fall where the warning signs were there in hindsight</li>
+          <li class="jx-reveal jx-d3">A family asks how the team missed their loved one&rsquo;s decline</li>
+          <li class="jx-reveal jx-d4">A claim, or a citation for poor monitoring and documentation</li>
         </ul>
       </div>
     </div>
@@ -852,14 +864,13 @@ a.jx-link > .fs-ph { flex: 1; }
   <!-- 17 Audience, Our way in: NOI -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: NOI">
     <div class="fs-body">
-      <h2 class="fs-name">Audience <span>Our way in: NOI</span></h2>
-      <p class="fs-display wide">Healthier residents stay longer.</p>
-      <p class="fs-text mt-m fs-measure">Longer stays mean fewer move-outs and better margins.</p>
-      <div class="fs-foot jx-reveal">
-        <h3 class="fs-sub">What starts the conversation</h3>
+      <p class="fs-display wide">Our way in: <span class="jx-inline jx-reveal jx-d1">NOI</span></p>
+      <p class="fs-text mt-m jx-lead jx-reveal jx-d1">Healthier residents stay longer. Longer stays mean fewer move-outs and better margins.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d2">What starts the conversation</h3>
         <ul class="fs-list">
-          <li>The board or a capital partner asks about slipping NOI</li>
-          <li>Annual planning, an eCall system at end of life or a new community opening</li>
+          <li class="jx-reveal jx-d2">The board or a capital partner asks about slipping NOI</li>
+          <li class="jx-reveal jx-d3">Annual planning, an eCall system at end of life or a new community opening</li>
         </ul>
       </div>
     </div>
@@ -868,71 +879,76 @@ a.jx-link > .fs-ph { flex: 1; }
   <!-- 18 Audience, Our way in: pricing -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: pricing">
     <div class="fs-body">
-      <h2 class="fs-name">Audience <span>Our way in: pricing</span></h2>
-      <p class="fs-display wide">Know the care each resident gets, and charge for it.</p>
-      <p class="fs-text mt-m fs-measure">A record of when and where care happens helps communities set the right level of care.</p>
-      <div class="fs-foot jx-reveal">
-        <h3 class="fs-sub">What starts the conversation</h3>
+      <p class="fs-display wide">Our way in: <span class="jx-inline jx-reveal jx-d1">pricing</span></p>
+      <p class="fs-text mt-m jx-lead jx-reveal jx-d1">Know the care each resident gets, and charge for it. A record of when and where care happens helps communities set the right level of care.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d2">What starts the conversation</h3>
         <ul class="fs-list">
-          <li>The board or a capital partner asks about rising resident needs</li>
-          <li>Annual planning, an eCall system at end of life or a new community opening</li>
+          <li class="jx-reveal jx-d2">The board or a capital partner asks about rising resident needs</li>
+          <li class="jx-reveal jx-d3">Annual planning, an eCall system at end of life or a new community opening</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 19 Audience, What blocks us. Privacy wording to confirm with
-       SafelyYou legal before anything is specific. -->
+  <!-- 19 Audience, What blocks us. Each blocker appears in turn. Privacy
+       wording to confirm with SafelyYou legal. -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, What blocks us">
     <div class="fs-body">
-      <h2 class="fs-name">Audience <span>What blocks us</span></h2>
-      <p class="fs-display wide">Privacy, ROI and integration come up before price does.</p>
-      <div class="fs-foot">
+      <p class="fs-display wide">What blocks us</p>
+      <div class="mt-l">
         <h3 class="fs-sub">How we answer each one</h3>
         <div class="fs-rows wide">
-          <div class="fs-row"><div class="fs-lab">Privacy</div><p class="fs-text">Show what&rsquo;s built in and on by default, in wording SafelyYou legal confirms</p></div>
-          <div class="fs-row"><div class="fs-lab">Unclear ROI</div><p class="fs-text">Make the case in their terms: labor hours, level of care, move-outs avoided</p></div>
-          <div class="fs-row"><div class="fs-lab">Integration</div><p class="fs-text">Show it working with the eCall and EHR systems they already run</p></div>
+          <div class="fs-row jx-reveal jx-d1"><div class="fs-lab">Privacy</div><p class="fs-text">Show what&rsquo;s built in and on by default, in wording SafelyYou legal confirms</p></div>
+          <div class="fs-row jx-reveal jx-d2"><div class="fs-lab">Unclear ROI</div><p class="fs-text">Make the case in their terms: labor hours, level of care, move-outs avoided</p></div>
+          <div class="fs-row jx-reveal jx-d3"><div class="fs-lab">Integration</div><p class="fs-text">Show it working with the eCall and EHR systems they already run</p></div>
         </div>
       </div>
     </div>
   </section>
 
-  <!-- 20 Audience, Capital partners -->
+  <!-- 20 Audience, Capital partners. Built like the senior living
+       executives slide. -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Capital partners">
     <div class="fs-body">
-      <h2 class="fs-name">Audience <span>Capital partners</span></h2>
-      <p class="fs-display wide">Capital partners come second, but they shape what gets bought.</p>
-      <p class="fs-text mt-m fs-measure">Asset managers at REITs and private equity firms. They don&rsquo;t run procurement, but they shape what their companies prioritize. They answer to investment committees and to shareholders or fund investors.</p>
+      <p class="fs-display wide">Capital partners come second.</p>
+      <p class="fs-text mt-m jx-lead">Asset managers at REITs and private equity firms. They don&rsquo;t run procurement, but they shape what their companies prioritize.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d1">They answer to</h3>
+        <ul class="fs-list lg">
+          <li class="jx-reveal jx-d1">Investment committees</li>
+          <li class="jx-reveal jx-d2">Shareholders</li>
+          <li class="jx-reveal jx-d3">Fund investors</li>
+        </ul>
+      </div>
     </div>
   </section>
 
   <!-- 21 Audience, Our way in: NOI and risk -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: NOI and risk">
     <div class="fs-body">
-      <h2 class="fs-name">Audience <span>Our way in: NOI and risk</span></h2>
-      <p class="fs-display wide">Build the bridge from falls to NOI in their terms.</p>
-      <p class="fs-text mt-m fs-measure">Labor hours, level-of-care capture, move-outs avoided and length of stay, across the portfolio.</p>
-      <div class="fs-foot jx-reveal">
-        <h3 class="fs-sub">What starts the conversation</h3>
+      <p class="fs-display wide">Our way in: <span class="jx-inline jx-reveal jx-d1">NOI and risk</span></p>
+      <p class="fs-text mt-m jx-lead jx-reveal jx-d1">Labor hours, level-of-care capture, move-outs avoided and length of stay, across the portfolio.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d2">What starts the conversation</h3>
         <ul class="fs-list">
-          <li>A quarter where occupancy or margin falls short</li>
-          <li>A rival owner reports gains from senior living technology</li>
-          <li>A large fall claim at one of their companies</li>
+          <li class="jx-reveal jx-d2">A quarter where occupancy or margin falls short</li>
+          <li class="jx-reveal jx-d3">A rival owner reports gains from senior living technology</li>
+          <li class="jx-reveal jx-d4">A large fall claim at one of their companies</li>
         </ul>
       </div>
     </div>
   </section>
 
-  <!-- 22 Audience, What blocks capital partners -->
+  <!-- 22 Audience, What blocks capital partners. Each blocker appears in
+       turn. -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, What blocks capital partners">
     <div class="fs-body">
-      <h2 class="fs-name">Audience <span>What blocks capital partners</span></h2>
-      <p class="fs-display wide">They want proof of return and one answer for the whole portfolio.</p>
-      <div class="fs-foot">
+      <p class="fs-display wide">What blocks capital partners</p>
+      <div class="mt-l">
         <div class="fs-rows wide">
-          <div class="fs-row"><div class="fs-lab">Unclear ROI</div><p class="fs-text">High upfront cost with no clear payback. Any figure goes through SafelyYou legal first.</p></div>
-          <div class="fs-row"><div class="fs-lab">One solution</div><p class="fs-text">A pull toward a single integrated vendor for everything</p></div>
+          <div class="fs-row jx-reveal jx-d1"><div class="fs-lab">Unclear ROI</div><p class="fs-text">High upfront cost with no clear payback. Any figure goes through SafelyYou legal first.</p></div>
+          <div class="fs-row jx-reveal jx-d2"><div class="fs-lab">One solution</div><p class="fs-text">A pull toward a single integrated vendor for everything</p></div>
         </div>
       </div>
     </div>
