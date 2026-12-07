@@ -518,10 +518,9 @@ body { padding: 12px; font-family: var(--ui); }
 a.jx-link { color: inherit; text-decoration: none; display: flex; }
 a.jx-link > .fs-ph { flex: 1; }
 
-/* The cover title runs longer than Michael's, so it steps down to fit.
-   Applied with a jx class on his h1 and listed in JACKSON'S CHANGES. */
-.fs-cover-title.jx-cover-long { font-size: calc(88 * var(--u)); line-height: 1.1; }
-@media screen and (max-width: 820px) { .fs-cover-title.jx-cover-long { font-size: 28px; } }
+/* A small line under the cover title. */
+.jx-cover-note { display: block; margin-top: calc(48 * var(--u)); font-size: calc(32 * var(--u)); line-height: 1.3; letter-spacing: -0.005em; font-weight: 400; color: var(--paper-soft); }
+@media screen and (max-width: 820px) { .jx-cover-note { font-size: 15px; margin-top: 18px; } }
 
 /* A source line under a stat. */
 .jx-src { font-family: var(--ui); font-size: calc(18 * var(--u)); line-height: 1.4; color: var(--ink-soft); }
@@ -606,24 +605,25 @@ a.jx-link > .fs-ph { flex: 1; }
      the piece at the left, and the piece's copy points in its box. -->
 <main class="fs-deck" data-fs-deck>
   <!-- JACKSON'S CHANGES
-       Cover title: "SafelyYou" / "Assisted living go-to-market strategy" / "Findings and recommendations, December 2026"
-       Cover title class: jx-cover-long added to the h1, so the longer title steps down to 88
+       Cover title: "SafelyYou" / "Assisted living go-to-market strategy"
+       Cover: a small line under the title, "Findings and recommendations, December 2026" (span.jx-cover-note in the h1)
   -->
 
   <!-- 1 Cover -->
   <section class="fs-slide fs-cover" data-cover aria-label="Cover">
     <div class="fs-body">
       <svg class="pp-logo" role="img" aria-label="Parallel Path"><use href="#pp-logo"></use></svg>
-      <h1 class="fs-cover-title jx-cover-long">SafelyYou<span class="h1-project">Assisted living go-to-market strategy</span><span class="h1-sub">Findings and recommendations, December&nbsp;2026</span></h1>
+      <h1 class="fs-cover-title">SafelyYou<span class="h1-project">Assisted living go-to-market strategy</span><span class="jx-cover-note">Findings and recommendations, December&nbsp;2026</span></h1>
     </div>
   </section>
 
-  <!-- 2 What you asked for. Opens Jackson's findings. -->
+  <!-- 2 What you asked for. Opens Jackson's findings. The slide name
+       and the large line are flipped on purpose (Jackson, Dec 7). -->
   <section class="fs-slide" data-by="jackson" aria-label="What you asked for">
     <div class="fs-body">
-      <h2 class="fs-name">What you asked for</h2>
-      <p class="fs-display wide">A way into assisted living, and one campaign idea to lead it.</p>
-      <div class="fs-foot">
+      <h2 class="fs-name">Our way into assisted living</h2>
+      <p class="fs-display wide">What you asked for</p>
+      <div class="mt-l">
         <h3 class="fs-sub">Where each part lives in this deck</h3>
         <div class="fs-rows wide">
           <div class="fs-row"><div class="fs-lab">Market deep dive</div><p class="fs-text">The market</p></div>
@@ -635,38 +635,42 @@ a.jx-link > .fs-ph { flex: 1; }
     </div>
   </section>
 
-  <!-- 3 What we heard. Placeholder until the stakeholder insights are
-       written. Source: Discovery Insights doc. -->
+  <!-- 3 What we heard. Name and large line flipped (Jackson, Dec 7).
+       Insights from the V3 strategy doc. The kickoff line reports what
+       SafelyYou told us; it is not a claim we make. Search volume is
+       from Ahrefs and Semrush (the strategy doc cites "Claude"). -->
   <section class="fs-slide" data-by="jackson" aria-label="What we heard">
     <div class="fs-body">
-      <h2 class="fs-name">What we heard</h2>
-      <p class="fs-display wide">Placeholder: the one thing we heard most.</p>
-      <div class="fs-foot">
-        <h3 class="fs-sub">Where it came from</h3>
+      <h2 class="fs-name">Where we started</h2>
+      <p class="fs-display wide">What we heard</p>
+      <div class="mt-l">
         <div class="fs-rows wide">
-          <div class="fs-row"><div class="fs-lab">Kickoff</div><p class="fs-text soft">Insight to come</p></div>
-          <div class="fs-row"><div class="fs-lab">Stakeholder interviews</div><p class="fs-text soft">Insight to come</p></div>
-          <div class="fs-row"><div class="fs-lab">Market research</div><p class="fs-text soft">Insight to come</p></div>
+          <div class="fs-row"><div class="fs-lab">Kickoff</div><p class="fs-text">SafelyYou sees itself as the category creator, with the most accurate fall detection on the market.</p></div>
+          <div class="fs-row"><div class="fs-lab">Stakeholder interviews</div><p class="fs-text">With occupancy high and steady, communities are free to set new priorities. Sarah Morgenstein put building community and healthspan at the top.</p></div>
+          <div class="fs-row"><div class="fs-lab">Market research</div><p class="fs-text">Searches for terms like &ldquo;senior living technology&rdquo; top out at a few hundred a month. Still, half of healthcare operators search for help with their projects.</p></div>
         </div>
+        <p class="jx-src mt-s">Sources: kickoff, Oct 27, 2026; stakeholder interviews; Ahrefs and Semrush; WTWH Media</p>
       </div>
     </div>
   </section>
 
   <!-- 4 The short version. Five recommendations and one creative
-       concept. Doubles as the pre-read. Tactic names match Michael's
-       Go-to-market recommendations slide. -->
+       concept, set apart so the concept doesn't read as a sixth tactic.
+       Tactic names match Michael's Go-to-market recommendations slide. -->
   <section class="fs-slide" data-by="jackson" aria-label="The short version">
     <div class="fs-body">
-      <h2 class="fs-name">The short version</h2>
-      <div class="fs-lines noted tight">
-        <div class="fs-line"><span class="fs-n">1</span><p>Take back search.</p><div class="fs-text">Win the few searches and AI answers that buyers do run</div></div>
+      <h2 class="fs-name">Where we landed</h2>
+      <h3 class="fs-sub">Five recommendations</h3>
+      <div class="fs-lines noted sm tight">
+        <div class="fs-line"><span class="fs-n">1</span><p>Take back search.</p><div class="fs-text">Win the searches and AI answers buyers do run</div></div>
         <div class="fs-line"><span class="fs-n">2</span><p>Partner with a trade association.</p><div class="fs-text">Earn trust through the groups buyers trust most</div></div>
         <div class="fs-line"><span class="fs-n">3</span><p>Build a campaign around our clinicians.</p><div class="fs-text">Lead with the people behind the technology</div></div>
         <div class="fs-line"><span class="fs-n">4</span><p>Demonstrate value with an NOI calculator.</p><div class="fs-text">Show the business case before the first meeting</div></div>
         <div class="fs-line"><span class="fs-n">5</span><p>Give special attention where ROI is highest.</p><div class="fs-text">One-to-few outreach to ten target companies</div></div>
       </div>
-      <div class="fs-lines noted tight foot">
-        <div class="fs-line"><span class="fs-n">Concept</span><p>Meet your clinicians.</p><div class="fs-text">One creative concept, built on the clinician campaign</div></div>
+      <div class="fs-foot">
+        <h3 class="fs-sub">One creative concept</h3>
+        <p class="fs-display sm">Meet your clinicians.</p>
       </div>
     </div>
   </section>
@@ -681,17 +685,22 @@ a.jx-link > .fs-ph { flex: 1; }
     </div>
   </section>
 
-  <!-- 6 The market, Where we looked. The panel links to the research
-       page. Swap the placeholder for a screenshot of the page. -->
+  <!-- 6 The market, Where we looked. Screenshot of the research page,
+       linked to the live site. Copy from the page's own overview. -->
   <section class="fs-slide" data-by="jackson" aria-label="The market, Where we looked">
     <div class="fs-body">
       <div class="fs-split">
         <div class="fs-side">
           <h2 class="fs-name">The market <span>Where we looked</span></h2>
-          <p class="fs-text">Your sales data, the market, search, AI answers, competitor channels and what buyers say in their own words.</p>
-          <p class="fs-text mt-s">The full research lives on its own page. This deck carries what it means for assisted living.</p>
+          <p class="fs-text">Our research covers the market, SafelyYou&rsquo;s business, its customers and its competitors.</p>
+          <ul class="fs-list mt-m">
+            <li>998 competitor ads and social posts</li>
+            <li>360 AI answers, across five AI tools</li>
+            <li>91 quotes from buyers, from 27 public sources</li>
+          </ul>
+          <p class="fs-text mt-m">The full research lives on its own page.</p>
         </div>
-        <a class="jx-link" href="../" target="_blank" rel="noopener"><div class="fs-ph">Research page screenshot</div></a>
+        <a class="jx-link" href="https://parallelpath-dev.github.io/safelyyou-al-research/" target="_blank" rel="noopener"><div class="fs-ph jx-fill"><img src="_assets/research-page.png" alt="The SafelyYou background research page"></div></a>
       </div>
     </div>
   </section>
@@ -702,7 +711,6 @@ a.jx-link > .fs-ph { flex: 1; }
       <h2 class="fs-name">The market <span>The moment</span></h2>
       <div class="fs-mid">
         <p class="fs-display fs-hero">The moment is right for SafelyYou to enter assisted living.</p>
-        <p class="fs-text soft mt-m fs-measure">Three shifts in the market, and where SafelyYou fits each one.</p>
       </div>
     </div>
   </section>
@@ -715,7 +723,7 @@ a.jx-link > .fs-ph { flex: 1; }
       <p class="fs-text mt-m fs-measure">Nearly 60% are piloting tools or running several systems. More than 40% are piloting or using AI.</p>
       <div class="fs-foot jx-reveal">
         <h3 class="fs-sub">Where SafelyYou fits</h3>
-        <p class="fs-display sm">Clinicians turn what the technology sees into better care decisions.</p>
+        <p class="fs-display sm">SafelyYou gives communities a view of each resident&rsquo;s condition over time, and clinicians who help plan care.</p>
         <p class="jx-src mt-s">Source: McKnight&rsquo;s Senior Living</p>
       </div>
     </div>
@@ -729,7 +737,7 @@ a.jx-link > .fs-ph { flex: 1; }
       <p class="fs-text mt-m fs-measure">Providers now aim for more years in good health. 46% of adults over 80 see technology as an ally in healthy aging.</p>
       <div class="fs-foot jx-reveal">
         <h3 class="fs-sub">Where SafelyYou fits</h3>
-        <p class="fs-display sm">SafelyYou spots changes in wellness early, before they turn into a fall or a move-out.</p>
+        <p class="fs-display sm">Health-focused residents may welcome SafelyYou if it helps them stay in assisted living longer, with privacy and dignity intact.</p>
         <p class="jx-src mt-s">Sources: PwC; AARP</p>
       </div>
     </div>
@@ -745,8 +753,8 @@ a.jx-link > .fs-ph { flex: 1; }
       <p class="fs-text mt-m fs-measure">Resident falls were 53% of assisted living insurance claims from 2021 to 2023, and insurers now ask about fall detection at renewal.</p>
       <div class="fs-foot jx-reveal">
         <h3 class="fs-sub">Where SafelyYou fits</h3>
-        <p class="fs-display sm">A clinician reviews detected falls with the care team and helps adjust care.</p>
-        <p class="jx-src mt-s">Sources: CNA Aging Services Claim Report, 12th edition; standard of care research, Nov 2026</p>
+        <p class="fs-display sm">SafelyYou can be one of the most effective ways to cut fall-related liability in assisted living.</p>
+        <p class="jx-src mt-s">Sources: CNA Aging Services Claim Report, 12th edition; standard of care research, Nov 2026. SafelyYou&rsquo;s outcome figures wait on clearance.</p>
       </div>
     </div>
   </section>
@@ -758,7 +766,7 @@ a.jx-link > .fs-ph { flex: 1; }
         <div class="fs-side">
           <h2 class="fs-name">The market <span>Competitors</span></h2>
           <p class="fs-text">Three competitors show up in SafelyYou&rsquo;s own accounts and deals.</p>
-          <p class="fs-text mt-s">Nobi, Amba and a run of new entrants are on the way in, mostly through low-commitment pilots.</p>
+          <p class="fs-text mt-s">All three have raised new funding in the last 15 months.</p>
         </div>
         <div class="fs-phs">
           <div class="fs-ph fs-logo"><img src="_assets/logo-sage.svg" alt="Sage" style="--w: 220"></div>
@@ -787,21 +795,18 @@ a.jx-link > .fs-ph { flex: 1; }
     </div>
   </section>
 
-  <!-- 13 The market, Our difference. The differentiators appear a moment
-       later. "Most accurate on the market" is softened to a non-absolute
-       line until SafelyYou legal clears it (no-absolute-claims rule, Aug
-       2026 NAD review). -->
+  <!-- 13 The market, Our difference. Lines appear a moment later.
+       "Most accurate on the market" softened until SafelyYou legal clears
+       it (no-absolute-claims rule, Aug 2026 NAD review). -->
   <section class="fs-slide" data-by="jackson" aria-label="The market, Our difference">
     <div class="fs-body">
       <h2 class="fs-name">The market <span>Our difference</span></h2>
       <p class="fs-display wide">SafelyYou does it differently.</p>
-      <div class="fs-foot jx-reveal">
-        <div class="fs-rows wide">
-          <div class="fs-row"><div class="fs-lab">Condition over time</div><p class="fs-text">Understand each resident&rsquo;s condition over time</p></div>
-          <div class="fs-row"><div class="fs-lab">Care measured</div><p class="fs-text">See when and where care is provided, meet each resident&rsquo;s needs, and charge for the support given</p></div>
-          <div class="fs-row"><div class="fs-lab">Accurate detection</div><p class="fs-text">Fall detection accuracy backed by peer-reviewed research</p></div>
-          <div class="fs-row"><div class="fs-lab">Clinical support</div><p class="fs-text">A certified clinician reviews and interprets falls and advises on care planning</p></div>
-        </div>
+      <div class="fs-lines noted foot jx-reveal">
+        <div class="fs-line"><span class="fs-n">1</span><p>Condition over time.</p><div class="fs-text">Understand how each resident changes over time</div></div>
+        <div class="fs-line"><span class="fs-n">2</span><p>Care you can see.</p><div class="fs-text">See when and where care is given, so teams meet each resident&rsquo;s needs</div></div>
+        <div class="fs-line"><span class="fs-n">3</span><p>Accurate detection.</p><div class="fs-text">Fall detection backed by peer-reviewed research</div></div>
+        <div class="fs-line"><span class="fs-n">4</span><p>A clinician on every fall.</p><div class="fs-text">Certified clinicians review falls and advise on care planning</div></div>
       </div>
     </div>
   </section>
