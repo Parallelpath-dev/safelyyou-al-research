@@ -638,7 +638,19 @@ a.jx-link > .fs-ph { flex: 1; }
   .fs-deck.is-live .fs-slide.is-on .jx-r3 { animation: jx-rise 0.6s cubic-bezier(0.23, 1, 0.32, 1) 4.28s both; }
 }
 
+/* Tactic 5 panel: the pool narrowing to ten, one step at a time. */
+.jx-narrow { justify-content: center; gap: calc(36 * var(--u)); }
+.jx-step { display: grid; grid-template-columns: calc(170 * var(--u)) minmax(0, 1fr); column-gap: calc(32 * var(--u)); align-items: start; }
+.jx-step-num { font-family: var(--serif); font-weight: 300; font-size: calc(72 * var(--u)); line-height: 1; letter-spacing: -0.02em; }
+.jx-step i { display: block; height: calc(14 * var(--u)); width: calc(var(--p) * 1%); min-width: calc(8 * var(--u)); background: var(--ink); margin-top: calc(10 * var(--u)); }
+.jx-step p { font-family: var(--ui); font-size: calc(22 * var(--u)); line-height: 1.35; margin-top: calc(14 * var(--u)); }
+
 @media screen and (max-width: 820px) {
+  .jx-narrow { gap: 14px; }
+  .jx-step { grid-template-columns: 54px 1fr; column-gap: 12px; }
+  .jx-step-num { font-size: 28px; }
+  .jx-step i { height: 6px; margin-top: 4px; }
+  .jx-step p { font-size: 12px; margin-top: 6px; }
   .jx-calc { padding: 16px; gap: 10px; }
   .jx-calc-card { padding: 16px; }
   .jx-calc-title { font-size: 17px; }
@@ -1258,35 +1270,47 @@ a.jx-link > .fs-ph { flex: 1; }
     </div>
   </section>
 
-  <!-- 35 Tactic 5, Give special attention where ROI is highest -->
+  <!-- 35 Tactic 5, Give special attention where ROI is highest. Split like
+       slide 26. Panel: how the pool narrowed to ten (169, 131, 99, 10),
+       from the right-fit work, Nov 20 to Dec 2. Each step fades in. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, Give special attention where ROI is highest">
     <div class="fs-body">
-      <h2 class="fs-name">Tactic 5 <span>Give special attention where ROI is highest</span></h2>
-      <p class="fs-display wide">Give special attention where ROI is highest.</p>
-      <p class="fs-text mt-m fs-measure">Buyers now expect personal attention when they buy. A one-to-few account-based approach gives it to them.</p>
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Tactic 5 <span>Give special attention where ROI is highest</span></h2>
+          <p class="fs-text">Buyers now expect personal attention when they buy. A one-to-few account-based approach gives it to them.</p>
+        </div>
+        <div class="jx-panel jx-narrow">
+          <p class="fs-sub">How we got to ten</p>
+          <div class="jx-step jx-reveal jx-d1"><span class="jx-step-num">169</span><div><i style="--p:100"></i><p>Companies that look like SafelyYou&rsquo;s assisted living customers</p></div></div>
+          <div class="jx-step jx-reveal jx-d2"><span class="jx-step-num">131</span><div><i style="--p:77.5"></i><p>After removing open opportunities, recent losses and faith-based groups</p></div></div>
+          <div class="jx-step jx-reveal jx-d3"><span class="jx-step-num">99</span><div><i style="--p:58.6"></i><p>After removing competitor customers, duplicates and companies without assisted living</p></div></div>
+          <div class="jx-step jx-reveal jx-d4"><span class="jx-step-num">10</span><div><i style="--p:5.9"></i><p>Picked by size, fit and metro: 402 communities, about 23,400 assisted living beds</p></div></div>
+        </div>
+      </div>
     </div>
   </section>
 
-  <!-- 36 Tactic 5, The plan. Materials appear first, then offers. -->
+  <!-- 36 Tactic 5, The plan. Outline words ("operators" is "companies").
+       Materials appear first, then offers. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, The plan">
     <div class="fs-body">
       <h2 class="fs-name">Give special attention where ROI is highest <span>The plan</span></h2>
-      <p class="fs-display sm">Reach the top ten companies, picked by size, fit and metro, on every channel with tailored content and high-touch offers.</p>
+      <p class="fs-display sm">Reach the top 10 companies by size, attribute and metro area on every channel with dynamic content and high-touch offerings.</p>
       <div class="jx-cols fs-foot">
         <div class="jx-reveal">
           <h3 class="fs-sub">Sample materials</h3>
           <ul class="fs-list">
-            <li>A tailored web page and email content</li>
-            <li>Social ads on Meta, Google and LinkedIn</li>
-            <li>A direct mailer series of its own</li>
-            <li>Dinner invitations from George Netscher</li>
+            <li>Dynamic web page, email content and digital ads (Meta, Google, LinkedIn)</li>
+            <li>Unique direct mailer series</li>
+            <li>Personalized dinner invitations from George</li>
           </ul>
         </div>
         <div class="jx-reveal jx-later">
           <h3 class="fs-sub">Time-bound offers to consider</h3>
           <ul class="fs-list">
-            <li>A performance guarantee</li>
-            <li>A free consultation with a clinician</li>
+            <li>Performance guarantee</li>
+            <li>Free consultation with a clinician</li>
             <li>Free EHR integration</li>
           </ul>
         </div>
