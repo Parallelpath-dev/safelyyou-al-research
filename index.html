@@ -346,6 +346,12 @@
    readable size with a hairline, since the ad is white on white. */
 .section-body .fig > img:not(.photo) { display: block; max-width: min(100%, 560px); height: auto; border: 1px solid var(--outline); }
 
+/* Stats in a row share their rows. Each stat spans three rows of the
+   stats grid (number, line, source), so when one number wraps to two
+   lines ("Near record low"), every line and source in that row still
+   starts at the same height. */
+.section-body .stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+
 /* Big numbers. Some stats on this page are words ("Healthspan",
    "Near record low"). At 76px a word runs past its column three
    across, so the size tops out at 58px. Ask Michael. */
