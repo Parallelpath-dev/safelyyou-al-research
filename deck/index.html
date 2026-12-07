@@ -589,7 +589,19 @@ a.jx-link > .fs-ph { flex: 1; }
 /* Two even columns of lists. */
 .jx-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(120 * var(--u)); }
 
+
+/* Tactic 1 panel: one quote, then two bars. Sits where a split's image goes. */
+.jx-panel { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: calc(72 * var(--u)); background: var(--ph); }
+.jx-quote { font-family: var(--serif); font-weight: 300; font-size: calc(48 * var(--u)); line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+.jx-barrow { display: grid; grid-template-columns: calc(300 * var(--u)) minmax(0, 1fr); align-items: center; column-gap: calc(24 * var(--u)); margin-top: calc(18 * var(--u)); }
+.jx-barlab { font-family: var(--ui); font-size: calc(22 * var(--u)); }
+.jx-bar span { font-family: var(--ui); font-size: calc(22 * var(--u)); }
+
 @media screen and (max-width: 820px) {
+  .jx-panel { padding: 22px; row-gap: 24px; }
+  .jx-quote { font-size: 22px; }
+  .jx-barrow { grid-template-columns: 110px 1fr; column-gap: 10px; margin-top: 8px; }
+  .jx-barlab, .jx-bar span { font-size: 13px; }
   .jx-num { font-size: 44px; margin-bottom: 8px; }
   .jx-stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 18px; column-gap: 18px; }
   .jx-wall, .jx-wall.jx-three { grid-template-columns: 1fr 1fr; gap: 8px; }
@@ -1006,12 +1018,29 @@ a.jx-link > .fs-ph { flex: 1; }
     </div>
   </section>
 
-  <!-- 26 Tactic 1, Take back search. Rationale matches the research page, section 04. -->
+  <!-- 26 Tactic 1, Take back search. Rationale follows V3 ("Search is low but
+       still important"). Panel: Google AI Overview quote, then the Gemini vs
+       AI Overview gap, both from the research page, section 04. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, Take back search">
     <div class="fs-body">
-      <h2 class="fs-name">Tactic 1 <span>Take back search</span></h2>
-      <p class="fs-display wide">Take back search.</p>
-      <p class="fs-text mt-m fs-measure">Ask AI about memory care and SafelyYou comes up first. Ask about assisted living and it drops down the list, while Google&rsquo;s AI Overview sends buyers to consumer alert pendants. Nobody ranks for the unbranded terms buyers use, so that ground is open.</p>
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Tactic 1 <span>Take back search</span></h2>
+          <p class="fs-display">Take back search.</p>
+          <p class="fs-text mt-m">Buyers still search, and competitors run only a handful of search ads. AI tools still see SafelyYou as fall detection for memory care. Put search first, especially AI answers, and SafelyYou can own this channel.</p>
+        </div>
+        <div class="jx-panel">
+          <div class="jx-reveal">
+            <p class="jx-quote">&ldquo;Medical Guardian and Bay Alarm Medical stand out as top fall detection systems&hellip;&rdquo;</p>
+            <p class="fs-sub mt-s">Google AI Overview, asked for the best fall detection system for assisted living</p>
+          </div>
+          <div class="jx-reveal jx-later">
+            <p class="fs-sub">Unbranded assisted living answers that name SafelyYou</p>
+            <div class="jx-barrow mt-s"><span class="jx-barlab">Gemini</span><div class="jx-bar"><i style="--p:87"></i><span>13 of 15</span></div></div>
+            <div class="jx-barrow"><span class="jx-barlab">Google AI Overview</span><div class="jx-bar soft"><i style="--p:20"></i><span>3 of 15</span></div></div>
+          </div>
+        </div>
+      </div>
     </div>
   </section>
 
