@@ -284,6 +284,17 @@
 <style id="jackson">
 /* Styles added for content. Empty to start. Keep any new rule here so
    a newer version of the page's own style block above can drop in. */
+
+/* Space between a part's intro and the rows, table or bars under it.
+   The page's own block sets these blocks' top margin to 0, which wins
+   over the part spacing. A block right under a label stays tight. */
+.section-body .part > :not(.label) + :is(.rows, .table-wrap) { margin-top: 24px; }
+.section-body .part > :not(.label) + .bars { margin-top: 16px; }
+
+/* Big numbers. Some stats on this page are words ("Healthspan",
+   "Near record low"), and at 76px a word runs past its column three
+   across. Capped at 50px so the longest word fits. Ask Michael. */
+.section-body .stat .stat-num { font-size: clamp(36px, 3.6vw, 50px); }
 </style>
 <link rel="stylesheet" href="https://share.parallelpath.com/_assets/css/pp-print.css">
 </head>
