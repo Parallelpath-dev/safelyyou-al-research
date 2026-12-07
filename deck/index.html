@@ -579,7 +579,8 @@ a.jx-link > .fs-ph { flex: 1; }
   font-size: calc(26 * var(--u));
   color: #151515;
 }
-.jx-wall .fs-ph .jx-tag { font-size: calc(18 * var(--u)); color: #6B6B6B; font-weight: 500; }
+.jx-wall .fs-ph { position: relative; }
+.jx-wall .fs-ph .jx-tag { position: absolute; left: 0; right: 0; bottom: calc(28 * var(--u)); font-size: calc(18 * var(--u)); color: #6B6B6B; font-weight: 500; }
 
 /* A bar inside a row, its length set by --p (0 to 100). */
 .jx-bar { display: grid; grid-template-columns: minmax(0, 1fr) calc(120 * var(--u)); align-items: center; column-gap: calc(24 * var(--u)); }
@@ -678,7 +679,7 @@ a.jx-link > .fs-ph { flex: 1; }
   .jx-stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 18px; column-gap: 18px; }
   .jx-wall, .jx-wall.jx-three { grid-template-columns: 1fr 1fr; gap: 8px; }
   .jx-wall .fs-ph { font-size: 15px; aspect-ratio: 3 / 2; }
-  .jx-wall .fs-ph .jx-tag { font-size: 12px; }
+  .jx-wall .fs-ph .jx-tag { font-size: 12px; bottom: 8px; }
   .jx-cols { grid-template-columns: 1fr; row-gap: 22px; }
   .jx-src { font-size: 12px; }
   .jx-bar { grid-template-columns: 1fr 56px; }
@@ -1326,22 +1327,22 @@ a.jx-link > .fs-ph { flex: 1; }
     </div>
   </section>
 
-  <!-- 37 Tactic 5, Targets. Company names stand in until logos are in.
+  <!-- 37 Tactic 5, Targets. Logos set in black like the competitor tiles.
        The first four run communities in the highest-cost AL metros. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, Targets">
     <div class="fs-body">
       <h2 class="fs-name">Give special attention where ROI is highest <span>Targets</span></h2>
       <div class="jx-wall">
-        <div class="fs-ph fs-logo">Kisco Senior Living<span class="jx-tag">San Jose metro</span></div>
-        <div class="fs-ph fs-logo">Inspirit Senior Living<span class="jx-tag">Trenton metro</span></div>
-        <div class="fs-ph fs-logo">Volante Senior Living<span class="jx-tag">Trenton metro</span></div>
-        <div class="fs-ph fs-logo">HarborChase<span class="jx-tag">New Haven metro</span></div>
-        <div class="fs-ph fs-logo">Edgewood Healthcare</div>
-        <div class="fs-ph fs-logo">Grace Management</div>
-        <div class="fs-ph fs-logo">Cedarhurst Senior Living</div>
-        <div class="fs-ph fs-logo">Meridian Senior Living</div>
-        <div class="fs-ph fs-logo">Dial/Waters Senior Living</div>
-        <div class="fs-ph fs-logo">Century Park Associates</div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-kisco.png" alt="Kisco Senior Living" style="--w: 230"><span class="jx-tag">San Jose metro</span></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-inspirit.png" alt="Inspirit Senior Living" style="--w: 260"><span class="jx-tag">Trenton metro</span></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-volante.png" alt="Volante Senior Living" style="--w: 220"><span class="jx-tag">Trenton metro</span></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-harborchase.png" alt="HarborChase" style="--w: 200"><span class="jx-tag">New Haven metro</span></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-edgewood.png" alt="Edgewood Healthcare" style="--w: 230"></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-grace.png" alt="Grace Management" style="--w: 190"></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-cedarhurst.png" alt="Cedarhurst Senior Living" style="--w: 260"></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-meridian.svg" alt="Meridian Senior Living" style="--w: 240"></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-waters.png" alt="The Waters Senior Living" style="--w: 250"></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-centurypark.svg" alt="Century Park Associates" style="--w: 260"></div>
       </div>
     </div>
   </section>
