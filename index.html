@@ -285,16 +285,33 @@
 /* Styles added for content. Empty to start. Keep any new rule here so
    a newer version of the page's own style block above can drop in. */
 
-/* Space between a part's intro and the rows, table or bars under it.
-   The page's own block sets these blocks' top margin to 0, which wins
-   over the part spacing. A block right under a label stays tight. */
-.section-body .part > :not(.label) + :is(.rows, .table-wrap) { margin-top: 24px; }
-.section-body .part > :not(.label) + .bars { margin-top: 16px; }
+/* Page width. Michael's pp.css caps the page at 1120px. Widened about
+   14% so the three-across stats, tables and bars have room. Prose
+   still stops at --measure. Ask Michael. */
+.stack { max-width: 1280px; }
+
+/* Spacing inside a part. The page's own block sets notes, rows, tables
+   and bars to a 0 top margin, which wins over the part spacing, so
+   blocks sat on top of each other. A block right under a label stays
+   tight. Order matters: later rules win at equal weight. */
+.section-body .part > :not(.label) + :is(.rows, .table-wrap, .bars) { margin-top: 24px; }
+.section-body .part > * + p.note { margin-top: 24px; }
+/* A second intro paragraph sits closer to the first. */
+.section-body .part > p.note + p.note { margin-top: 12px; }
+/* A source line sits close under the block it credits. */
+.section-body .part > :is(.bars, .stats, .table-wrap, .rows, .quotes, .fig, .lines, .logos) + p.note { margin-top: 12px; }
+/* A chart title (.chart-title, a note above bars) gets room above it
+   and sits close to its bars. */
+.section-body .part > * + p.note.chart-title,
+.section-body .part > p.note + p.note.chart-title { margin-top: 32px; }
+.section-body .part > .chart-title + :is(.bars, .table-wrap) { margin-top: 12px; }
+/* Logos sit close to the table they head. */
+.section-body .part > .logos + .table-wrap { margin-top: 20px; }
 
 /* Big numbers. Some stats on this page are words ("Healthspan",
-   "Near record low"), and at 76px a word runs past its column three
-   across. Capped at 50px so the longest word fits. Ask Michael. */
-.section-body .stat .stat-num { font-size: clamp(36px, 3.6vw, 50px); }
+   "Near record low"). At 76px a word runs past its column three
+   across, so the size tops out at 58px. Ask Michael. */
+.section-body .stat .stat-num { font-size: clamp(36px, 3.9vw, 58px); }
 </style>
 <link rel="stylesheet" href="https://share.parallelpath.com/_assets/css/pp-print.css">
 </head>
@@ -495,14 +512,14 @@
           <h3 class="label">AI answers</h3>
           <p class="big-line">Ask about fall detection, and AI names SafelyYou first.</p>
           <p class="note">With no brand in the question, SafelyYou came up in about half of memory care and assisted living answers. In memory care it was listed first nearly every time. In assisted living it slipped down the list, first in only 4 of 12 mentions on the "best system" question. Inspiren came up in about a quarter of answers.</p>
-          <p class="note">Share of answers that name each company, memory care questions</p>
+          <p class="note chart-title">Share of answers that name each company, memory care questions</p>
           <div class="bars">
             <span class="bars-label">SafelyYou</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 52%"></span></span><span class="bar-value">52%</span></span>
             <span class="bars-label">Inspiren</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 25%"></span></span><span class="bar-value">25%</span></span>
             <span class="bars-label">Teton</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 12%"></span></span><span class="bar-value">12%</span></span>
             <span class="bars-label">Sage</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 15%"></span></span><span class="bar-value">15%</span></span>
           </div>
-          <p class="note">Share of answers that name each company, assisted living questions</p>
+          <p class="note chart-title">Share of answers that name each company, assisted living questions</p>
           <div class="bars">
             <span class="bars-label">SafelyYou</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 49%"></span></span><span class="bar-value">49%</span></span>
             <span class="bars-label">Inspiren</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 28%"></span></span><span class="bar-value">28%</span></span>
@@ -545,7 +562,7 @@
           <h3 class="label">Cited sources</h3>
           <p class="big-line">Someone else is writing the comparison.</p>
           <p class="note">SafelyYou's own site is the source AI cites most. Second is Butlr, whose "best fall detection systems" and "SafelyYou alternatives" posts feed the comparison answers.</p>
-          <p class="note">Share of all 360 answers that cite each site</p>
+          <p class="note chart-title">Share of all 360 answers that cite each site</p>
           <div class="bars">
             <span class="bars-label">safely-you.com</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 36%"></span></span><span class="bar-value">36%</span></span>
             <span class="bars-label">butlr.com</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 22%"></span></span><span class="bar-value">22%</span></span>
@@ -561,7 +578,7 @@
           <h3 class="label">Search</h3>
           <p class="big-line">Buyers search by name, and the names are SafelyYou and Inspiren.</p>
           <p class="note">Outside consumer terms, about 8 in 10 searches in this category are for a company by name, and about 9 in 10 of those are for SafelyYou or Inspiren. Inspiren's branded search has climbed past SafelyYou's since early 2025. It's the lower-priced option in SafelyYou's deals, and buyers have started searching the two head to head. Nobody ranks for the non-brand terms a buyer would use.</p>
-          <p class="note">Monthly branded searches, scale 0 to 2,000</p>
+          <p class="note chart-title">Monthly branded searches, scale 0 to 2,000</p>
           <div class="bars">
             <span class="bars-label">Inspiren</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 95%"></span></span><span class="bar-value">~1,900</span></span>
             <span class="bars-label">SafelyYou</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 50%"></span></span><span class="bar-value">~1,000</span></span>
@@ -634,7 +651,7 @@
           <h3 class="label">Care settings</h3>
           <p class="big-line">Nobody claims assisted living.</p>
           <p class="note">Across the set, 86% to 96% of LinkedIn posts name no care setting at all. SafelyYou names one most often, and memory care still outnumbers assisted living, 18 posts to 11. Sage names skilled nursing more than assisted living. Of the five homepages, only Sage's mentions assisted living.</p>
-          <p class="note">Share of LinkedIn posts that name any care setting</p>
+          <p class="note chart-title">Share of LinkedIn posts that name any care setting</p>
           <div class="bars">
             <span class="bars-label">SafelyYou</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 14%"></span></span><span class="bar-value">14%</span></span>
             <span class="bars-label">Nobi</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 9%"></span></span><span class="bar-value">9%</span></span>
