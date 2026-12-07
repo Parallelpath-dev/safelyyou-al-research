@@ -597,7 +597,13 @@ a.jx-link > .fs-ph { flex: 1; }
 .jx-barlab { font-family: var(--ui); font-size: calc(22 * var(--u)); }
 .jx-bar span { font-family: var(--ui); font-size: calc(22 * var(--u)); }
 
+/* Partner logos in a row's label column, set in black like Michael's logo tiles. */
+.fs-row.jx-midrow { align-items: center; }
+.jx-midrow .fs-text { margin: 0; }
+.jx-rowlogo { display: block; height: calc(52 * var(--u)); width: auto; filter: brightness(0); }
+
 @media screen and (max-width: 820px) {
+  .jx-rowlogo { height: 28px; }
   .jx-panel { padding: 22px; row-gap: 24px; }
   .jx-quote { font-size: 22px; }
   .jx-barrow { grid-template-columns: 110px 1fr; column-gap: 10px; margin-top: 8px; }
@@ -1107,8 +1113,8 @@ a.jx-link > .fs-ph { flex: 1; }
       <div class="fs-foot jx-reveal">
         <h3 class="fs-sub">Example partners</h3>
         <div class="fs-rows wide">
-          <div class="fs-row"><div class="fs-lab">NIC</div><p class="fs-text">Its AgeTech portfolio</p></div>
-          <div class="fs-row"><div class="fs-lab">Argentum</div><p class="fs-text">Its AI Leadership Institute</p></div>
+          <div class="fs-row jx-midrow"><div class="fs-lab"><img class="jx-rowlogo" src="_assets/logo-nic.png" alt="NIC"></div><p class="fs-text">Its AgeTech portfolio</p></div>
+          <div class="fs-row jx-midrow"><div class="fs-lab"><img class="jx-rowlogo" src="_assets/logo-argentum.svg" alt="Argentum"></div><p class="fs-text">Its AI Leadership Institute</p></div>
         </div>
       </div>
     </div>
