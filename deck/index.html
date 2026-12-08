@@ -671,9 +671,15 @@ a.jx-link > .fs-ph { flex: 1; }
 .fs-section .fs-name { margin: auto 0 calc(20 * var(--u)); color: var(--ink-soft); }
 .fs-close { margin-top: auto; margin-bottom: calc(32 * var(--u)); }
 .fs-stats { margin-top: auto; }
-.fs-stats.jx-stats-top { margin-top: calc(44 * var(--u)); }
+.fs-stats.jx-stats-top { margin-top: calc(28 * var(--u)); }
+.jx-stats-top .fs-stat { padding: calc(14 * var(--u)) 0; }
+.jx-stats-top .fs-stat .num { font-size: calc(72 * var(--u)); }
+.jx-stats-top .fs-stat.jx-stat-line .fs-display { font-size: calc(44 * var(--u)); }
+a.jx-src-link { color: inherit; text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: 0.2em; }
 .fs-stat { display: grid; grid-template-columns: calc(480 * var(--u)) minmax(0, calc(960 * var(--u))); align-items: baseline; padding: calc(22 * var(--u)) 0; border-top: var(--rule) solid var(--outline); }
 .fs-stat .num { font-family: var(--serif); font-weight: 300; font-size: calc(88 * var(--u)); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+.fs-stat.jx-stat-line { grid-template-columns: minmax(0, calc(1440 * var(--u))); }
+.fs-stat.jx-stat-line .fs-display { font-family: var(--serif); }
 .fs-stat .fs-sm { display: block; margin-top: calc(6 * var(--u)); color: var(--ink-soft); }
 .fs-lines .pill { font-size: calc(18 * var(--u)); line-height: 1.2; padding: calc(7 * var(--u)) calc(18 * var(--u)) calc(6 * var(--u)); border-width: var(--rule); justify-self: start; }
 .fs-lines.steps .fs-line { grid-template-columns: calc(96 * var(--u)) 1fr calc(240 * var(--u)) calc(160 * var(--u)); padding: calc(22 * var(--u)) 0; }
@@ -684,6 +690,7 @@ a.jx-link > .fs-ph { flex: 1; }
   .fs-lines.steps .fs-line { grid-template-columns: 46px 1fr; padding: 14px 0; }
   .fs-stat { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
   .fs-stat .num { font-size: 40px; }
+  .fs-stat.jx-stat-line { grid-template-columns: 1fr; }
   .fs-lines.steps .fs-line > :nth-child(n+3) { grid-column: 2; justify-self: start; margin-top: 6px; }
   .jx-narrow { gap: 14px; }
   .jx-step { grid-template-columns: 54px 1fr; column-gap: 12px; }
@@ -825,9 +832,9 @@ document.addEventListener('DOMContentLoaded', function () {
   </section>
 
   <!-- 6 The market, The moment. Opens the three shifts. -->
-  <section class="fs-slide" data-by="jackson" aria-label="The market, The moment">
+  <section class="fs-slide" data-by="jackson" aria-label="The market, Why now, why AL">
     <div class="fs-body">
-      <h2 class="fs-name">The market <span>The moment</span></h2>
+      <h2 class="fs-name">The market <span>Why now, why AL</span></h2>
       <div class="fs-mid">
         <p class="fs-display fs-hero">The moment is right for SafelyYou to enter assisted living.</p>
       </div>
@@ -839,24 +846,28 @@ document.addEventListener('DOMContentLoaded', function () {
   <section class="fs-slide" data-by="jackson" aria-label="The market, Technology">
     <div class="fs-body">
       <h2 class="fs-name">The market <span>Technology</span></h2>
-      <p class="fs-display wide">Most communities are already testing new technology.</p>
+      <p class="fs-display wide">Communities are already testing new technologies.</p>
       <div class="fs-stats jx-stats-top">
-        <div class="fs-stat"><p class="num">~60%</p><p class="fs-text">Communities piloting tools or running several systems<span class="fs-sm">McKnight&rsquo;s Senior Living, tech priorities survey</span></p></div>
-        <div class="fs-stat"><p class="num">40%+</p><p class="fs-text">Communities piloting or using AI<span class="fs-sm">McKnight&rsquo;s Senior Living, tech priorities survey</span></p></div>
+        <div class="fs-stat"><p class="num">~60%</p><p class="fs-text">Senior living communities piloting tools or already running several systems<span class="fs-sm">McKnight&rsquo;s Senior Living, tech priorities survey</span></p></div>
+        <div class="fs-stat"><p class="num">40%+</p><p class="fs-text">Piloting or fully using AI. The most common applications of AI focus on enhancing resident care and improving care decision-making.<span class="fs-sm">McKnight&rsquo;s Senior Living, tech priorities survey</span></p></div>
       </div>
       <div class="fs-foot jx-reveal">
         <h3 class="fs-sub">Where SafelyYou fits</h3>
-        <p class="fs-display sm">SafelyYou gives communities a view of each resident&rsquo;s condition, and clinicians who help plan care.</p>
+        <p class="fs-display sm">SafelyYou gives communities a view of each resident&rsquo;s condition over time, and clinical support for care planning.</p>
       </div>
     </div>
   </section>
 
-  <!-- 8 The market, Healthspan -->
+  <!-- 8 The market, Healthspan. Same layout as Technology. Sources from
+       SafelyYou's feedback, Dec 8. -->
   <section class="fs-slide" data-by="jackson" aria-label="The market, Healthspan">
     <div class="fs-body">
       <h2 class="fs-name">The market <span>Healthspan</span></h2>
-      <p class="fs-display wide">Communities are moving from keeping residents safe to keeping them well for longer.</p>
-      <p class="fs-text mt-m fs-measure">Providers now aim for more years in good health. 46% of adults over 80 see technology as an ally in healthy aging.</p>
+      <p class="fs-display wide">Communities are now focused on enabling their residents to live more years in good health.</p>
+      <div class="fs-stats jx-stats-top">
+        <div class="fs-stat jx-stat-line"><p class="fs-display sm">Providers made a &ldquo;consequential shift&rdquo; toward healthspan.<span class="fs-sm"><a class="jx-src-link" href="https://www.pwc.com/us/en/industries/financial-services/asset-wealth-management/real-estate/emerging-trends-in-real-estate-pwc-uli/property-type-outlook/senior-housing.html" target="_blank" rel="noopener">PwC and ULI, Emerging Trends in Real Estate, senior housing</a></span></p></div>
+        <div class="fs-stat"><p class="num">46%</p><p class="fs-text">Adults over 80 see technology as an ally in healthy aging.<span class="fs-sm"><a class="jx-src-link" href="https://www.aarp.org/pri/topics/technology/internet-media-devices/2026-technology-trends-older-adults/" target="_blank" rel="noopener">AARP, 2026 Technology Trends Among Older Adults</a></span></p></div>
+      </div>
       <div class="fs-foot jx-reveal">
         <h3 class="fs-sub">Where SafelyYou fits</h3>
         <p class="fs-display sm">SafelyYou helps residents keep their health, independence and dignity for longer.</p>
