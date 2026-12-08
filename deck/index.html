@@ -687,12 +687,14 @@ a.jx-link > .fs-ph { flex: 1; }
 }
 </style>
 <script id="jackson-folio">
-/* Folio: the pill for the slide's section is filled. Findings Session on
+/* Folio: after the cover, SafelyYou goes light and the pill for the
+   slide's section is filled. Findings Session on
    our slides (data-by="jackson"), Campaign Concept on Michael's, nothing
    extra on the cover. Runs after Michael's script has written the folios. */
 document.addEventListener('DOMContentLoaded', function () {
   document.querySelectorAll('.fs-slide:not([data-cover])').forEach(function (s) {
     var pills = s.querySelectorAll('.fs-folio .pill');
+    if (pills[0]) { pills[0].classList.remove('filled'); pills[0].classList.add('light'); }
     var on = pills[s.hasAttribute('data-by') ? 1 : 2];
     if (on) { on.classList.remove('light'); on.classList.add('filled'); }
   });
@@ -717,7 +719,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <!-- JACKSON'S CHANGES
        Cover title: "SafelyYou" / "Assisted living go-to-market strategy"
        Cover: a small line under the title, "Findings and recommendations, December 2026" (span.jx-cover-note in the h1)
-       Folio pills: the section's pill is filled (Findings Session on our slides, Campaign Concept on Michael's), set by script#jackson-folio; the template itself is unchanged
+       Folio pills: after the cover, SafelyYou is light and the section's pill is filled (Findings Session on our slides, Campaign Concept on Michael's), set by script#jackson-folio; the template itself is unchanged
   -->
 
   <!-- 1 Cover -->
