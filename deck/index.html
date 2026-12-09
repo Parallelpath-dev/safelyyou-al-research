@@ -714,7 +714,8 @@ a.jx-src-link { color: inherit; text-decoration: underline; text-decoration-thic
 .jx-trail { display: block; width: 100%; height: auto; overflow: visible; }
 .jx-trail .jx-g0 { stop-color: color-mix(in srgb, var(--ink) 4%, var(--card, #fff)); }
 .jx-trail .jx-g1 { stop-color: color-mix(in srgb, var(--ink) 13%, var(--card, #fff)); }
-.jx-trail-path { fill: var(--ink); }
+.jx-brick-bg { fill: color-mix(in srgb, var(--ink) 42%, var(--card, #fff)); }
+.jx-mortar { fill: none; stroke: color-mix(in srgb, var(--ink) 22%, var(--card, #fff)); stroke-width: 1.5; }
 .jx-card-box { fill: var(--ph); }
 .jx-trail-label { font-family: var(--serif); font-size: 26px; fill: var(--ink); }
 .jx-trail-n { font-family: var(--ui); font-size: 20px; fill: var(--ink-soft); }
@@ -724,6 +725,26 @@ a.jx-src-link { color: inherit; text-decoration: underline; text-decoration-thic
 @media screen and (prefers-reduced-motion: no-preference) {
   .fs-deck.is-live .fs-slide.is-on .jx-trail .jx-reveal-up { animation: jx-up var(--t, 0.9s) cubic-bezier(0.645, 0.045, 0.355, 1) var(--d) both; }
   .fs-deck.is-live .fs-slide.is-on .jx-trail .jx-rise { animation: jx-rise 0.55s cubic-bezier(0.23, 1, 0.32, 1) var(--d) both; }
+}
+
+/* Path overviews: the slide opens on the trailhead view, moves down the
+   path toward its card, and the card grows into the image panel. Without
+   motion (print, reduced motion, small screens) only the overview shows. */
+.jx-zoomslide .jx-zoom-before { display: none; }
+@keyframes jx-zoom-go { 0%, 40% { transform: none; opacity: 1; } 94% { opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(var(--zs)); opacity: 0; } }
+@keyframes jx-dim { to { opacity: 0; } }
+@keyframes jx-unclip { from { clip-path: inset(var(--ct) 0 var(--ct) 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes jx-hide { from, to { opacity: 0; } }
+@keyframes jx-show { from { opacity: 0; } to { opacity: 1; } }
+@media screen and (min-width: 821px) and (prefers-reduced-motion: no-preference) {
+  .fs-deck.is-live .jx-zoomslide .jx-zoom-before { display: flex; pointer-events: none; transform-origin: 0 0; }
+  .fs-deck.is-live .jx-zoomslide.is-on .jx-zoom-before { animation: jx-zoom-go 2.2s cubic-bezier(0.645, 0.045, 0.355, 1) 0.2s both; }
+  .fs-deck.is-live .jx-zoomslide.is-on .jx-zoom-before .jx-dimmable,
+  .fs-deck.is-live .jx-zoomslide.is-on .jx-zoom-before .fs-name,
+  .fs-deck.is-live .jx-zoomslide.is-on .jx-zoom-before .fs-display { animation: jx-dim 0.5s ease 0.3s both; }
+  .fs-deck.is-live .jx-zoomslide.is-on .jx-zoom-panel { animation: jx-hide 2.3s linear, jx-unclip 0.6s cubic-bezier(0.23, 1, 0.32, 1) 2.3s both; }
+  .fs-deck.is-live .jx-zoomslide.is-on .jx-zoom-text { animation: jx-show 0.6s ease 2.6s both; }
+  .fs-deck.is-live .jx-zoomslide.is-on { overflow: hidden; }
 }
 
 @media screen and (max-width: 820px) {
@@ -1908,30 +1929,38 @@ document.addEventListener('DOMContentLoaded', function () {
   </section>
 
 
-  <!-- 65 Paths forward. Extension paths, in order of the most obvious.
-       The trailhead view: one trail splits into four paths left to right, each
-       ending at a card for that path's image (blank for now). Timing
-       stays in the voiceover. -->
+  <!-- 65 Paths forward. The trailhead view: one trail splits into four paths
+       left to right, each ending at a card for that path's image (blank for
+       now). Timing stays in the voiceover. -->
   <section class="fs-slide" data-by="jackson" aria-label="Paths forward">
     <div class="fs-body">
       <h2 class="fs-name">Paths forward</h2>
       <p class="fs-display wide">Paths we can walk together.</p>
       <div class="jx-paths-wrap mt-m">
-        <svg class="jx-trail" viewBox="0 0 1680 500" role="img" aria-label="A trail that splits into four paths, each leading to: Bring the campaign to life; Bring another recommendation to life; Refresh the brand; Build a transition concept"><path class="jx-trail-path jx-reveal-up" style="--d:1.0s" d="M560 500 C560 330 199 350 199 230 L221 230 C221 350 700 330 700 500 Z"/><path class="jx-trail-path jx-reveal-up" style="--d:1.18s" d="M700 500 C700 330 619 350 619 230 L641 230 C641 350 840 330 840 500 Z"/><path class="jx-trail-path jx-reveal-up" style="--d:1.32s" d="M840 500 C840 330 1039 350 1039 230 L1061 230 C1061 350 980 330 980 500 Z"/><path class="jx-trail-path jx-reveal-up" style="--d:1.52s" d="M980 500 C980 330 1459 350 1459 230 L1481 230 C1481 350 1120 330 1120 500 Z"/><g class="jx-rise" style="--d:1.60s"><rect class="jx-card-box" x="70" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-rise" style="--d:1.72s" x="210" y="30" text-anchor="middle"><tspan class="jx-trail-n">1  </tspan>Bring the campaign<tspan x="210" dy="30">to life</tspan></text><g class="jx-rise" style="--d:1.78s"><rect class="jx-card-box" x="490" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-rise" style="--d:1.90s" x="630" y="30" text-anchor="middle"><tspan class="jx-trail-n">2  </tspan>Bring another<tspan x="630" dy="30">recommendation to life</tspan></text><g class="jx-rise" style="--d:1.92s"><rect class="jx-card-box" x="910" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-rise" style="--d:2.04s" x="1050" y="30" text-anchor="middle"><tspan class="jx-trail-n">3  </tspan>Refresh<tspan x="1050" dy="30">the brand</tspan></text><g class="jx-rise" style="--d:2.12s"><rect class="jx-card-box" x="1330" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-rise" style="--d:2.24s" x="1470" y="30" text-anchor="middle"><tspan class="jx-trail-n">4  </tspan>Build a<tspan x="1470" dy="30">transition concept</tspan></text></svg>
+        <svg class="jx-trail" viewBox="0 0 1680 500" role="img" aria-label="A trail that splits into four paths, each leading to: Bring the campaign to life; Bring another recommendation to life; Refresh the brand; Build a transition concept"><defs><pattern id="jx-brick-op" width="48" height="24" patternUnits="userSpaceOnUse"><rect class="jx-brick-bg" width="48" height="24"/><path class="jx-mortar" d="M0 0.75H48M0 12.75H48M12 0V12M36 12V24"/></pattern></defs><path class="jx-trail-path jx-reveal-up" style="--d:1.0s" fill="url(#jx-brick-op)" d="M560 500 C560 330 199 350 199 230 L221 230 C221 350 700 330 700 500 Z"/><path class="jx-trail-path jx-reveal-up" style="--d:1.18s" fill="url(#jx-brick-op)" d="M700 500 C700 330 619 350 619 230 L641 230 C641 350 840 330 840 500 Z"/><path class="jx-trail-path jx-reveal-up" style="--d:1.32s" fill="url(#jx-brick-op)" d="M840 500 C840 330 1039 350 1039 230 L1061 230 C1061 350 980 330 980 500 Z"/><path class="jx-trail-path jx-reveal-up" style="--d:1.52s" fill="url(#jx-brick-op)" d="M980 500 C980 330 1459 350 1459 230 L1481 230 C1481 350 1120 330 1120 500 Z"/><g class="jx-card-g jx-rise" style="--d:1.60s"><rect class="jx-card-box" x="70" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-rise" style="--d:1.72s" x="210" y="30" text-anchor="middle"><tspan class="jx-trail-n">1  </tspan>Bring the campaign<tspan x="210" dy="30">to life</tspan></text><g class="jx-card-g jx-rise" style="--d:1.78s"><rect class="jx-card-box" x="490" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-rise" style="--d:1.90s" x="630" y="30" text-anchor="middle"><tspan class="jx-trail-n">2  </tspan>Bring another<tspan x="630" dy="30">recommendation to life</tspan></text><g class="jx-card-g jx-rise" style="--d:1.92s"><rect class="jx-card-box" x="910" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-rise" style="--d:2.04s" x="1050" y="30" text-anchor="middle"><tspan class="jx-trail-n">3  </tspan>Refresh<tspan x="1050" dy="30">the brand</tspan></text><g class="jx-card-g jx-rise" style="--d:2.12s"><rect class="jx-card-box" x="1330" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-rise" style="--d:2.24s" x="1470" y="30" text-anchor="middle"><tspan class="jx-trail-n">4  </tspan>Build a<tspan x="1470" dy="30">transition concept</tspan></text></svg>
       </div>
     </div>
   </section>
 
-  <!-- 66 Paths forward, Path 1. Overview: image panel blank for now. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Paths forward, Path 1">
-    <div class="fs-body">
+  <!-- 66 Paths forward, Path 1. Opens on the trailhead view, then moves down
+       path 1 into its card, which grows into the image panel (blank for
+       now). -->
+  <section class="fs-slide jx-zoomslide" data-by="jackson" aria-label="Paths forward, Path 1" style="--tx:calc(705.0 * var(--u));--ty:calc(-661.9 * var(--u));--zs:2.7857;--ct:24.40%">
+    <div class="fs-body jx-zoom-after">
       <div class="fs-split half">
-        <div class="fs-side">
+        <div class="fs-side jx-zoom-text">
           <h2 class="fs-name">Paths forward <span>Path 1</span></h2>
           <p class="fs-display">Bring the campaign to life.</p>
           <p class="fs-text mt-m">Finish, size and launch the concept with your team.</p>
         </div>
-        <div class="fs-ph">Image to come</div>
+        <div class="fs-ph jx-zoom-panel">Image to come</div>
+      </div>
+    </div>
+    <div class="fs-body jx-zoom-before" aria-hidden="true">
+      <h2 class="fs-name">Paths forward</h2>
+      <p class="fs-display wide">Paths we can walk together.</p>
+      <div class="jx-paths-wrap mt-m">
+        <svg class="jx-trail" viewBox="0 0 1680 500" role="img" aria-label="A trail that splits into four paths, each leading to: Bring the campaign to life; Bring another recommendation to life; Refresh the brand; Build a transition concept"><defs><pattern id="jx-brick-z1" width="48" height="24" patternUnits="userSpaceOnUse"><rect class="jx-brick-bg" width="48" height="24"/><path class="jx-mortar" d="M0 0.75H48M0 12.75H48M12 0V12M36 12V24"/></pattern></defs><path class="jx-trail-path" fill="url(#jx-brick-z1)" d="M560 500 C560 330 199 350 199 230 L221 230 C221 350 700 330 700 500 Z"/><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z1)" d="M700 500 C700 330 619 350 619 230 L641 230 C641 350 840 330 840 500 Z"/><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z1)" d="M840 500 C840 330 1039 350 1039 230 L1061 230 C1061 350 980 330 980 500 Z"/><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z1)" d="M980 500 C980 330 1459 350 1459 230 L1481 230 C1481 350 1120 330 1120 500 Z"/><g class="jx-card-g"><rect class="jx-card-box" x="70" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="210" y="30" text-anchor="middle"><tspan class="jx-trail-n">1  </tspan>Bring the campaign<tspan x="210" dy="30">to life</tspan></text><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="490" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="630" y="30" text-anchor="middle"><tspan class="jx-trail-n">2  </tspan>Bring another<tspan x="630" dy="30">recommendation to life</tspan></text><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="910" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="1050" y="30" text-anchor="middle"><tspan class="jx-trail-n">3  </tspan>Refresh<tspan x="1050" dy="30">the brand</tspan></text><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="1330" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="1470" y="30" text-anchor="middle"><tspan class="jx-trail-n">4  </tspan>Build a<tspan x="1470" dy="30">transition concept</tspan></text></svg>
       </div>
     </div>
   </section>
@@ -1953,21 +1982,41 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 68 Paths forward, Path 2. Overview: image panel blank for now. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Paths forward, Path 2">
+  <!-- 68 Paths forward, back at the trailhead before Path 2. Static. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Paths forward, before Path 2">
     <div class="fs-body">
-      <div class="fs-split half">
-        <div class="fs-side">
-          <h2 class="fs-name">Paths forward <span>Path 2</span></h2>
-          <p class="fs-display">Bring another recommendation to life.</p>
-          <p class="fs-text mt-m">Pick the next recommendation, and we build it out together.</p>
-        </div>
-        <div class="fs-ph">Image to come</div>
+      <h2 class="fs-name">Paths forward</h2>
+      <p class="fs-display wide">Paths we can walk together.</p>
+      <div class="jx-paths-wrap mt-m">
+        <svg class="jx-trail" viewBox="0 0 1680 500" role="img" aria-label="A trail that splits into four paths, each leading to: Bring the campaign to life; Bring another recommendation to life; Refresh the brand; Build a transition concept"><defs><pattern id="jx-brick-t2" width="48" height="24" patternUnits="userSpaceOnUse"><rect class="jx-brick-bg" width="48" height="24"/><path class="jx-mortar" d="M0 0.75H48M0 12.75H48M12 0V12M36 12V24"/></pattern></defs><path class="jx-trail-path" fill="url(#jx-brick-t2)" d="M560 500 C560 330 199 350 199 230 L221 230 C221 350 700 330 700 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-t2)" d="M700 500 C700 330 619 350 619 230 L641 230 C641 350 840 330 840 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-t2)" d="M840 500 C840 330 1039 350 1039 230 L1061 230 C1061 350 980 330 980 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-t2)" d="M980 500 C980 330 1459 350 1459 230 L1481 230 C1481 350 1120 330 1120 500 Z"/><g class="jx-card-g"><rect class="jx-card-box" x="70" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="210" y="30" text-anchor="middle"><tspan class="jx-trail-n">1  </tspan>Bring the campaign<tspan x="210" dy="30">to life</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="490" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="630" y="30" text-anchor="middle"><tspan class="jx-trail-n">2  </tspan>Bring another<tspan x="630" dy="30">recommendation to life</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="910" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="1050" y="30" text-anchor="middle"><tspan class="jx-trail-n">3  </tspan>Refresh<tspan x="1050" dy="30">the brand</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="1330" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="1470" y="30" text-anchor="middle"><tspan class="jx-trail-n">4  </tspan>Build a<tspan x="1470" dy="30">transition concept</tspan></text></svg>
       </div>
     </div>
   </section>
 
-  <!-- 69 Paths forward, Path 2, specifics -->
+  <!-- 69 Paths forward, Path 2. Opens on the trailhead view, then moves down
+       path 2 into its card, which grows into the image panel (blank for
+       now). -->
+  <section class="fs-slide jx-zoomslide" data-by="jackson" aria-label="Paths forward, Path 2" style="--tx:calc(-465.0 * var(--u));--ty:calc(-661.9 * var(--u));--zs:2.7857;--ct:24.40%">
+    <div class="fs-body jx-zoom-after">
+      <div class="fs-split half">
+        <div class="fs-side jx-zoom-text">
+          <h2 class="fs-name">Paths forward <span>Path 2</span></h2>
+          <p class="fs-display">Bring another recommendation to life.</p>
+          <p class="fs-text mt-m">Pick the next recommendation, and we build it out together.</p>
+        </div>
+        <div class="fs-ph jx-zoom-panel">Image to come</div>
+      </div>
+    </div>
+    <div class="fs-body jx-zoom-before" aria-hidden="true">
+      <h2 class="fs-name">Paths forward</h2>
+      <p class="fs-display wide">Paths we can walk together.</p>
+      <div class="jx-paths-wrap mt-m">
+        <svg class="jx-trail" viewBox="0 0 1680 500" role="img" aria-label="A trail that splits into four paths, each leading to: Bring the campaign to life; Bring another recommendation to life; Refresh the brand; Build a transition concept"><defs><pattern id="jx-brick-z2" width="48" height="24" patternUnits="userSpaceOnUse"><rect class="jx-brick-bg" width="48" height="24"/><path class="jx-mortar" d="M0 0.75H48M0 12.75H48M12 0V12M36 12V24"/></pattern></defs><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z2)" d="M560 500 C560 330 199 350 199 230 L221 230 C221 350 700 330 700 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-z2)" d="M700 500 C700 330 619 350 619 230 L641 230 C641 350 840 330 840 500 Z"/><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z2)" d="M840 500 C840 330 1039 350 1039 230 L1061 230 C1061 350 980 330 980 500 Z"/><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z2)" d="M980 500 C980 330 1459 350 1459 230 L1481 230 C1481 350 1120 330 1120 500 Z"/><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="70" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="210" y="30" text-anchor="middle"><tspan class="jx-trail-n">1  </tspan>Bring the campaign<tspan x="210" dy="30">to life</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="490" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="630" y="30" text-anchor="middle"><tspan class="jx-trail-n">2  </tspan>Bring another<tspan x="630" dy="30">recommendation to life</tspan></text><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="910" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="1050" y="30" text-anchor="middle"><tspan class="jx-trail-n">3  </tspan>Refresh<tspan x="1050" dy="30">the brand</tspan></text><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="1330" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="1470" y="30" text-anchor="middle"><tspan class="jx-trail-n">4  </tspan>Build a<tspan x="1470" dy="30">transition concept</tspan></text></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 70 Paths forward, Path 2, specifics -->
   <section class="fs-slide" data-by="jackson" aria-label="Paths forward, Path 2, specifics">
     <div class="fs-body">
       <h2 class="fs-name">Path 2 <span>Bring another recommendation to life</span></h2>
@@ -1984,21 +2033,41 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 70 Paths forward, Path 3. Overview: image panel blank for now. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Paths forward, Path 3">
+  <!-- 71 Paths forward, back at the trailhead before Path 3. Static. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Paths forward, before Path 3">
     <div class="fs-body">
-      <div class="fs-split half">
-        <div class="fs-side">
-          <h2 class="fs-name">Paths forward <span>Path 3</span></h2>
-          <p class="fs-display">Refresh the brand.</p>
-          <p class="fs-text mt-m">Move SafelyYou past fall detection for memory care.</p>
-        </div>
-        <div class="fs-ph">Image to come</div>
+      <h2 class="fs-name">Paths forward</h2>
+      <p class="fs-display wide">Paths we can walk together.</p>
+      <div class="jx-paths-wrap mt-m">
+        <svg class="jx-trail" viewBox="0 0 1680 500" role="img" aria-label="A trail that splits into four paths, each leading to: Bring the campaign to life; Bring another recommendation to life; Refresh the brand; Build a transition concept"><defs><pattern id="jx-brick-t3" width="48" height="24" patternUnits="userSpaceOnUse"><rect class="jx-brick-bg" width="48" height="24"/><path class="jx-mortar" d="M0 0.75H48M0 12.75H48M12 0V12M36 12V24"/></pattern></defs><path class="jx-trail-path" fill="url(#jx-brick-t3)" d="M560 500 C560 330 199 350 199 230 L221 230 C221 350 700 330 700 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-t3)" d="M700 500 C700 330 619 350 619 230 L641 230 C641 350 840 330 840 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-t3)" d="M840 500 C840 330 1039 350 1039 230 L1061 230 C1061 350 980 330 980 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-t3)" d="M980 500 C980 330 1459 350 1459 230 L1481 230 C1481 350 1120 330 1120 500 Z"/><g class="jx-card-g"><rect class="jx-card-box" x="70" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="210" y="30" text-anchor="middle"><tspan class="jx-trail-n">1  </tspan>Bring the campaign<tspan x="210" dy="30">to life</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="490" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="630" y="30" text-anchor="middle"><tspan class="jx-trail-n">2  </tspan>Bring another<tspan x="630" dy="30">recommendation to life</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="910" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="1050" y="30" text-anchor="middle"><tspan class="jx-trail-n">3  </tspan>Refresh<tspan x="1050" dy="30">the brand</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="1330" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="1470" y="30" text-anchor="middle"><tspan class="jx-trail-n">4  </tspan>Build a<tspan x="1470" dy="30">transition concept</tspan></text></svg>
       </div>
     </div>
   </section>
 
-  <!-- 71 Paths forward, Path 3, specifics -->
+  <!-- 72 Paths forward, Path 3. Opens on the trailhead view, then moves down
+       path 3 into its card, which grows into the image panel (blank for
+       now). -->
+  <section class="fs-slide jx-zoomslide" data-by="jackson" aria-label="Paths forward, Path 3" style="--tx:calc(-1635.0 * var(--u));--ty:calc(-661.9 * var(--u));--zs:2.7857;--ct:24.40%">
+    <div class="fs-body jx-zoom-after">
+      <div class="fs-split half">
+        <div class="fs-side jx-zoom-text">
+          <h2 class="fs-name">Paths forward <span>Path 3</span></h2>
+          <p class="fs-display">Refresh the brand.</p>
+          <p class="fs-text mt-m">Move SafelyYou past fall detection for memory care.</p>
+        </div>
+        <div class="fs-ph jx-zoom-panel">Image to come</div>
+      </div>
+    </div>
+    <div class="fs-body jx-zoom-before" aria-hidden="true">
+      <h2 class="fs-name">Paths forward</h2>
+      <p class="fs-display wide">Paths we can walk together.</p>
+      <div class="jx-paths-wrap mt-m">
+        <svg class="jx-trail" viewBox="0 0 1680 500" role="img" aria-label="A trail that splits into four paths, each leading to: Bring the campaign to life; Bring another recommendation to life; Refresh the brand; Build a transition concept"><defs><pattern id="jx-brick-z3" width="48" height="24" patternUnits="userSpaceOnUse"><rect class="jx-brick-bg" width="48" height="24"/><path class="jx-mortar" d="M0 0.75H48M0 12.75H48M12 0V12M36 12V24"/></pattern></defs><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z3)" d="M560 500 C560 330 199 350 199 230 L221 230 C221 350 700 330 700 500 Z"/><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z3)" d="M700 500 C700 330 619 350 619 230 L641 230 C641 350 840 330 840 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-z3)" d="M840 500 C840 330 1039 350 1039 230 L1061 230 C1061 350 980 330 980 500 Z"/><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z3)" d="M980 500 C980 330 1459 350 1459 230 L1481 230 C1481 350 1120 330 1120 500 Z"/><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="70" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="210" y="30" text-anchor="middle"><tspan class="jx-trail-n">1  </tspan>Bring the campaign<tspan x="210" dy="30">to life</tspan></text><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="490" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="630" y="30" text-anchor="middle"><tspan class="jx-trail-n">2  </tspan>Bring another<tspan x="630" dy="30">recommendation to life</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="910" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="1050" y="30" text-anchor="middle"><tspan class="jx-trail-n">3  </tspan>Refresh<tspan x="1050" dy="30">the brand</tspan></text><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="1330" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="1470" y="30" text-anchor="middle"><tspan class="jx-trail-n">4  </tspan>Build a<tspan x="1470" dy="30">transition concept</tspan></text></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 73 Paths forward, Path 3, specifics -->
   <section class="fs-slide" data-by="jackson" aria-label="Paths forward, Path 3, specifics">
     <div class="fs-body">
       <h2 class="fs-name">Path 3 <span>Refresh the brand</span></h2>
@@ -2014,21 +2083,41 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 72 Paths forward, Path 4. Overview: image panel blank for now. The growth split is as SafelyYou stated it at kickoff. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Paths forward, Path 4">
+  <!-- 74 Paths forward, back at the trailhead before Path 4. Static. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Paths forward, before Path 4">
     <div class="fs-body">
-      <div class="fs-split half">
-        <div class="fs-side">
-          <h2 class="fs-name">Paths forward <span>Path 4</span></h2>
-          <p class="fs-display">Build a transition concept.</p>
-          <p class="fs-text mt-m">Bring memory care customers into assisted living.</p>
-        </div>
-        <div class="fs-ph">Image to come</div>
+      <h2 class="fs-name">Paths forward</h2>
+      <p class="fs-display wide">Paths we can walk together.</p>
+      <div class="jx-paths-wrap mt-m">
+        <svg class="jx-trail" viewBox="0 0 1680 500" role="img" aria-label="A trail that splits into four paths, each leading to: Bring the campaign to life; Bring another recommendation to life; Refresh the brand; Build a transition concept"><defs><pattern id="jx-brick-t4" width="48" height="24" patternUnits="userSpaceOnUse"><rect class="jx-brick-bg" width="48" height="24"/><path class="jx-mortar" d="M0 0.75H48M0 12.75H48M12 0V12M36 12V24"/></pattern></defs><path class="jx-trail-path" fill="url(#jx-brick-t4)" d="M560 500 C560 330 199 350 199 230 L221 230 C221 350 700 330 700 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-t4)" d="M700 500 C700 330 619 350 619 230 L641 230 C641 350 840 330 840 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-t4)" d="M840 500 C840 330 1039 350 1039 230 L1061 230 C1061 350 980 330 980 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-t4)" d="M980 500 C980 330 1459 350 1459 230 L1481 230 C1481 350 1120 330 1120 500 Z"/><g class="jx-card-g"><rect class="jx-card-box" x="70" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="210" y="30" text-anchor="middle"><tspan class="jx-trail-n">1  </tspan>Bring the campaign<tspan x="210" dy="30">to life</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="490" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="630" y="30" text-anchor="middle"><tspan class="jx-trail-n">2  </tspan>Bring another<tspan x="630" dy="30">recommendation to life</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="910" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="1050" y="30" text-anchor="middle"><tspan class="jx-trail-n">3  </tspan>Refresh<tspan x="1050" dy="30">the brand</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="1330" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="1470" y="30" text-anchor="middle"><tspan class="jx-trail-n">4  </tspan>Build a<tspan x="1470" dy="30">transition concept</tspan></text></svg>
       </div>
     </div>
   </section>
 
-  <!-- 73 Paths forward, Path 4, specifics -->
+  <!-- 75 Paths forward, Path 4. Opens on the trailhead view, then moves down
+       path 4 into its card, which grows into the image panel (blank for
+       now). The growth split is as SafelyYou stated it at kickoff. -->
+  <section class="fs-slide jx-zoomslide" data-by="jackson" aria-label="Paths forward, Path 4" style="--tx:calc(-2805.0 * var(--u));--ty:calc(-661.9 * var(--u));--zs:2.7857;--ct:24.40%">
+    <div class="fs-body jx-zoom-after">
+      <div class="fs-split half">
+        <div class="fs-side jx-zoom-text">
+          <h2 class="fs-name">Paths forward <span>Path 4</span></h2>
+          <p class="fs-display">Build a transition concept.</p>
+          <p class="fs-text mt-m">Bring memory care customers into assisted living.</p>
+        </div>
+        <div class="fs-ph jx-zoom-panel">Image to come</div>
+      </div>
+    </div>
+    <div class="fs-body jx-zoom-before" aria-hidden="true">
+      <h2 class="fs-name">Paths forward</h2>
+      <p class="fs-display wide">Paths we can walk together.</p>
+      <div class="jx-paths-wrap mt-m">
+        <svg class="jx-trail" viewBox="0 0 1680 500" role="img" aria-label="A trail that splits into four paths, each leading to: Bring the campaign to life; Bring another recommendation to life; Refresh the brand; Build a transition concept"><defs><pattern id="jx-brick-z4" width="48" height="24" patternUnits="userSpaceOnUse"><rect class="jx-brick-bg" width="48" height="24"/><path class="jx-mortar" d="M0 0.75H48M0 12.75H48M12 0V12M36 12V24"/></pattern></defs><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z4)" d="M560 500 C560 330 199 350 199 230 L221 230 C221 350 700 330 700 500 Z"/><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z4)" d="M700 500 C700 330 619 350 619 230 L641 230 C641 350 840 330 840 500 Z"/><path class="jx-trail-path jx-dimmable" fill="url(#jx-brick-z4)" d="M840 500 C840 330 1039 350 1039 230 L1061 230 C1061 350 980 330 980 500 Z"/><path class="jx-trail-path" fill="url(#jx-brick-z4)" d="M980 500 C980 330 1459 350 1459 230 L1481 230 C1481 350 1120 330 1120 500 Z"/><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="70" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="210" y="30" text-anchor="middle"><tspan class="jx-trail-n">1  </tspan>Bring the campaign<tspan x="210" dy="30">to life</tspan></text><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="490" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="630" y="30" text-anchor="middle"><tspan class="jx-trail-n">2  </tspan>Bring another<tspan x="630" dy="30">recommendation to life</tspan></text><g class="jx-card-g jx-dimmable"><rect class="jx-card-box" x="910" y="80" width="280" height="150"/></g><text class="jx-trail-label jx-dimmable" x="1050" y="30" text-anchor="middle"><tspan class="jx-trail-n">3  </tspan>Refresh<tspan x="1050" dy="30">the brand</tspan></text><g class="jx-card-g"><rect class="jx-card-box" x="1330" y="80" width="280" height="150"/></g><text class="jx-trail-label" x="1470" y="30" text-anchor="middle"><tspan class="jx-trail-n">4  </tspan>Build a<tspan x="1470" dy="30">transition concept</tspan></text></svg>
+      </div>
+    </div>
+  </section>
+
+  <!-- 76 Paths forward, Path 4, specifics -->
   <section class="fs-slide" data-by="jackson" aria-label="Paths forward, Path 4, specifics">
     <div class="fs-body">
       <h2 class="fs-name">Path 4 <span>Build a transition concept</span></h2>
@@ -2043,7 +2132,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 74 Next steps. Template layout. Dates TBD until set. -->
+  <!-- 77 Next steps. Template layout. Dates TBD until set. -->
   <section class="fs-slide" data-by="jackson" aria-label="Next steps">
     <div class="fs-body">
       <h2 class="fs-name">Next steps</h2>
@@ -2055,7 +2144,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 75 Discussion. Template close on Night. -->
+  <!-- 78 Discussion. Template close on Night. -->
   <section class="fs-slide g-night" data-by="jackson" aria-label="Discussion">
     <div class="fs-body">
       <p class="fs-display fs-hero fs-close">Questions? Reactions?</p>
