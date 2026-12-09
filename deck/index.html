@@ -766,6 +766,8 @@ a.jx-src-link { color: inherit; text-decoration: underline; text-decoration-thic
   .jx-bar { grid-template-columns: 1fr 56px; }
   .jx-bar i { height: 8px; }
 }
+  /* Funnel stage tag above a recommendation's eyebrow (Dec 9). */
+  .jx-stage { display: block; text-align: left; margin: 0 0 calc(10 * var(--u)); }
 </style>
 <script id="jackson-folio">
 /* Folio: after the cover, SafelyYou goes light and the pill for the
@@ -1159,219 +1161,33 @@ document.addEventListener('DOMContentLoaded', function () {
   </section>
 
   <!-- 24 The strategy, Priority tactics. Combines the goals and the five
-       tactics (Jackson, Dec 7). Tactic notes match Michael's Go-to-market
-       recommendations slide, which opens his section at the end. -->
+       tactics (Jackson, Dec 7). Funnel order, narrow to broad (Dec 9):
+       conversion, interest, awareness. -->
   <section class="fs-slide" data-by="jackson" aria-label="The strategy, Our recommendations">
     <div class="fs-body">
       <h2 class="fs-name">The strategy <span>Our recommendations</span></h2>
-      <p class="fs-display wide">Set a foundation, then expand on it.</p>
+      <p class="fs-display wide">Start where ROI is highest, then build out.</p>
       <p class="fs-text mt-s fs-measure">Our goals are to build trust, prove value and demonstrate differentiation.</p>
-      <div class="fs-lines tight foot">
-        <div class="fs-line"><span class="fs-n">1</span><p>Take back search.</p></div>
-        <div class="fs-line"><span class="fs-n">2</span><p>Partner with a trade association.</p></div>
-        <div class="fs-line"><span class="fs-n">3</span><p>Build a campaign around our clinicians.</p></div>
-        <div class="fs-line"><span class="fs-n">4</span><p>Demonstrate value with an NOI calculator.</p></div>
-        <div class="fs-line"><span class="fs-n">5</span><p>Give special attention where ROI is highest.</p></div>
+      <div class="fs-lines tight tagged foot">
+        <div class="fs-line"><span class="fs-n">1</span><p>Give special attention where ROI is highest.</p><span class="fs-n fs-tag">Conversion</span></div>
+        <div class="fs-line"><span class="fs-n">2</span><p>Demonstrate value with an NOI calculator.</p><span class="fs-n fs-tag">Interest</span></div>
+        <div class="fs-line"><span class="fs-n">3</span><p>Take back search.</p><span class="fs-n fs-tag">Interest</span></div>
+        <div class="fs-line"><span class="fs-n">4</span><p>Partner with a trade association.</p><span class="fs-n fs-tag">Interest</span></div>
+        <div class="fs-line"><span class="fs-n">5</span><p>Build a campaign around our clinicians.</p><span class="fs-n fs-tag">Awareness</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 25 Tactic 1, Take back search. Rationale: the original line, with "missing from AL answers"
-       changed to "not first," which the chart and the research page support. Panel: Google AI Overview quote (research page, section 04),
-       then first-place rate when named, unbranded prompts 1-4 vs 5-9,
-       counted from the AI answer audit sheet (rank 1 of fall-tech companies). -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, Take back search">
-    <div class="fs-body">
-      <div class="fs-split">
-        <div class="fs-side">
-          <h2 class="fs-name">Recommendation 1 <span>Take back search</span></h2>
-          <p class="fs-text">AI answers put SafelyYou first for memory care, but not for assisted living. No competitor ranks for unbranded assisted living searches, so the position is open.</p>
-        </div>
-        <div class="jx-panel">
-          <div class="jx-reveal">
-            <p class="jx-quote">&ldquo;Medical Guardian and Bay Alarm Medical stand out as top fall detection systems&hellip;&rdquo;</p>
-            <p class="fs-sub mt-s">Google AI Overview, when asked for the best fall detection system for assisted living</p>
-          </div>
-          <div class="jx-reveal jx-later">
-            <p class="fs-sub">How often SafelyYou comes up first when named by AI</p>
-            <div class="jx-barrow mt-s"><span class="jx-barlab">Memory care</span><div class="jx-bar"><i style="--p:94"></i><span>29 of 31</span></div></div>
-            <div class="jx-barrow"><span class="jx-barlab">Assisted living</span><div class="jx-bar soft"><i style="--p:43"></i><span>16 of 37</span></div></div>
-          </div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 26 Tactic 1, SEO and GEO foundation. Outline words, AL spelled out.
-       Built like slide 21. Visual pending: research page cited-sources chart. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, SEO and GEO foundation">
-    <div class="fs-body">
-      <h2 class="fs-name">Take back search <span>SEO and GEO foundation</span></h2>
-      <p class="fs-display wide">Build the assisted living foundation.</p>
-      <div class="mt-l">
-        <h3 class="fs-sub jx-reveal jx-d1">What we prioritize</h3>
-        <ul class="fs-list">
-          <li class="jx-reveal jx-d1">Homepage enhancements with the proof AI systems look for</li>
-          <li class="jx-reveal jx-d2">An assisted living landing page</li>
-          <li class="jx-reveal jx-d3">Search and rescue of the pages and posts that feed AI results</li>
-        </ul>
-      </div>
-    </div>
-  </section>
-
-  <!-- 27 Tactic 1, Competitive conquest ads. Outline words, plus comparison
-       pages (Jackson). Inspiren branded volume: research page, section 04.
-       Built like slide 22. Visual pending: branded search chart. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, Competitive conquest ads">
-    <div class="fs-body">
-      <h2 class="fs-name">Take back search <span>Competitive conquest ads</span></h2>
-      <p class="fs-display wide">Buy the high-intent real estate.</p>
-      <div class="mt-l">
-        <h3 class="fs-sub jx-reveal jx-d1">What we run</h3>
-        <div class="fs-rows wide">
-          <div class="fs-row jx-reveal jx-d1"><div class="fs-lab">Battlecard paid search ads</div><p class="fs-text">Compare our data and methodology to theirs: sample size, clinical expertise, ROI</p></div>
-          <div class="fs-row jx-reveal jx-d2"><div class="fs-lab">Comparison pages</div><p class="fs-text">A landing page for each competitor that demonstrates what makes us better, starting with Inspiren, the most-searched name in the category</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 28 Tactic 2, Partner with a trade association. Split like slide 26.
-       Panel: four photos from the 2025 NIC Spring Conference
-       sponsorship prospectus (stage, audience, NIC Cafe, branded workspaces). -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 2, Partner with a trade association">
-    <div class="fs-body">
-      <div class="fs-split">
-        <div class="fs-side">
-          <h2 class="fs-name">Recommendation 2 <span>Partner with a trade association</span></h2>
-          <p class="fs-text">Healthcare professionals trust trade associations and accreditation bodies more than any other kind of institution.</p>
-        </div>
-        <div class="fs-phs grid2">
-          <div class="fs-ph jx-fill"><img src="_assets/nic-letters.jpg" alt="Attendees walking past the NIC letters at an NIC conference"></div>
-          <div class="fs-ph jx-fill"><img src="_assets/nic-registration.jpg" alt="Registration at the NIC Fall Conference" style="object-position: left top"></div>
-          <div class="fs-ph jx-fill"><img src="_assets/nic-cafe.jpg" alt="The sponsored NIC Cafe"></div>
-          <div class="fs-ph jx-fill"><img src="_assets/nic-workspaces.jpg" alt="Sponsor-branded private workspaces at NIC"></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 29 Tactic 2, The plan. Example partners appear a moment later. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 2, The plan">
-    <div class="fs-body">
-      <h2 class="fs-name">Partner with a trade association <span>The plan</span></h2>
-      <p class="fs-display wide">Show buyers that SafelyYou has the trust of the groups they trust most.</p>
-      <p class="fs-text mt-m fs-measure">Partner with a trade association on a timely, industry-wide survey.</p>
-      <div class="fs-foot jx-reveal">
-        <h3 class="fs-sub">Example partners</h3>
-        <div class="fs-rows wide">
-          <div class="fs-row jx-midrow"><div class="fs-lab"><img class="jx-rowlogo" src="_assets/logo-nic.png" alt="NIC"></div><p class="fs-text">AgeTech portfolio</p></div>
-          <div class="fs-row jx-midrow"><div class="fs-lab"><img class="jx-rowlogo" src="_assets/logo-argentum.svg" alt="Argentum"></div><p class="fs-text">AI Leadership Institute</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 30 Tactic 3, Build a campaign around our clinicians. Split like
-       slide 26. Panel pending: Michael's clinician mockups. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 3, Build a campaign around our clinicians">
-    <div class="fs-body">
-      <div class="fs-split">
-        <div class="fs-side">
-          <h2 class="fs-name">Recommendation 3 <span>Build a campaign around our clinicians</span></h2>
-          <p class="fs-text">SafelyYou&rsquo;s clinical support team is one of our strongest differentiators.</p>
-        </div>
-        <div class="fs-ph">Clinician campaign mockups, pending</div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 31 Tactic 3, The plan. Themes appear first, then channels. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 3, The plan">
-    <div class="fs-body">
-      <h2 class="fs-name">Build a campaign around our clinicians <span>The plan</span></h2>
-      <p class="fs-display sm">Feature the real faces and voices of SafelyYou&rsquo;s clinicians across every channel senior living executives use.</p>
-      <div class="jx-cols fs-foot">
-        <div class="jx-reveal">
-          <h3 class="fs-sub">Campaign themes</h3>
-          <ul class="fs-list">
-            <li>Combined years of expertise</li>
-            <li>Certifications held</li>
-            <li>Why they do this work</li>
-            <li>Community and resident success stories</li>
-          </ul>
-        </div>
-        <div class="jx-reveal jx-later">
-          <h3 class="fs-sub">Sample channels</h3>
-          <ul class="fs-list">
-            <li>McKnight&rsquo;s Newsmakers podcast</li>
-            <li>McKnight&rsquo;s Daily Briefing newsletter</li>
-            <li>NCAL&rsquo;s Provider Magazine, in print</li>
-            <li>Senior Housing News, digital</li>
-            <li>Customer Match ads on YouTube</li>
-          </ul>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 32 Tactic 4, Demonstrate value with an NOI calculator. Split like
-       slide 26. Panel: a calculator mockup that fills itself in when the
-       slide is on screen (choreographed per the animate and choreograph
-       skills). Figures are illustrative and say so. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 4, Demonstrate value with an NOI calculator">
-    <div class="fs-body">
-      <div class="fs-split">
-        <div class="fs-side">
-          <h2 class="fs-name">Recommendation 4 <span>Demonstrate value with an NOI calculator</span></h2>
-          <p class="fs-text">Executives and capital partners both care about NOI, and both are skeptical of SafelyYou&rsquo;s value.</p>
-        </div>
-        <div class="jx-calc" role="img" aria-label="A mockup of an NOI calculator being filled in, with illustrative results">
-          <div class="jx-calc-card">
-            <p class="jx-calc-title">NOI calculator</p>
-            <div class="jx-calc-fields">
-              <div class="jx-field jx-f1"><span class="jx-field-lab">Communities</span><span class="jx-field-box"><span class="jx-typed">12</span></span></div>
-              <div class="jx-field jx-f2"><span class="jx-field-lab">Assisted living beds</span><span class="jx-field-box"><span class="jx-typed">1,080</span></span></div>
-              <div class="jx-field jx-f3"><span class="jx-field-lab">Average monthly rate</span><span class="jx-field-box"><span class="jx-typed">$5,400</span></span></div>
-            </div>
-            <span class="jx-calc-btn">See my NOI impact</span>
-            <div class="jx-calc-results">
-              <div class="jx-res jx-r1"><span class="jx-res-lab">Staff hours returned a year</span><span class="jx-res-num">4,200</span></div>
-              <div class="jx-res jx-r2"><span class="jx-res-lab">Move-outs avoided a year</span><span class="jx-res-num">18</span></div>
-              <div class="jx-res jx-r3"><span class="jx-res-lab">Added NOI a year</span><span class="jx-res-num">$1.2M</span></div>
-            </div>
-          </div>
-          <p class="jx-calc-note">Mockup. Figures are illustrative until SafelyYou&rsquo;s assisted living data is in.</p>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 33 Tactic 4, The plan. Channels appear a moment later. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 4, The plan">
-    <div class="fs-body">
-      <h2 class="fs-name">Demonstrate value with an NOI calculator <span>The plan</span></h2>
-      <p class="fs-display wide">Once the data shows the impact on NOI, let assisted living buyers run the numbers themselves.</p>
-      <p class="fs-text mt-m fs-measure">A calculator hooks both operator executives and capital partners, and shows SafelyYou&rsquo;s value up front.</p>
-      <div class="fs-foot jx-reveal">
-        <h3 class="fs-sub">Sample channels</h3>
-        <div class="fs-rows wide">
-          <div class="fs-row"><div class="fs-lab">SeniorCare Investor</div><p class="fs-text">Levin Associates&rsquo; newsletter</p></div>
-          <div class="fs-row"><div class="fs-lab">Seniors Housing Business</div><p class="fs-text">Print and digital</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 34 Tactic 5, Give special attention where ROI is highest. Split like
+  <!-- 25 Tactic 1, Give special attention where ROI is highest. Split like
        slide 26. Panel: how the pool narrowed to ten (169, 131, 99, 10),
        from the right-fit work, Nov 20 to Dec 2. Each step fades in slowly
        and the one before it steps back. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, Give special attention where ROI is highest">
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, Give special attention where ROI is highest">
     <div class="fs-body">
       <div class="fs-split">
         <div class="fs-side">
-          <h2 class="fs-name">Recommendation 5 <span>Give special attention where ROI is highest</span></h2>
+          <p class="fs-n fs-tag jx-stage">Conversion</p>
+          <h2 class="fs-name">Recommendation 1 <span>Give special attention where ROI is highest</span></h2>
           <p class="fs-text">Buyers now expect personal attention in the procurement process. A one-to-few account-based approach gives it to them.</p>
         </div>
         <div class="jx-panel jx-narrow">
@@ -1385,9 +1201,9 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 35 Tactic 5, The plan. Outline words ("operators" is "companies").
+  <!-- 26 Tactic 1, The plan. Outline words ("operators" is "companies").
        Materials appear first, then offers. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, The plan">
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, The plan">
     <div class="fs-body">
       <h2 class="fs-name">Give special attention where ROI is highest <span>The plan</span></h2>
       <p class="fs-display sm">Reach the top 10 companies by size, attribute and metro area on every channel with dynamic content and high-touch offerings.</p>
@@ -1412,9 +1228,9 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 36 Tactic 5, Targets. Logos set in black like the competitor tiles.
+  <!-- 27 Tactic 1, Targets. Logos set in black like the competitor tiles.
        The first four run communities in the highest-cost AL metros. -->
-  <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, Targets">
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, Targets">
     <div class="fs-body">
       <h2 class="fs-name">Give special attention where ROI is highest <span>Targets</span></h2>
       <div class="jx-wall">
@@ -1428,6 +1244,197 @@ document.addEventListener('DOMContentLoaded', function () {
         <div class="fs-ph fs-logo"><img src="_assets/logo-meridian.svg" alt="Meridian Senior Living" style="--w: 240"></div>
         <div class="fs-ph fs-logo"><img src="_assets/logo-waters.png" alt="The Waters Senior Living" style="--w: 250"></div>
         <div class="fs-ph fs-logo"><img src="_assets/logo-centurypark.svg" alt="Century Park Associates" style="--w: 260"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 28 Tactic 2, Demonstrate value with an NOI calculator. Split like
+       slide 26. Panel: a calculator mockup that fills itself in when the
+       slide is on screen (choreographed per the animate and choreograph
+       skills). Figures are illustrative and say so. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 2, Demonstrate value with an NOI calculator">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <p class="fs-n fs-tag jx-stage">Interest</p>
+          <h2 class="fs-name">Recommendation 2 <span>Demonstrate value with an NOI calculator</span></h2>
+          <p class="fs-text">Executives and capital partners both care about NOI, and both are skeptical of SafelyYou&rsquo;s value.</p>
+        </div>
+        <div class="jx-calc" role="img" aria-label="A mockup of an NOI calculator being filled in, with illustrative results">
+          <div class="jx-calc-card">
+            <p class="jx-calc-title">NOI calculator</p>
+            <div class="jx-calc-fields">
+              <div class="jx-field jx-f1"><span class="jx-field-lab">Communities</span><span class="jx-field-box"><span class="jx-typed">12</span></span></div>
+              <div class="jx-field jx-f2"><span class="jx-field-lab">Assisted living beds</span><span class="jx-field-box"><span class="jx-typed">1,080</span></span></div>
+              <div class="jx-field jx-f3"><span class="jx-field-lab">Average monthly rate</span><span class="jx-field-box"><span class="jx-typed">$5,400</span></span></div>
+            </div>
+            <span class="jx-calc-btn">See my NOI impact</span>
+            <div class="jx-calc-results">
+              <div class="jx-res jx-r1"><span class="jx-res-lab">Staff hours returned a year</span><span class="jx-res-num">4,200</span></div>
+              <div class="jx-res jx-r2"><span class="jx-res-lab">Move-outs avoided a year</span><span class="jx-res-num">18</span></div>
+              <div class="jx-res jx-r3"><span class="jx-res-lab">Added NOI a year</span><span class="jx-res-num">$1.2M</span></div>
+            </div>
+          </div>
+          <p class="jx-calc-note">Mockup. Figures are illustrative until SafelyYou&rsquo;s assisted living data is in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 29 Tactic 2, The plan. Channels appear a moment later. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 2, The plan">
+    <div class="fs-body">
+      <h2 class="fs-name">Demonstrate value with an NOI calculator <span>The plan</span></h2>
+      <p class="fs-display wide">Once the data shows the impact on NOI, let assisted living buyers run the numbers themselves.</p>
+      <p class="fs-text mt-m fs-measure">A calculator hooks both operator executives and capital partners, and shows SafelyYou&rsquo;s value up front.</p>
+      <div class="fs-foot jx-reveal">
+        <h3 class="fs-sub">Sample channels</h3>
+        <div class="fs-rows wide">
+          <div class="fs-row"><div class="fs-lab">SeniorCare Investor</div><p class="fs-text">Levin Associates&rsquo; newsletter</p></div>
+          <div class="fs-row"><div class="fs-lab">Seniors Housing Business</div><p class="fs-text">Print and digital</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 30 Tactic 3, Take back search. Rationale: the original line, with "missing from AL answers"
+       changed to "not first," which the chart and the research page support. Panel: Google AI Overview quote (research page, section 04),
+       then first-place rate when named, unbranded prompts 1-4 vs 5-9,
+       counted from the AI answer audit sheet (rank 1 of fall-tech companies). -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 3, Take back search">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <p class="fs-n fs-tag jx-stage">Interest</p>
+          <h2 class="fs-name">Recommendation 3 <span>Take back search</span></h2>
+          <p class="fs-text">AI answers put SafelyYou first for memory care, but not for assisted living. No competitor ranks for unbranded assisted living searches, so the position is open.</p>
+        </div>
+        <div class="jx-panel">
+          <div class="jx-reveal">
+            <p class="jx-quote">&ldquo;Medical Guardian and Bay Alarm Medical stand out as top fall detection systems&hellip;&rdquo;</p>
+            <p class="fs-sub mt-s">Google AI Overview, when asked for the best fall detection system for assisted living</p>
+          </div>
+          <div class="jx-reveal jx-later">
+            <p class="fs-sub">How often SafelyYou comes up first when named by AI</p>
+            <div class="jx-barrow mt-s"><span class="jx-barlab">Memory care</span><div class="jx-bar"><i style="--p:94"></i><span>29 of 31</span></div></div>
+            <div class="jx-barrow"><span class="jx-barlab">Assisted living</span><div class="jx-bar soft"><i style="--p:43"></i><span>16 of 37</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 31 Tactic 3, SEO and GEO foundation. Outline words, AL spelled out.
+       Built like slide 21. Visual pending: research page cited-sources chart. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 3, SEO and GEO foundation">
+    <div class="fs-body">
+      <h2 class="fs-name">Take back search <span>SEO and GEO foundation</span></h2>
+      <p class="fs-display wide">Build the assisted living foundation.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d1">What we prioritize</h3>
+        <ul class="fs-list">
+          <li class="jx-reveal jx-d1">Homepage enhancements with the proof AI systems look for</li>
+          <li class="jx-reveal jx-d2">An assisted living landing page</li>
+          <li class="jx-reveal jx-d3">Search and rescue of the pages and posts that feed AI results</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 32 Tactic 3, Competitive conquest ads. Outline words, plus comparison
+       pages (Jackson). Inspiren branded volume: research page, section 04.
+       Built like slide 22. Visual pending: branded search chart. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 3, Competitive conquest ads">
+    <div class="fs-body">
+      <h2 class="fs-name">Take back search <span>Competitive conquest ads</span></h2>
+      <p class="fs-display wide">Buy the high-intent real estate.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d1">What we run</h3>
+        <div class="fs-rows wide">
+          <div class="fs-row jx-reveal jx-d1"><div class="fs-lab">Battlecard paid search ads</div><p class="fs-text">Compare our data and methodology to theirs: sample size, clinical expertise, ROI</p></div>
+          <div class="fs-row jx-reveal jx-d2"><div class="fs-lab">Comparison pages</div><p class="fs-text">A landing page for each competitor that demonstrates what makes us better, starting with Inspiren, the most-searched name in the category</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 33 Tactic 4, Partner with a trade association. Split like slide 26.
+       Panel: four photos from the 2025 NIC Spring Conference
+       sponsorship prospectus (stage, audience, NIC Cafe, branded workspaces). -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 4, Partner with a trade association">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <p class="fs-n fs-tag jx-stage">Interest</p>
+          <h2 class="fs-name">Recommendation 4 <span>Partner with a trade association</span></h2>
+          <p class="fs-text">Healthcare professionals trust trade associations and accreditation bodies more than any other kind of institution.</p>
+        </div>
+        <div class="fs-phs grid2">
+          <div class="fs-ph jx-fill"><img src="_assets/nic-letters.jpg" alt="Attendees walking past the NIC letters at an NIC conference"></div>
+          <div class="fs-ph jx-fill"><img src="_assets/nic-registration.jpg" alt="Registration at the NIC Fall Conference" style="object-position: left top"></div>
+          <div class="fs-ph jx-fill"><img src="_assets/nic-cafe.jpg" alt="The sponsored NIC Cafe"></div>
+          <div class="fs-ph jx-fill"><img src="_assets/nic-workspaces.jpg" alt="Sponsor-branded private workspaces at NIC"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 34 Tactic 4, The plan. Example partners appear a moment later. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 4, The plan">
+    <div class="fs-body">
+      <h2 class="fs-name">Partner with a trade association <span>The plan</span></h2>
+      <p class="fs-display wide">Show buyers that SafelyYou has the trust of the groups they trust most.</p>
+      <p class="fs-text mt-m fs-measure">Partner with a trade association on a timely, industry-wide survey.</p>
+      <div class="fs-foot jx-reveal">
+        <h3 class="fs-sub">Example partners</h3>
+        <div class="fs-rows wide">
+          <div class="fs-row jx-midrow"><div class="fs-lab"><img class="jx-rowlogo" src="_assets/logo-nic.png" alt="NIC"></div><p class="fs-text">AgeTech portfolio</p></div>
+          <div class="fs-row jx-midrow"><div class="fs-lab"><img class="jx-rowlogo" src="_assets/logo-argentum.svg" alt="Argentum"></div><p class="fs-text">AI Leadership Institute</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 35 Tactic 5, Build a campaign around our clinicians. Split like
+       slide 26. Panel pending: Michael's clinician mockups. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, Build a campaign around our clinicians">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <p class="fs-n fs-tag jx-stage">Awareness</p>
+          <h2 class="fs-name">Recommendation 5 <span>Build a campaign around our clinicians</span></h2>
+          <p class="fs-text">SafelyYou&rsquo;s clinical support team is one of our strongest differentiators.</p>
+        </div>
+        <div class="fs-ph">Clinician campaign mockups, pending</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 36 Tactic 5, The plan. Themes appear first, then channels. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, The plan">
+    <div class="fs-body">
+      <h2 class="fs-name">Build a campaign around our clinicians <span>The plan</span></h2>
+      <p class="fs-display sm">Feature the real faces and voices of SafelyYou&rsquo;s clinicians across every channel senior living executives use.</p>
+      <div class="jx-cols fs-foot">
+        <div class="jx-reveal">
+          <h3 class="fs-sub">Campaign themes</h3>
+          <ul class="fs-list">
+            <li>Combined years of expertise</li>
+            <li>Certifications held</li>
+            <li>Why they do this work</li>
+            <li>Community and resident success stories</li>
+          </ul>
+        </div>
+        <div class="jx-reveal jx-later">
+          <h3 class="fs-sub">Sample channels</h3>
+          <ul class="fs-list">
+            <li>McKnight&rsquo;s Newsmakers podcast</li>
+            <li>McKnight&rsquo;s Daily Briefing newsletter</li>
+            <li>NCAL&rsquo;s Provider Magazine, in print</li>
+            <li>Senior Housing News, digital</li>
+            <li>Customer Match ads on YouTube</li>
+          </ul>
+        </div>
       </div>
     </div>
   </section>
