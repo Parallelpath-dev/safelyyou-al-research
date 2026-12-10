@@ -1,0 +1,1064 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>SafelyYou — Background Research</title>
+<meta name="description" content="Welcome to a world where wellness wins.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@300;400;500;600&display=swap">
+<script src="https://share.parallelpath.com/_assets/js/pp-theme.js"></script>
+<link rel="stylesheet" href="https://share.parallelpath.com/_assets/css/pp-tokens.css">
+<link rel="stylesheet" href="https://share.parallelpath.com/_assets/css/pp.css">
+<style>
+/* ─────────────────────────────────────────────
+   SafelyYou, background research
+   One long scroll. The structure is the 2027 planning pages' (the
+   Offerings page): a glass header, a dark hero with the contents beside
+   the title, one card per section with its number in the rail, and a
+   footer with the P badge. The look is the SafelyYou GTM deck's: white
+   on light with neutral gray tiles, IBM Plex Serif Light for headings
+   and the lines read as content, IBM Plex Sans for everything read as
+   body, hairline rows, gray placeholders with a short caption.
+
+   An empty format. The section names are working names. Every other
+   line is placeholder copy and every image slot is a labeled
+   placeholder. See CLAUDE.md in this folder for every block.
+
+   Tokens, pills, the header, cards, the contents, the rail and the P
+   badge come from pp-tokens.css and pp.css. This block restyles them
+   to the deck and adds the blocks the page needs. New styles for
+   content go in <style id="jackson"> below this block.
+
+   1. Tokens
+   2. Type
+   3. Parts
+   4. Blocks
+   5. Small screens
+   6. Print
+───────────────────────────────────────────── */
+
+/* ── 1. Tokens ───────────────────────────────────────────────────
+   On light the page is white with neutral gray tiles, as in the deck,
+   so Parallel Path's linen stays out of a page made for the client.
+   Linen is the source of the card and the paper, so white goes in at
+   the source. Dark is the Parallel Path dark, as in the deck.
+   Body copy is the sans. The serif is for headings and for lines read
+   as content: lines, quotes, big numbers. */
+:root {
+  --tile: #ECECEC;
+  --body: var(--sans);
+  --lede: var(--sans);
+  --body-size: 17px;
+  --body-lh: 1.55;
+  --ls-body: -0.006em;
+  --measure: 720px;
+  --part-gap: 64px;
+}
+:root:not([data-theme="dark"]) { --linen: #FFFFFF; }
+:root[data-theme="dark"] { --tile: color-mix(in srgb, var(--ink) 10%, transparent); }
+
+/* ── 2. Type ─────────────────────────────────────────────────────
+     h1            the client and the piece, in the sans, as on the
+                   deck's cover
+     h2            a section's name, serif light
+     .rail-number  a section's number, the same size as its name
+     .lede         one short paragraph under a section's name
+     .label        a part's heading, small sans, soft
+     .big-line     one line set large in the serif */
+.hero h1 {
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  font-size: clamp(44px, 6.2vw, 88px);
+  line-height: 1.06;
+  max-width: none;
+}
+.hero h1 .h1-sub { font-weight: 300; color: var(--paper-soft); }
+.section-grid { grid-template-columns: 88px 1fr; }
+.section-body h2, .rail-number {
+  font-family: var(--serif);
+  font-weight: 300;
+  letter-spacing: -0.022em;
+  font-size: clamp(32px, 3.6vw, 48px);
+  line-height: 1.12;
+}
+.section-body h2 { max-width: 22ch; margin-bottom: 22px; }
+.rail-number { color: var(--ink-soft); }
+.section-body > p.lede {
+  font-family: var(--ui);
+  font-size: clamp(18px, 1.6vw, 20px);
+  line-height: 1.5;
+  letter-spacing: -0.008em;
+  max-width: var(--measure);
+  margin-bottom: 0;
+}
+.section-body .label {
+  font-family: var(--ui);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+  margin: 0 0 14px;
+}
+.section-body p.big-line {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(26px, 2.6vw, 36px);
+  line-height: 1.2;
+  letter-spacing: -0.02em;
+  max-width: 28ch;
+  margin: 0;
+  text-wrap: balance;
+}
+.section-body p.note { font-size: 17px; color: var(--ink-soft); max-width: var(--measure); margin: 0; }
+.section-body p { text-wrap: pretty; }
+
+/* ── 3. Parts ────────────────────────────────────────────────────
+   A part is one group inside a section: a label, then a block or two.
+   Parts sit the same distance apart in every section. */
+.part { margin-top: var(--part-gap); }
+.section-body .part > * + * { margin-top: 24px; }
+.section-body .part > .label + * { margin-top: 0; }
+.section-body .part > .big-line + .note { margin-top: 16px; }
+
+/* ── 4. Blocks ───────────────────────────────────────────────────
+   Rows      a label at the left and a line at the right, a hairline
+             between them, as on the deck. .flat drops the label.
+   Lines     a line in the serif with a note at the right.
+   Stats     a big number over its line, three across.
+   Bars      pp.css bars, restyled.
+   Quotes    a quote in the serif with the speaker under it.
+   Table     pp.css data table, restyled.
+   Placeholder, image grid, logo tiles. */
+.section-body .rows { margin: 0; padding: 0; background: none; border: 0; }
+.section-body .rows .row {
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 24px;
+  padding: 16px 0;
+  border-top: 1px solid var(--outline);
+}
+.section-body .rows.flat .row { grid-template-columns: 1fr; }
+.row-lab { font-family: var(--ui); font-weight: 500; font-size: 17px; line-height: 1.5; letter-spacing: -0.008em; }
+.section-body .row-text { font-size: 17px; line-height: 1.5; max-width: var(--measure); }
+.row-text .soft { color: var(--ink-soft); }
+
+.lines { display: grid; }
+.line {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  gap: 40px;
+  align-items: baseline;
+  padding: 20px 0;
+  border-top: 1px solid var(--outline);
+}
+.section-body .line p { margin: 0; max-width: none; }
+.section-body .line .line-text {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(22px, 2.1vw, 28px);
+  line-height: 1.22;
+  letter-spacing: -0.016em;
+  text-wrap: balance;
+}
+.section-body .line .line-note { font-size: 17px; line-height: 1.5; color: var(--ink-soft); }
+
+.stats { display: grid; grid-template-columns: repeat(var(--per-row, 3), minmax(0, 1fr)); column-gap: 32px; row-gap: 32px; }
+.stat { border-top: 1px solid var(--outline); padding-top: 18px; }
+.section-body .stat p { margin: 0; max-width: none; }
+.section-body .stat .stat-num {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(48px, 5.4vw, 76px);
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: tabular-nums;
+}
+.section-body .stat .stat-text { margin-top: 14px; font-size: 17px; line-height: 1.45; }
+.section-body .stat .stat-source { margin-top: 6px; font-size: 14px; color: var(--ink-soft); }
+
+.section-body .bars { grid-template-columns: minmax(0, 220px) minmax(0, 1fr); gap: 14px 24px; margin-top: 0; }
+.section-body .bars-label { font-family: var(--ui); font-size: 17px; line-height: 1.4; }
+.section-body .bar-track { max-width: none; height: 10px; background: var(--tile); }
+.section-body .bar-value { font-size: 15px; min-width: 3.5ch; text-align: right; }
+
+.quotes { display: grid; }
+.quote { margin: 0; padding: 22px 0; border-top: 1px solid var(--outline); }
+.quote blockquote {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: clamp(22px, 2.2vw, 30px);
+  line-height: 1.28;
+  letter-spacing: -0.016em;
+  max-width: 34ch;
+  text-wrap: pretty;
+}
+.quote figcaption { margin-top: 12px; font-family: var(--ui); font-weight: 500; font-size: 15px; color: var(--ink-soft); }
+
+.section-body .table-wrap { margin-top: 0; }
+.section-body .data-table { font-size: 16px; line-height: 1.45; }
+.section-body .data-table th { font-size: 14px; font-weight: 500; color: var(--ink-soft); padding: 0 20px 10px 0; border-bottom: 1px solid var(--outline); }
+.section-body .data-table tbody th { font-size: 16px; font-weight: 500; color: var(--ink); padding: 12px 20px 12px 0; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.section-body .data-table td { padding: 12px 20px 12px 0; border-bottom-color: var(--hairline); }
+.section-body .data-table tr:last-child th { border-bottom: 0; }
+.section-body .data-table th:last-child, .section-body .data-table td:last-child { padding-right: 0; }
+
+/* Placeholder. A gray tile with a short caption centered in it, as on
+   the deck. --ratio sets its shape. Replace the div with the image. */
+.ph {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  aspect-ratio: var(--ratio, 16 / 9);
+  padding: 14px;
+  background: var(--tile);
+  font-family: var(--ui);
+  font-weight: 500;
+  font-size: 15px;
+  line-height: 1.3;
+  color: var(--ink-soft);
+}
+.photo { display: block; width: 100%; aspect-ratio: var(--ratio, 16 / 9); object-fit: cover; }
+.fig { margin: 0; }
+.fig figcaption { margin-top: 10px; font-family: var(--ui); font-size: 15px; line-height: 1.4; color: var(--ink-soft); }
+.grid { display: grid; grid-template-columns: repeat(var(--per-row, 3), minmax(0, 1fr)); gap: 12px; }
+
+/* Logo tiles. White with a hairline in both themes, since the logos
+   are dark. Every logo is set in black. The client's own is at full
+   strength and the others step back with .soft. --w sets a logo's
+   width as a share of its tile. */
+.logos { display: grid; grid-template-columns: repeat(var(--per-row, 4), minmax(0, 1fr)); gap: 12px; }
+.logo-tile {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  aspect-ratio: 3 / 2;
+  padding: 24px;
+  background: #FFFFFF;
+  border: 1px solid color-mix(in srgb, #151515 18%, transparent);
+}
+.logo-tile img { display: block; width: var(--w, 60%); height: auto; filter: brightness(0); }
+.logo-tile.soft > * { opacity: 0.32; }
+.logo-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3em;
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: clamp(20px, 2.2vw, 30px);
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: #111111;
+}
+.logo-name img { width: 0.96em; }
+
+/* ── 5. Small screens ────────────────────────────────────────────
+   pp.css stacks the rail over the section. Blocks go to one column,
+   grids to two across. */
+@media (max-width: 820px) {
+  :root { --part-gap: 44px; }
+  .section-grid { grid-template-columns: 1fr; }
+  .rail-number { font-size: 30px; margin-bottom: 4px; }
+  .section-body h2 { font-size: 30px; }
+  .section-body .rows .row { grid-template-columns: 1fr; gap: 2px; padding: 14px 0; }
+  .line { grid-template-columns: 1fr; gap: 6px; padding: 16px 0; }
+  .stats { grid-template-columns: 1fr; row-gap: 24px; }
+  .section-body .bars { grid-template-columns: 1fr; gap: 6px; }
+  .section-body .bars .bars-label:not(:first-child) { margin-top: 10px; }
+  .grid, .logos { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .logo-tile { padding: 16px; }
+}
+
+/* ── 6. Print ────────────────────────────────────────────────────
+   pp-print.css flattens every surface to white with black ink. These
+   keep a block from splitting across two pages. */
+@media print {
+  .ph { border: 1pt solid #000; background: #FFF; color: #000; }
+  .part > .label { break-after: avoid; }
+  .row, .line, .stat, .quote, .fig, .ph, .logo-tile, .data-table tr, .bars { break-inside: avoid; }
+}
+</style>
+<style id="jackson">
+/* Styles added for content. Keep any new rule here so a newer version
+   of the page's own style block above can drop in. Rules marked
+   "Ask Michael" change one of his settings. */
+
+/* Page width. pp.css caps the page at 1120px. Widened about 14% so the
+   three-across stats, tables and bars have room. Prose still stops at
+   --measure. Ask Michael. */
+.stack { max-width: 1280px; }
+
+/* Text roles inside a part, from most to least read:
+     p (no class)    the intro under a part's headline. Ink, 18px.
+     .note.chart-title  the title above a set of bars. Ink, 15px medium.
+     .note.source    a source or definition line under a block. Soft,
+                     14px, the same as .stat-source.
+   Michael's .note (soft, 17px) put intros and sources at the same size
+   and color, so the reading text looked secondary. Ask Michael. */
+.section-body .part > p:not([class]) {
+  font-size: 18px;
+  line-height: 1.6;
+  color: var(--ink);
+  max-width: var(--measure);
+  margin-bottom: 0;
+}
+.section-body p.note.chart-title { font-size: 15px; line-height: 1.4; font-weight: 500; color: var(--ink); }
+.section-body p.note.source,
+.section-body .fig figcaption { font-size: 14px; line-height: 1.5; color: var(--ink-soft); max-width: var(--measure); }
+/* A source inside a row's text drops to its own line, at source size. */
+.section-body .row-text .soft { display: block; margin-top: 6px; font-size: 14px; line-height: 1.5; }
+/* The note in a line is read as content, so it takes the ink. */
+.section-body .line .line-note { color: var(--ink); }
+
+/* Spacing inside a part. Michael's block zeroes the top margin on
+   notes, rows, tables and bars, which wins over the part spacing.
+   Order matters: later rules win at equal weight.
+     label to what follows 18 · headline to intro 20 · intro to intro
+     20 · anything to a block 32 · block to its source 18 · above a
+     chart title 40 · chart title to its bars 18 · between parts 72 */
+:root { --part-gap: 72px; }
+.section-body .label { margin-bottom: 18px; }
+.section-body .part > :not(.label) + :is(.rows, .table-wrap, .bars) { margin-top: 32px; }
+.section-body .part > * + p { margin-top: 32px; }
+.section-body .part > :not(.label) + :is(.stats, .quotes, .lines, .logos, .fig) { margin-top: 32px; }
+.section-body .part > .big-line + p { margin-top: 20px; }
+.section-body .part > p:not([class]) + p:not([class]) { margin-top: 20px; }
+.section-body .part > * + p.note.source { margin-top: 18px; }
+.section-body .part > * + p.note.chart-title { margin-top: 40px; }
+.section-body .part > .big-line + p.note.chart-title,
+.section-body .part > .label + p.note.chart-title { margin-top: 20px; }
+.section-body .part > .chart-title + :is(.bars, .table-wrap) { margin-top: 18px; }
+.section-body .part > .logos + .table-wrap { margin-top: 28px; }
+
+/* Bars stop near the text measure, so a value sits close to its bar
+   instead of at the far edge of a 1,000px column. */
+.section-body .bars { max-width: 860px; }
+
+/* A single stat would run its line across the full column. Keep it to
+   the text measure. */
+.section-body .stats[style*="--per-row: 1"] .stat-text,
+.section-body .stats[style*="--per-row: 1"] .stat-source { max-width: var(--measure); }
+
+/* Screenshots that keep their own shape (not .photo) stay at a
+   readable size with a hairline, since the ad is white on white. */
+.section-body .fig > img:not(.photo) { display: block; max-width: min(100%, 560px); height: auto; border: 1px solid var(--outline); }
+
+/* Stats in a row share their rows. Each stat spans three rows of the
+   stats grid (number, line, source), so when one number wraps to two
+   lines ("Near record low"), every line and source in that row still
+   starts at the same height. */
+.section-body .stat { display: grid; grid-row: span 3; grid-template-rows: subgrid; row-gap: 0; align-content: start; }
+
+/* Big numbers. Some stats on this page are words ("Healthspan",
+   "Near record low"). At 76px a word runs past its column three
+   across, so the size tops out at 58px. Ask Michael. */
+.section-body .stat .stat-num { font-size: clamp(36px, 3.9vw, 58px); }
+
+/* Small screens. Body text steps back to 17px. */
+@media (max-width: 820px) {
+  :root { --part-gap: 52px; }
+  .section-body .part > p:not([class]) { font-size: 17px; }
+  .section-body .bars { max-width: none; }
+  /* Stats stack one per row here, so the numbers have room to read. */
+  .section-body .stat .stat-num { font-size: 48px; }
+}
+</style>
+<link rel="stylesheet" href="https://share.parallelpath.com/_assets/css/pp-print.css">
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pp-logo" viewBox="0 0 1293 199.56"><path d="m20.33,171.14v-100.93c0-16.41-7.59-16.9-20.33-19.35v-7.35h74.23c41.89,0,75.21,11.27,75.21,45.32s-32.58,49.98-79.62,49.98c-3.92,0-3.92-10.53,0-10.53,33.56,0,39.2-18.62,39.2-37.97,0-18.13-4.16-36.01-32.34-36.01-14.94,0-17.88,3.92-17.88,11.27v105.59c0,16.41,7.59,16.9,20.33,19.35v7.35H0v-7.35c12.74-2.45,20.33-2.94,20.33-19.35Z"/><path d="m212.2,180.21c-8.33,8.82-21.8,19.35-40.67,19.35-15.43,0-31.36-7.1-31.36-25.97,0-22.05,21.07-27.44,50.71-36.01,7.59-2.45,16.66-3.92,21.31-11.02v-4.65c0-19.35-7.84-23.27-22.54-23.27-4.16,0-6.12,2.45-7.59,6.37-6.86,19.6-12.74,25.48-21.07,25.48s-12.74-5.63-12.74-11.76c0-18.62,39.69-30.87,61.74-30.87,24.74,0,37.73,14.45,37.73,37.73v48.26c0,7.59,8.08,9.8,18.37,3.67v7.1c-10.29,7.1-17.39,11.76-31.85,14.94-10.53,0-21.31-9.31-22.05-19.35Zm-21.56,3.18c8.08,0,15.43-5.63,21.56-13.72v-28.42l-18.13,4.9c-12.74,3.68-18.13,11.76-18.13,20.09,0,9.06,5.14,17.15,14.7,17.15Z"/><path d="m280.14,176.29v-53.9c0-8.82-1.96-13.72-17.39-15.19v-6.86c17.39-2.69,33.81-6.61,50.22-14.21l4.9,4.65-4.41,29.89h7.35c8.57-22.05,17.39-34.54,32.09-34.54,3.67,0,6.12.49,9.55,1.96v32.09c-5.88-2.94-11.51-3.68-16.17-3.68-22.05,0-30.62,17.64-30.62,34.3v25.48c0,10.78,5.88,12,18.13,14.21v7.35h-71.05v-7.35c11.51-2.2,17.39-3.43,17.39-14.21Z"/><path d="m430.61,180.21c-8.33,8.82-21.8,19.35-40.67,19.35-15.43,0-31.36-7.1-31.36-25.97,0-22.05,21.07-27.44,50.71-36.01,7.59-2.45,16.66-3.92,21.31-11.02v-4.65c0-19.35-7.84-23.27-22.54-23.27-4.16,0-6.12,2.45-7.59,6.37-6.86,19.6-12.74,25.48-21.07,25.48s-12.74-5.63-12.74-11.76c0-18.62,39.69-30.87,61.74-30.87,24.74,0,37.73,14.45,37.73,37.73v48.26c0,7.59,8.08,9.8,18.37,3.67v7.1c-10.29,7.1-17.39,11.76-31.85,14.94-10.53,0-21.31-9.31-22.05-19.35Zm-21.56,3.18c8.08,0,15.43-5.63,21.56-13.72v-28.42l-18.13,4.9c-12.74,3.68-18.13,11.76-18.13,20.09,0,9.06,5.14,17.15,14.7,17.15Z"/><path d="m496.41,176.29v-85.17c0-8.82.24-43.26-17.88-44.97v-6.86c17.39-1.96,33.56-6.37,48.51-13.96l4.9,4.65v146.31c0,10.78,5.14,12,17.88,14.21v7.35h-71.29v-7.35c12.74-2.2,17.88-3.43,17.88-14.21Z"/><path d="m563.5,176.29V36.26c0-8.82.24-13.72-17.88-15.43v-6.86c17.39-1.96,33.56-6.37,48.51-13.96l4.9,4.65v171.63c0,10.78,5.14,12,17.88,14.21v7.35h-71.29v-7.35c12.74-2.2,17.88-3.43,17.88-14.21Z"/><path d="m609.05,144.44c0-36.01,27.93-56.59,58.8-56.59,37.48,0,56.35,30.38,46.3,54.39h-69.09c3.18,23.76,17.88,38.22,39.2,38.22,11.02,0,21.07-3.92,25.97-10.29l5.14,4.16c-6.37,15.68-24.5,25.23-47.53,25.23-34.05,0-58.8-21.31-58.8-55.12Zm72.27-12.25c3.18-17.15-1.71-34.3-16.17-34.3-11.27,0-20.82,10.78-20.82,33.81v.49h36.99Z"/><path d="m729.46,176.29V36.26c0-8.82.24-13.72-17.88-15.43v-6.86c17.39-1.96,33.56-6.37,48.51-13.96l4.9,4.65v171.63c0,10.78,5.14,12,17.88,14.21v7.35h-71.29v-7.35c12.74-2.2,17.88-3.43,17.88-14.21Z"/><path d="m1026.33,179.47c-8.33,8.82-21.8,19.35-40.67,19.35-15.43,0-31.36-7.1-31.36-25.97,0-22.05,21.07-27.44,50.71-36.01,7.59-2.45,16.66-3.92,21.31-11.02v-4.65c0-19.35-7.84-23.27-22.54-23.27-4.16,0-6.12,2.45-7.59,6.37-6.86,19.6-12.74,25.48-21.07,25.48s-12.74-5.63-12.74-11.76c0-18.62,39.69-30.87,61.74-30.87,24.74,0,37.73,14.45,37.73,37.73v48.26c0,7.6,8.08,9.8,18.37,3.68v7.1c-10.29,7.1-17.39,11.76-31.85,14.94-10.53,0-21.31-9.31-22.05-19.35Zm-21.56,3.18c8.08,0,15.43-5.63,21.56-13.72v-28.42l-18.13,4.9c-12.74,3.68-18.13,11.76-18.13,20.09,0,9.06,5.14,17.15,14.7,17.15Z"/><path d="m1086.06,178.25v-75.21h-18.62v-9.8c16.66-6.13,32.34-15.68,44.83-27.19h9.31v25.23l29.4-2.69c-.49,5.39-.73,9.06-.73,14.45h-28.66v65.17c0,9.31,3.18,12.74,9.8,12.74,5.88,0,15.92-1.96,21.8-3.92v8.82c-10.04,3.92-27.93,9.55-41.89,13.72-14.94,0-25.23-12-25.23-21.31Z"/><path d="m1241.31,175.55v-47.04c0-16.9-5.88-21.8-14.45-21.8-5.39,0-12.74,1.96-21.31,12.25v56.59c0,10.78,4.9,12,13.47,14.21v7.35h-66.88v-7.35c12.74-2.2,17.88-3.43,17.88-14.21v-110.49c0-8.82.24-13.72-17.88-15.43v-6.86c17.39-1.96,33.56-6.37,48.51-13.96l4.9,4.65v74.97c10.53-11.51,21.07-21.31,39.44-21.31,26.21,0,31.85,20.82,31.85,37.73v50.71c0,10.78,4.9,12,16.17,14.21v7.35h-65.17v-7.35c8.57-2.2,13.47-3.43,13.47-14.21Z"/><path d="m834.45,170.09v-100.93c0-16.41-7.59-16.9-20.33-19.35v-7.35h74.23c41.89,0,75.21,11.27,75.21,45.32s-32.58,49.98-79.62,49.98c-3.92,0-3.92-10.53,0-10.53,33.56,0,39.2-18.62,39.2-37.97,0-18.13-4.16-36.01-32.34-36.01-14.94,0-17.88,3.92-17.88,11.27v105.59c0,16.41,7.59,16.9,20.33,19.35v7.35h-79.13v-7.35c12.74-2.45,20.33-2.94,20.33-19.35Z"/></symbol>
+  <symbol id="pp-badge" viewBox="0 0 510.42 429"><path d="m437.86,26.81C403.75,9.02,357.43,0,300.2,0H0v100.14l37.42,7.2s6.03,1.14,6.96,1.32v211.68c-.94.18-7.02,1.33-7.02,1.33l-37.36,7.18v100.14h356.95v-100.14l-37.42-7.19s-6.03-1.14-6.96-1.32v-20.75c55.36-2.72,101.87-15.86,135.47-38.41,40.81-27.4,62.39-67.58,62.39-116.2,0-51.81-25.77-93.78-72.56-118.17Zm-124.59,162.38c-.24,0-.48,0-.71.01v-73.34h0v-5.3c1.76-.4,5.1-.88,11.03-.88,25.1,0,32.76,8.94,32.76,38.28,0,26.74-6.86,41.23-43.07,41.23Z"/></symbol>
+</svg>
+
+<header class="siteheader">
+  <svg class="pp-logo" role="img" aria-label="Parallel Path"><use href="#pp-logo"></use></svg>
+  <div class="pill-group"><span class="pill light">SafelyYou</span></div>
+</header>
+
+<main>
+<div class="stack">
+
+  <!-- Hero. The client, the piece, and the contents. A row in the
+       contents for every section, numbered by hand. -->
+  <div class="card dark hero">
+    <div class="hero-grid">
+      <div class="hero-main">
+        <h1>SafelyYou<span class="h1-sub">Background Research</span></h1>
+      </div>
+      <nav class="toc" aria-label="Contents">
+        <a href="#overview"><span class="toc-num">01</span> Overview</a>
+        <a href="#market"><span class="toc-num">02</span> The market moment</a>
+        <a href="#category"><span class="toc-num">03</span> Where the category is headed</a>
+        <a href="#buyers"><span class="toc-num">04</span> What buyers see when they look</a>
+        <a href="#audiences"><span class="toc-num">05</span> Who we're talking to</a>
+        <a href="#additional"><span class="toc-num">06</span> Additional research</a>
+        <a href="#learnings"><span class="toc-num">07</span> Learnings and assumptions</a>
+        <a href="#sources"><span class="toc-num">08</span> Sources</a>
+      </nav>
+    </div>
+  </div>
+
+  <!-- 01 Overview -->
+  <section class="card" id="overview">
+    <div class="section-grid">
+      <div class="rail-number">01</div>
+      <div class="section-body">
+        <h2>Overview</h2>
+        <p class="lede">Our process starts with immersion. The recommendation is rooted in our research into the market, SafelyYou's business, its customers and its competitors.</p>
+
+        <div class="part">
+          <h3 class="label">At a glance</h3>
+          <div class="stats">
+            <div class="stat"><p class="stat-num">998</p><p class="stat-text">competitor ads and social posts reviewed from Sage, Inspiren, Teton and Nobi</p></div>
+            <div class="stat"><p class="stat-num">360</p><p class="stat-text">AI answers read and coded, across ChatGPT, Gemini, Claude, Perplexity and Google</p></div>
+            <div class="stat"><p class="stat-num">91</p><p class="stat-text">quotes from operators and capital partners, from 27 public sources</p></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">What we did</h3>
+          <p>Since our kickoff, we've asked AI tools the questions operators and capital partners ask, read the earnings calls where capital partners talk money, coded what competitors post and advertise, tracked how buyers search, and studied what other countries, and brands that faced similar privacy concerns, learned first. Here's the work behind what follows.</p>
+          <div class="rows">
+            <div class="row"><div class="row-lab">AI answer audit</div><div class="row-text">360 answers from 5 AI platforms to 24 operator and investor questions. Section 04.</div></div>
+            <div class="row"><div class="row-lab">Competitor channels</div><div class="row-text">998 ads and social posts from Sage, Inspiren, Teton and Nobi, plus their homepages. Section 04.</div></div>
+            <div class="row"><div class="row-lab">Search</div><div class="row-text">45 search terms tracked in Ahrefs and Semrush. Section 04.</div></div>
+            <div class="row"><div class="row-lab">Voice of the customer</div><div class="row-text">91 quotes from 27 public sources, and 7 earnings calls from Welltower, Ventas, Sonida and Brookdale. Section 05.</div></div>
+            <div class="row"><div class="row-lab">Privacy lessons</div><div class="row-text">About 770 ads from brands that faced similar privacy concerns: Ring, Flock and Eufy. Section 06.</div></div>
+            <div class="row"><div class="row-lab">Stakeholder conversations</div><div class="row-text">Kickoff and follow-up conversations with SafelyYou leaders. Section 07.</div></div>
+            <div class="row"><div class="row-lab">Other markets</div><div class="row-text">6 countries compared on how they adopted monitoring and the policies behind it. Section 06.</div></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">How to use this page</h3>
+          <p>Each section covers one part of the research: what we looked at and what we found, with a source under every number. Read it straight through or jump to what matters to your team. It's yours to share.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 The market moment -->
+  <section class="card" id="market">
+    <div class="section-grid">
+      <div class="rail-number">02</div>
+      <div class="section-body">
+        <h2>The market moment</h2>
+        <p class="lede">Occupancy is high and still climbing. With buildings full, operators are focused on the quality of care, liability and NOI.</p>
+
+        <div class="part">
+          <h3 class="label">Demand is climbing</h3>
+          <p class="big-line">Assisted living is filling faster than operators can build or adopt the technology to keep up.</p>
+          <div class="stats">
+            <div class="stat"><p class="stat-num">89.5%</p><p class="stat-text">Senior housing occupancy in the first quarter of 2026. Half of primary markets are at 90% or higher.</p><p class="stat-source">Source: NIC, Senior Housing News</p></div>
+            <div class="stat"><p class="stat-num">A third</p><p class="stat-text">Growth in the 80+ population by 2030, about 5 million more people.</p><p class="stat-source">Source: NIC</p></div>
+            <div class="stat"><p class="stat-num">Near record low</p><p class="stat-text">New construction, held back by building, labor and capital costs.</p><p class="stat-source">Source: PwC, GlobeSt</p></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Adoption is slow</h3>
+          <div class="stats">
+            <div class="stat"><p class="stat-num">8.3%</p><p class="stat-text">Communities running several AI systems. Another 40.5% are just starting to explore AI.</p><p class="stat-source">Source: McKnight's Senior Living</p></div>
+            <div class="stat"><p class="stat-num">26.1%</p><p class="stat-text">Operators who feel very confident applying new technology.</p><p class="stat-source">Source: McKnight's Senior Living</p></div>
+            <div class="stat"><p class="stat-num">77%</p><p class="stat-text">Operators who name interoperability a core problem. Data security is their top-rated concern.</p><p class="stat-source">Source: WTWH Media, McKnight's Senior Living</p></div>
+          </div>
+          <p>Slow, cautious adoption favors a long-term partner that works with the systems operators already run and keeps up as acuity rises. The standard-of-care approach puts SafelyYou in that role.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Quality of care</h3>
+          <p class="big-line">Full buildings move the pressure to care, risk and margin.</p>
+          <p>With demand covered, operators answer to families on care, to insurers on risk, and to capital partners on NOI.</p>
+          <div class="stats">
+            <div class="stat"><p class="stat-num">Healthspan</p><p class="stat-text">Wellness and healthspan, the years lived in good health, have replaced amenities as the priority.</p><p class="stat-source">Source: PwC</p></div>
+            <div class="stat"><p class="stat-num">46%</p><p class="stat-text">Adults 80 and older who see technology as an ally in healthy aging.</p><p class="stat-source">Source: AARP</p></div>
+            <div class="stat"><p class="stat-num">83.6%</p><p class="stat-text">Assisted living fall claims that involve a resident with dementia.</p><p class="stat-source">Source: CNA</p></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Liability</h3>
+          <div class="stats">
+            <div class="stat"><p class="stat-num">53%</p><p class="stat-text">Assisted living insurance claims that involve a fall. Falls are also 54% of AL liability cases since 2017.</p><p class="stat-source">Source: CNA, MedPro Group</p></div>
+            <div class="stat"><p class="stat-num">$275K</p><p class="stat-text">Average cost of a fall claim involving a resident with dementia.</p><p class="stat-source">Source: CNA</p></div>
+            <div class="stat"><p class="stat-num">$150K to $350K</p><p class="stat-text">Typical slip-and-fall settlements, then and now.</p><p class="stat-source">Source: Amwins</p></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">NOI</h3>
+          <div class="stats">
+            <div class="stat"><p class="stat-num">$15B</p><p class="stat-text">Senior housing transactions in 2025, a record. The sector led all major property types in one-year returns.</p><p class="stat-source">Source: NIC</p></div>
+            <div class="stat"><p class="stat-num">56.2%</p><p class="stat-text">Share of budget that goes to staff pay, and 90% of operators report rising staffing costs.</p><p class="stat-source">Source: Ziegler</p></div>
+            <div class="stat"><p class="stat-num">~$136K</p><p class="stat-text">What one resident pays over an average stay: a $6,200 monthly median over about 22 months.</p><p class="stat-source">Source: Parallel Path calculation from CareScout</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Where the category is headed -->
+  <section class="card" id="category">
+    <div class="section-grid">
+      <div class="rail-number">03</div>
+      <div class="section-body">
+        <h2>Where the category is headed</h2>
+        <p class="lede">Insurers and regulators are raising the bar on resident safety. Fall detection is the first technology crossing from optional to expected.</p>
+
+        <div class="part">
+          <h3 class="label">The adoption track</h3>
+          <p class="big-line">Senior living technology climbs the same track, and fall detection is near the top.</p>
+          <div class="rows">
+            <div class="row"><div class="row-lab">Emerging</div><div class="row-text">AI documentation and decision support</div></div>
+            <div class="row"><div class="row-lab">Early adopter</div><div class="row-text">Telehealth and resident engagement</div></div>
+            <div class="row"><div class="row-lab">Expected, crossing now</div><div class="row-text">Fall detection. About a quarter of nonprofit providers use automatic fall detection today, and 29% plan to invest more in it in 2026.</div></div>
+            <div class="row"><div class="row-lab">Standard of care</div><div class="row-text">EHRs, and wander management in memory care</div></div>
+          </div>
+          <p class="note source">Source: Parallel Path assessment. Figures from the 2026 CTO Hotline survey (Ziegler, Link-age, LeadingAge CAST).</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Outside signals</h3>
+          <p class="big-line">Insurers are asking first, and the rules are starting to follow.</p>
+          <div class="rows">
+            <div class="row"><div class="row-lab">Insurers</div><div class="row-text">Underwriters now ask operators for details on monitoring technology and fall detection systems when they price coverage. <span class="soft">Amwins</span></div></div>
+            <div class="row"><div class="row-lab">Skilled nursing goes first</div><div class="row-text">In October 2025, CMS broadened what counts as a fall on the nursing home resident assessment, which feeds its fall quality measures. Ohio has let nursing home residents put cameras in their rooms since 2022, and bills in both chambers would extend that right to assisted living. <span class="soft">CMS MDS 3.0 RAI Manual v1.20.1, Ohio General Assembly (SB 58, SB 154)</span></div></div>
+            <div class="row"><div class="row-lab">Residents and families</div><div class="row-text">Since January 2025, Rhode Island has let residents of nursing homes and assisted living put cameras in their own rooms, with written consent from any roommate. <span class="soft">Rhode Island General Assembly, Rhode Island Department of Health</span></div></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">What it means for SafelyYou</h3>
+          <p>Insurers already ask about fall detection, and the rules are moving toward more monitoring. If that continues, capital partners will start weighing what the technology costs against what falls cost, and against the cost of adding it later under pressure. That math favors operators who adopt early.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 What buyers see when they look. AI answer audit first, then
+       search, then competitors' own channels. -->
+  <section class="card" id="buyers">
+    <div class="section-grid">
+      <div class="rail-number">04</div>
+      <div class="section-body">
+        <h2>What buyers see when they look</h2>
+        <p class="lede">SafelyYou is in a strong position. AI tools name it first across platforms, competitors bid on its name, and its branded search outpaces most of the competitive set. Building on that base means positioning SafelyYou just as clearly for assisted living, so buyers know it serves both memory care and assisted living.</p>
+
+        <div class="part">
+          <h3 class="label">How we did it</h3>
+          <p class="big-line">We asked like operators.</p>
+          <p>We asked ChatGPT, Gemini, Claude, Perplexity and Google's AI Overviews 24 questions an operator or capital partner would ask, from "what's the best fall detection system for assisted living" to "what do insurers look for when underwriting assisted living liability." We asked each one three times and recorded everything that came back: the answers, the sources they lean on and the companies they name.</p>
+          <p>Some questions named no brand, some put SafelyYou head to head with Sage, Inspiren and Teton, and some asked the ROI, NOI and insurance questions a capital partner would. We went broad on purpose, to see where SafelyYou shows up unprompted, not just how it compares once someone knows the name.</p>
+          <div class="stats">
+            <div class="stat"><p class="stat-num">5</p><p class="stat-text">AI platforms: ChatGPT, Gemini, Claude, Perplexity and Google AI Overviews</p></div>
+            <div class="stat"><p class="stat-num">24</p><p class="stat-text">operator and investor questions</p></div>
+            <div class="stat"><p class="stat-num">360</p><p class="stat-text">answers read and coded</p></div>
+          </div>
+          <p class="note source">Source: Parallel Path AI answer audit, US, Dec 3, 2026. Answers vary from run to run, so each question ran three times.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">AI answers</h3>
+          <p class="big-line">Ask about fall detection, and AI names SafelyYou first.</p>
+          <p>With no brand in the question, SafelyYou came up in about half of memory care and assisted living answers. In memory care it was listed first nearly every time. In assisted living it slipped down the list, first in only 4 of 12 mentions on the "best system" question. Inspiren came up in about a quarter of answers.</p>
+          <p class="note chart-title">Share of answers that name each company, memory care questions</p>
+          <div class="bars">
+            <span class="bars-label">SafelyYou</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 52%"></span></span><span class="bar-value">52%</span></span>
+            <span class="bars-label">Inspiren</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 25%"></span></span><span class="bar-value">25%</span></span>
+            <span class="bars-label">Teton</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 12%"></span></span><span class="bar-value">12%</span></span>
+            <span class="bars-label">Sage</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 15%"></span></span><span class="bar-value">15%</span></span>
+          </div>
+          <p class="note chart-title">Share of answers that name each company, assisted living questions</p>
+          <div class="bars">
+            <span class="bars-label">SafelyYou</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 49%"></span></span><span class="bar-value">49%</span></span>
+            <span class="bars-label">Inspiren</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 28%"></span></span><span class="bar-value">28%</span></span>
+            <span class="bars-label">Teton</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 13%"></span></span><span class="bar-value">13%</span></span>
+            <span class="bars-label">Sage</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 3%"></span></span><span class="bar-value">3%</span></span>
+          </div>
+          <p class="note source">Source: Parallel Path AI answer audit. Memory care: 4 questions, 60 answers. Assisted living: 5 questions, 75 answers.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Google AI Overviews</h3>
+          <p class="big-line">Asked about assisted living, Google answers for families.</p>
+          <p>On "what's the best fall detection system for assisted living," Google's AI Overview recommended consumer alert pendants in all three runs. Across the unbranded assisted living questions it named SafelyYou in 3 of 15 answers, while Gemini named it in 13 of 15.</p>
+          <div class="quotes">
+            <figure class="quote"><blockquote>&ldquo;Medical Guardian and Bay Alarm Medical stand out as top fall detection systems for older adults&hellip;&rdquo;</blockquote><figcaption>Google AI Overview, asked &ldquo;What's the best fall detection system for assisted living?&rdquo;</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Head to head</h3>
+          <p class="big-line">SafelyYou gets the memory care wing. Competitors get the building.</p>
+          <p>In head-to-head answers, AI called Sage and Inspiren the broader platform about 6 times in 10, and SafelyYou less than half the time. Asked directly, every answer said SafelyYou works in assisted living, but without that question the memory care version wins. Most answers that name SafelyYou never mention its clinical team.</p>
+          <div class="quotes">
+            <figure class="quote"><blockquote>&ldquo;SafelyYou acts as an automated visual safety net, whereas Sage functions as a centralized care-delivery and communication operating system.&rdquo;</blockquote><figcaption>Gemini, asked &ldquo;SafelyYou vs Sage&rdquo;</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">ROI, NOI and insurance</h3>
+          <p class="big-line">The money questions have no vendor in them.</p>
+          <p>Asked about ROI, NOI, insurance and what investors expect, AI rarely named any fall detection company. SafelyYou appeared in 20 of 75 answers, and the insurance question named none in 15 tries.</p>
+          <div class="stats" style="--per-row: 2">
+            <div class="stat"><p class="stat-num">20 of 75</p><p class="stat-text">ROI, NOI, insurance and investor answers that name SafelyYou</p></div>
+            <div class="stat"><p class="stat-num">0 of 15</p><p class="stat-text">insurance underwriting answers that name any fall detection company</p></div>
+          </div>
+          <p class="note source">Source: Parallel Path AI answer audit</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Cited sources</h3>
+          <p class="big-line">Someone else is writing the comparison.</p>
+          <p>SafelyYou's own site is the source AI cites most. Second is Butlr, whose "best fall detection systems" and "SafelyYou alternatives" posts feed the comparison answers.</p>
+          <p class="note chart-title">Share of all 360 answers that cite each site</p>
+          <div class="bars">
+            <span class="bars-label">safely-you.com</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 36%"></span></span><span class="bar-value">36%</span></span>
+            <span class="bars-label">butlr.com</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 22%"></span></span><span class="bar-value">22%</span></span>
+            <span class="bars-label">seniorhousingnews.com</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 11%"></span></span><span class="bar-value">11%</span></span>
+            <span class="bars-label">mcknightsseniorliving.com</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 10%"></span></span><span class="bar-value">10%</span></span>
+            <span class="bars-label">inspiren.com</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 10%"></span></span><span class="bar-value">10%</span></span>
+            <span class="bars-label">teton.ai</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 7%"></span></span><span class="bar-value">7%</span></span>
+          </div>
+          <p class="note source">Source: Parallel Path AI answer audit</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Search</h3>
+          <p class="big-line">Buyers search by name, and the names are SafelyYou and Inspiren.</p>
+          <p>Outside consumer terms, about 8 in 10 searches in this category are for a company by name, and about 9 in 10 of those are for SafelyYou or Inspiren. Inspiren's branded search has climbed past SafelyYou's since early 2025. It's the lower-priced option in SafelyYou's deals, and buyers have started searching the two head to head. Nobody ranks for the non-brand terms a buyer would use.</p>
+          <p class="note chart-title">Monthly branded searches, scale 0 to 2,000</p>
+          <div class="bars">
+            <span class="bars-label">Inspiren</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 95%"></span></span><span class="bar-value">~1,900</span></span>
+            <span class="bars-label">SafelyYou</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 50%"></span></span><span class="bar-value">~1,000</span></span>
+            <span class="bars-label">Teton</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 10%"></span></span><span class="bar-value">~200</span></span>
+            <span class="bars-label">Sage</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 7.5%"></span></span><span class="bar-value">~150</span></span>
+          </div>
+          <div class="stats" style="--per-row: 1">
+            <div class="stat"><p class="stat-num">~630</p><p class="stat-text">monthly searches across every non-brand buyer, risk and category term we tracked, vs. about 112,000 for consumer terms like "assisted living"</p></div>
+          </div>
+          <p class="note source">Source: Ahrefs and Semrush, 45 US terms, Nov 10, 2026. Inspiren volume rechecked in Ahrefs and Google Trends, Dec 3, 2026. Pricing: SafelyYou sales team.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Search ads</h3>
+          <p class="big-line">Sage runs ads against SafelyYou's name.</p>
+          <p>Sage's search ad reads "Sage vs SafelyYou - More Than Fall Detection," the same platform-versus-fall-detection line the AI answers draw. SafelyYou now bids on its own name too.</p>
+          <figure class="fig">
+            <img src="../_assets/sage-ad-vs-safelyyou.png" alt="Sage search ad headlined 'Sage vs SafelyYou - More Than Fall Detection', claiming 50% fewer falls, 50% faster response times and $275 NOI per resident" width="808" height="750">
+            <figcaption>Source: Google search ad from sagehealth.com, captured Dec 2026. Claims are Sage's own.</figcaption>
+          </figure>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Competitors' own channels</h3>
+          <p class="big-line">The platform story comes from the platforms.</p>
+          <p>Inspiren uses platform or ecosystem language in a quarter of its LinkedIn posts, and Sage in about 1 in 10. SafelyYou, Teton and Nobi rarely do. They talk about falls instead, in close to half their posts. The AI answers repeat what each company says about itself.</p>
+          <div class="logos" style="--per-row: 4">
+            <div class="logo-tile soft"><img src="../_assets/logo-sage.svg" alt="Sage" style="--w: 52%"></div>
+            <div class="logo-tile soft"><img src="../_assets/logo-inspiren.svg" alt="Inspiren" style="--w: 68%"></div>
+            <div class="logo-tile soft"><span class="logo-name" role="img" aria-label="Teton"><img src="../_assets/logo-teton-icon.svg" alt=""><span>Teton</span></span></div>
+            <div class="logo-tile"><img src="../_assets/logo-safelyyou.svg" alt="SafelyYou" style="--w: 72%"></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Company</th><th scope="col" class="num">Platform words</th><th scope="col" class="num">Falls</th><th scope="col" class="num">Money words</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Inspiren</th><td class="num">25%</td><td class="num">10%</td><td class="num">8%</td></tr>
+                <tr><th scope="row">Sage</th><td class="num">11%</td><td class="num">12%</td><td class="num">4%</td></tr>
+                <tr><th scope="row">SafelyYou</th><td class="num">5%</td><td class="num">48%</td><td class="num">31%</td></tr>
+                <tr><th scope="row">Teton</th><td class="num">3%</td><td class="num">43%</td><td class="num">6%</td></tr>
+                <tr><th scope="row">Nobi</th><td class="num">6%</td><td class="num">49%</td><td class="num">0%</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note source">Share of each company's LinkedIn posts that use each kind of language. Platform words: platform, ecosystem, unified, point solution. Money words: NOI, ROI, occupancy, length of stay, census, margin.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">How each describes itself</h3>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Company</th><th scope="col">Homepage headline, Dec 3, 2026</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Sage</th><td>&ldquo;The modern nurse call and fall management platform for senior living and skilled nursing&rdquo;</td></tr>
+                <tr><th scope="row">Inspiren</th><td>&ldquo;The unified ecosystem for senior living&rdquo;</td></tr>
+                <tr><th scope="row">Teton</th><td>&ldquo;Harnessing the power of AI. To help you deliver better care.&rdquo;</td></tr>
+                <tr><th scope="row">Nobi</th><td>&ldquo;Technology for Senior Living, Designed to Belong.&rdquo;</td></tr>
+                <tr><th scope="row">SafelyYou</th><td>&ldquo;AI technology purpose-built to revolutionize senior living&rdquo;</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note source">Source: Parallel Path review of LinkedIn original posts, Dec 2025 to Oct 2026 (Sage 282, Inspiren 158, SafelyYou 140, Nobi 116, Teton 100), and company homepages read Dec 3, 2026.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Care settings</h3>
+          <p class="big-line">Nobody claims assisted living.</p>
+          <p>Across the set, 86% to 96% of LinkedIn posts name no care setting at all. SafelyYou names one most often, and memory care still outnumbers assisted living, 18 posts to 11. Sage names skilled nursing more than assisted living. Of the five homepages, only Sage's mentions assisted living.</p>
+          <p class="note chart-title">Share of LinkedIn posts that name any care setting</p>
+          <div class="bars">
+            <span class="bars-label">SafelyYou</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 14%"></span></span><span class="bar-value">14%</span></span>
+            <span class="bars-label">Nobi</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 9%"></span></span><span class="bar-value">9%</span></span>
+            <span class="bars-label">Inspiren</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 6%"></span></span><span class="bar-value">6%</span></span>
+            <span class="bars-label">Teton</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 5%"></span></span><span class="bar-value">5%</span></span>
+            <span class="bars-label">Sage</span><span class="bar"><span class="bar-track"><span class="bar-fill" style="--w: 4%"></span></span><span class="bar-value">4%</span></span>
+          </div>
+          <p class="note source">Source: Parallel Path review of LinkedIn original posts, Dec 2025 to Oct 2026. Care settings: assisted living, memory care, independent living, skilled nursing.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">What it means for SafelyYou</h3>
+          <p>SafelyYou has the attention. AI names it first, buyers search for it by name, and competitors bid on that name. What it doesn't have yet is an assisted living story, and no one else has claimed one either. The platforms are selling the whole building. SafelyYou's opening is depth in falls, told for assisted living, in the money terms capital partners use.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 05 Who we're talking to. Voice of the customer first, then who
+       they are, then SafelyYou's AL accounts in aggregate. -->
+  <section class="card" id="audiences">
+    <div class="section-grid">
+      <div class="rail-number">05</div>
+      <div class="section-body">
+        <h2>Who we're talking to</h2>
+        <p class="lede">Two buyers, two vocabularies. Operators talk about the blind spot between rounds and whether staff will use what they buy. Capital partners talk about platforms, labor and margin. In seven earnings calls, falls never came up.</p>
+
+        <div class="part">
+          <h3 class="label">How we did it</h3>
+          <p class="big-line">We listened to both buyers.</p>
+          <p>We read seven earnings calls from Welltower, Ventas, Sonida and Brookdale, the public companies that speak for capital partners and large operators. We pulled operator voices from conference sessions, podcasts, trade press interviews and customer videos, and checked every review site and app store we could find for SafelyYou, Sage, Inspiren, Teton and Nobi.</p>
+          <p>Then we sorted every quote by theme and by who said it, to hear where operators and capital partners agree and where they don't.</p>
+          <div class="stats">
+            <div class="stat"><p class="stat-num">91</p><p class="stat-text">quotes from operators, capital partners, insurers and advisors</p></div>
+            <div class="stat"><p class="stat-num">27</p><p class="stat-text">public sources, including 7 earnings calls and 13 sessions, podcasts and customer videos</p></div>
+            <div class="stat"><p class="stat-num">7</p><p class="stat-text">review sites and app stores checked across 5 vendors</p></div>
+          </div>
+          <p class="note source">Source: Parallel Path voice-of-customer review, Dec 3, 2026. Most operator quotes come from vendor-hosted videos and webinars, so satisfied customers are overrepresented.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Their words</h3>
+          <p class="big-line">Two buyers, two vocabularies.</p>
+          <p>Operators and capital partners rarely use the same words. Operators talk about what happens in the room. Capital partners talk about what happens in the portfolio. Nobody on either side links falls to NOI.</p>
+          <div class="rows">
+            <div class="row"><div class="row-lab">Operators say</div><div class="row-text">blind spot, between checks, what actually happened, root cause, fall prevention, will staff use it, one app, level of care, length of stay, dignity, independence</div></div>
+            <div class="row"><div class="row-lab">Capital partners say</div><div class="row-text">operating platform, data platform, labor efficiency, labor cost, RevPOR, margin, flow-through, occupancy, acuity</div></div>
+          </div>
+          <p class="note source">Source: Parallel Path voice-of-customer review, 91 quotes coded by theme and speaker.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">What operators need</h3>
+          <p class="big-line">Operators buy visibility, then ask for proof.</p>
+          <p>Needs is the biggest theme, with 26 quotes, 20 of them from operators. They describe a blind spot between rounds, and they want to know why a fall happened, not only that it did. Before they buy, they want proof and a plan for their staff: 14 quotes question vendor claims and 21 are about staffing.</p>
+          <div class="quotes">
+            <figure class="quote"><blockquote>&ldquo;Our core problem was visibility and early intervention.&rdquo;</blockquote><figcaption>President, Phoenix Senior Living. Senior Housing News, Jul 2026</figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;That's the difference between documenting an incident and actually understanding it.&rdquo;</blockquote><figcaption>COO, Maplewood Senior Living. Senior Housing News, Jul 2026</figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;There's lots of cool tech, but how are we going to get them to use it?&rdquo;</blockquote><figcaption>Co-CEO, Agemark Senior Living. Vendor webinar</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">What capital partners discuss</h3>
+          <p class="big-line">Capital partners talk platforms and margin. Falls never come up.</p>
+          <p>Across seven earnings calls from Welltower, Ventas, Sonida and Brookdale, nobody mentioned falls as a safety issue. Each company describes technology as its own data platform for labor and pricing. One investor, Harrison Street, says publicly that it tracks how safety initiatives relate to rent, occupancy, tenure and NOI.</p>
+          <div class="stats" style="--per-row: 1">
+            <div class="stat"><p class="stat-num">0 of 7</p><p class="stat-text">earnings calls that mention falls as a resident safety issue</p></div>
+          </div>
+          <div class="quotes">
+            <figure class="quote"><blockquote>&ldquo;doubling down on our investments in operations and technology&rdquo;</blockquote><figcaption>CEO, Welltower. Q3 2026 earnings call</figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;The platform optimizes both labor and nonlabor costs against relative occupancy, acuity and care levels&rdquo;</blockquote><figcaption>CEO, Sonida Senior Living. Q1 2026 earnings call</figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;Labor is our single largest cost item, at approximately 65% of our facility operating expenses.&rdquo;</blockquote><figcaption>CFO, Brookdale Senior Living. Q4 2025 earnings call</figcaption></figure>
+          </div>
+          <p class="note source">Source: published transcripts, Welltower Q4 2025 and Q3 2026, Ventas Q1 and Q3 2026, Sonida Q1 and Q2 2026, Brookdale Q4 2025. Harrison Street impact page.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Assisted living</h3>
+          <p class="big-line">Operators already talk about assisted living differently.</p>
+          <p>Twelve quotes set assisted living apart from memory care. In memory care, operators talk about seeing what residents can't report. In assisted living, they talk about dignity, independence and level of care, and about residents who fear a fall that means they can't come back to their assisted living.</p>
+          <div class="quotes">
+            <figure class="quote"><blockquote>&ldquo;where residents are higher-functioning and rightly protective of their independence&rdquo;</blockquote><figcaption>COO, Maplewood Senior Living, on assisted living. Senior Housing News, Jul 2026</figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;level of care, which again, I've always said, if we can figure that out, we win.&rdquo;</blockquote><figcaption>VP of Resident Services, Sagora Senior Living. Vendor webinar</figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;currently we have it only in our [memory care] &hellip; we would love to have it in our Assisted Living&rdquo;</blockquote><figcaption>Operator leader, SafelyYou customer video (auto-captions)</figcaption></figure>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Where proof comes from</h3>
+          <p class="big-line">Proof travels through peers, not reviews.</p>
+          <p>Across five vendors and seven review sites and app stores, we found three written customer reviews. All three are of SafelyYou, and all three are from 2021. Buyers in this category get their proof from peers, conferences and the trade press, so that's where both buyers spend their attention.</p>
+          <div class="stats" style="--per-row: 1">
+            <div class="stat"><p class="stat-num">3</p><p class="stat-text">written customer reviews across G2, Capterra, Software Advice, GetApp, TrustRadius, Gartner Peer Insights, app stores and Google Business</p><p class="stat-source">Source: Parallel Path review-site check, Dec 3, 2026. Employee review sites excluded.</p></div>
+          </div>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Buyer</th><th scope="col">Associations</th><th scope="col">Conferences</th><th scope="col">Trade press and research</th><th scope="col">Podcasts and broadcast</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Operator executives</th><td>Argentum, ASHA, NCAL</td><td>NIC Spring and Fall, Argentum SLEC, AHCA/NCAL Delivering Solutions, Senior Living 100, Senior Living Innovation Forum</td><td>Senior Housing News, McKnight's Senior Living, NIC AgeTech research</td><td>NIC Chats, TRANSFORM, ABC, NBC</td></tr>
+                <tr><th scope="row">Capital partners</th><td>Nareit, NIC</td><td>NIC Growth Conference, REITweek</td><td>SeniorCare Investor, GlobeSt, Bisnow, NIC AgeTech research</td><td>Bloomberg TV, CNBC</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note source">Source: Resonate, directional. Association and conference research, Nov 2026.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Who they are, roughly</h3>
+          <p>Resonate profiles of each buyer, to shape tone and media choices. Resonate builds audiences from survey and online behavior data. It can match on role, seniority and industry, but it can't isolate the executives at the roughly 2,000 operators in play, and audiences this specialized come back small. Use these profiles to shape tone and media choices, not to size or target accounts.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Operator executives</h3>
+          <p>CEOs, COOs and VPs of Clinical. They answer to capital partners and the board on NOI, and to liability insurers on risk.</p>
+          <div class="stats" style="--per-row: 2">
+            <div class="stat"><p class="stat-num">70%</p><p class="stat-text">female</p><p class="stat-source">Resonate, directional</p></div>
+            <div class="stat"><p class="stat-num">26%</p><p class="stat-text">aged 55 to 64</p><p class="stat-source">Resonate, directional</p></div>
+          </div>
+          <div class="rows">
+            <div class="row"><div class="row-lab">CEO</div><div class="row-text">Capital partner relationships, risk, NOI, keeping good staff, resident experience</div></div>
+            <div class="row"><div class="row-lab">COO</div><div class="row-text">Risk, care accountability, operational consistency, NOI</div></div>
+            <div class="row"><div class="row-lab">VP of Clinical</div><div class="row-text">Resident wellness, care quality and programming</div></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Capital partners</h3>
+          <p>REIT and private equity asset managers. They don't buy directly, but they set priorities and can steer vendor choices across the operators in their portfolio.</p>
+          <div class="stats" style="--per-row: 2">
+            <div class="stat"><p class="stat-num">80%</p><p class="stat-text">male</p><p class="stat-source">Resonate, directional</p></div>
+            <div class="stat"><p class="stat-num">50%</p><p class="stat-text">aged 65 or older</p><p class="stat-source">Resonate, directional</p></div>
+          </div>
+          <div class="rows">
+            <div class="row"><div class="row-lab">REIT asset managers</div><div class="row-text">NOI across the portfolio, share price</div></div>
+            <div class="row"><div class="row-lab">Private equity asset managers</div><div class="row-text">Sale price, risk across the portfolio</div></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">SafelyYou's assisted living accounts</h3>
+          <p class="big-line">The best AL accounts trusted SafelyYou before they bought. Net new buyers don't yet.</p>
+          <p>SafelyYou's strongest assisted living customers have four things in common, and nearly all of them started with SafelyYou in memory care. By the time assisted living came up, they already knew the product and trusted the team. The net new operators in play match on scale and ownership, but that trust hasn't been built yet. Awareness and trust have to come first, and for most of them, the first impression is what section 04 shows.</p>
+          <div class="rows">
+            <div class="row"><div class="row-lab">Big and expanding</div><div class="row-text">Multi-community operators that keep adding SafelyYou over time.</div></div>
+            <div class="row"><div class="row-lab">Memory care first</div><div class="row-text">Nearly all started with SafelyYou in memory care before adding AL.</div></div>
+            <div class="row"><div class="row-lab">Privately held</div><div class="row-text">Mostly family, founder or owner led.</div></div>
+            <div class="row"><div class="row-lab">Senior living, not health systems</div><div class="row-text">Hospitality-led AL and memory care operators.</div></div>
+          </div>
+          <p class="note source">Source: SafelyYou AL customer data, Nov 2026, in aggregate</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">What it means for SafelyYou</h3>
+          <p>Operators already have the words for assisted living, and capital partners have the money language. Nobody has tied falls to either yet. With net new operators and their capital partners, SafelyYou is starting from awareness, not trust. The first impression has to introduce assisted living and the money case together, and it will take more than one touch to earn the trust memory care customers already have.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 06 Additional research. Privacy lessons from camera brands,
+       countries that scaled monitoring, policy in US-like markets. -->
+  <section class="card" id="additional">
+    <div class="section-grid">
+      <div class="rail-number">06</div>
+      <div class="section-body">
+        <h2>Additional research</h2>
+        <p class="lede">Two lessons from outside the category apply to assisted living. Privacy promises held only when the protection was built in and on by default. And the countries that scaled monitoring did it by attaching consent rules and money to it.</p>
+
+        <div class="part">
+          <h3 class="label">How we did it</h3>
+          <p class="big-line">We looked outside the category.</p>
+          <p>We traced how Ring, Flock, Eufy and Apple handled privacy, from their ads and press releases to regulator actions and backlash. We followed how Denmark, the Netherlands and Japan brought monitoring into elder care. And we compared policy in three markets that look more like the US: England, Australia and Canada.</p>
+          <div class="stats">
+            <div class="stat"><p class="stat-num">23</p><p class="stat-text">dated privacy events, each from a regulator, company newsroom or named report</p></div>
+            <div class="stat"><p class="stat-num">~770</p><p class="stat-text">Meta and Google ads from Ring, Flock and Eufy</p></div>
+            <div class="stat"><p class="stat-num">6</p><p class="stat-text">countries: Denmark, the Netherlands and Japan for adoption, and England, Australia and Canada for policy</p></div>
+          </div>
+          <p class="note source">Source: Parallel Path research, Dec 3, 2026, with a primary source for each event and policy.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Privacy</h3>
+          <p class="big-line">Privacy promises held only when they were the default.</p>
+          <p>Ring shipped end-to-end encryption in 2021, but as an opt-in. Two years later the FTC found employees and contractors had broad access to customer video. Flock's claim that customers own their data was true as written, but the default setting enrolled 75% of customers in national lookup. Apple's on-device analysis ships switched on, and our search found no reported failure.</p>
+          <p>In 2026, both Ring and Flock were pushed into new defaults: encryption on for everyone at Ring, 7-day data retention at Flock.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Company</th><th scope="col">Privacy protection</th><th scope="col">How it shipped</th><th scope="col">What happened</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">Apple HomeKit Secure Video</th><td>Clips analyzed on the home hub, encrypted before upload</td><td>On by default</td><td>No reported failure found</td></tr>
+                <tr><th scope="row">Ring, 2021</th><td>End-to-end encryption</td><td>Opt-in</td><td>FTC found broad employee access to video. $5.8M settlement (2023)</td></tr>
+                <tr><th scope="row">Flock</th><td>&ldquo;Customers own 100% of their data&rdquo;</td><td>Sharing on by default</td><td>75% of customers in national lookup. 93 governments ended contracts in Aug 2026</td></tr>
+                <tr><th scope="row">Eufy</th><td>&ldquo;No clouds&rdquo;</td><td>Promised</td><td>Disproved by a researcher (2022), admitted (2023), NY attorney general settlement (2025)</td></tr>
+                <tr><th scope="row">Ring, 2026</th><td>New encryption scheme</td><td>On by default</td><td>Rolled out Aug 2026, after the Super Bowl backlash</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note source">Source: FTC, Ring and Flock newsrooms, Flock testimony to Congress (2025), Secure Justice, NY Attorney General, Apple Platform Security.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Ring's Super Bowl ad</h3>
+          <p class="big-line">A default setting set off the Ring backlash.</p>
+          <p>Ring's first Super Bowl spot, in February 2026, showed neighbors' cameras finding a lost dog. The feature behind it was already switched on by default for outdoor cameras. Within a day a US senator posted a reply, and four days later Ring dropped its planned Flock integration. The ad itself was a lost-dog story. The reaction was to the setting behind it.</p>
+          <div class="quotes">
+            <figure class="quote"><blockquote>&ldquo;This definitely isn't about dogs.&rdquo;</blockquote><figcaption>Sen. Ed Markey, the day after Ring's Super Bowl ad</figcaption></figure>
+          </div>
+          <div class="stats" style="--per-row: 1">
+            <div class="stat"><p class="stat-num">73%</p><p class="stat-text">of Americans say they have very little or no control over the data companies collect about them</p><p class="stat-source">Source: Pew Research Center, Oct 2023</p></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Teton and Nobi</h3>
+          <p class="big-line">The competitors arriving from Europe lead with privacy.</p>
+          <p>Teton (Copenhagen) processes video on a computer in the room and sends out only anonymized animations and events. Nobi (Antwerp) analyzes images inside its lamp and uploads none. Both now pitch the US, and Teton says it's in pilots with major US asset owners, the capital partners SafelyYou also wants. In assisted living, where residents consent for themselves, a "no stored video" pitch is likely to land.</p>
+          <div class="rows">
+            <div class="row"><div class="row-lab">Teton</div><div class="row-text">Founded in Copenhagen in 2020. Started in Danish hospital wards and care homes. Raised a $20M Series A in Sep 2025 and pitches predictive care and staffing in the US. <span class="soft">Teton press release, Sep 9, 2025</span></div></div>
+            <div class="row"><div class="row-lab">Nobi</div><div class="row-text">Founded in Antwerp in 2018. Grew in Belgian care homes, raised &euro;35M in Jan 2025, and now names the UK and US as its largest markets. <span class="soft">Nobi press releases, 2025</span></div></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Countries that aged first</h3>
+          <p class="big-line">Countries scaled monitoring by attaching money and rules to it.</p>
+          <p>Denmark, the Netherlands and Japan aged before the US. Each one moved monitoring from pilots into everyday care with a different lever, and each one wrote consent into law first.</p>
+          <div class="rows">
+            <div class="row"><div class="row-lab">Denmark</div><div class="row-text">Stopped building traditional nursing homes in 1988 and separated housing from care. A national fund co-paid up to 75% of welfare technology trials. Night video supervision needs the resident's agreement and next of kin's consent.</div></div>
+            <div class="row"><div class="row-lab">The Netherlands</div><div class="row-text">A 2020 law treats cameras and sensors as involuntary care if a resident resists. The government funded the shift with &euro;27M in grants and &euro;108M for digital care, against a projected staff gap of about 301,000 by 2035.</div></div>
+            <div class="row"><div class="row-lab">Japan</div><div class="row-text">Pays for it through the long-term care fee schedule. Since 2018, facilities with monitoring devices earn a night-staffing payment more easily, and a 2024 payment requires at least one monitoring or tech device.</div></div>
+          </div>
+          <p class="note source">Source: Danish Parliament and Retsinformation, VIVE (2023), Dutch government (Wet zorg en dwang, WOZO, Elder Care Agreement 2025), Japan Ministry of Health, Labour and Welfare fee revisions (2018, 2024).</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Where the comparison breaks down</h3>
+          <p>These countries moved because one payer could attach money or rules to the technology. US assisted living has no single payer, so operators and their capital partners carry the cost and the decision. Two things do carry over: consent law shapes the product everywhere, and the labor gap drives adoption in all three, as it does here.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Policy</h3>
+          <p class="big-line">Markets that look like the US use ratings, funding and consent.</p>
+          <p>England, Australia and Canada are mostly private or mixed, like US senior living. Australia publishes falls in a public star rating. England funded falls-prevention technology directly. Quebec lets residents install their own cameras with roommate consent. South Australia's AI camera pilot shows the risk on the other side: it produced more than 12,000 false alerts in a year.</p>
+          <div class="table-wrap">
+            <table class="data-table">
+              <thead>
+                <tr><th scope="col">Market</th><th scope="col">Cameras in residents' rooms</th><th scope="col">Falls reporting</th><th scope="col">Technology funding</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">US</th><td>Resident-installed cameras allowed in AL in Rhode Island. Ohio bills pending</td><td>CMS broadened the nursing home fall definition (Oct 2025). None for AL</td><td>No public payer. Underwriters ask about fall detection</td></tr>
+                <tr><th scope="row">England</th><td>CQC guidance: lawful, proportionate, with consent or a best-interests decision</td><td>No public falls rating found in our research</td><td>&pound;8M for falls-prevention tech (2021), then wider care-tech funds</td></tr>
+                <tr><th scope="row">Australia</th><td>Consent-based. One state pilot set off 12,000+ false alerts</td><td>Falls and major injury are a mandatory quality indicator behind public Star Ratings</td><td>Mandated care minutes (215 a day per resident) feed a public staffing rating</td></tr>
+                <tr><th scope="row">Canada (Ontario, Quebec)</th><td>Quebec lets residents install devices, with roommate consent</td><td>Ontario retirement homes must document every fall and assess risk yearly</td><td>Quebec's new public homes install clinical cameras for falls, with consent</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="note source">Source: CQC (Aug 2025), NHSX (2021), Australian Department of Health, Ontario and Quebec legislation, Rhode Island General Assembly, CMS, Amwins. US row from section 03.</p>
+        </div>
+
+        <div class="part">
+          <h3 class="label">What it means for SafelyYou</h3>
+          <p>In assisted living, the resident is the one deciding whether to trust the camera. SafelyYou's public privacy story is mostly built in: consent before activation, no audio, no live streaming. That puts it closer to Apple than to Ring, as long as every line can be shown in the product's settings. And if falls reporting reaches assisted living the way it reached nursing homes, operators with fall data will be ready first.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Stakeholder insights. Open, TBD. Not on the page yet. -->
+
+  <!-- 07 Learnings and assumptions -->
+  <section class="card" id="learnings">
+    <div class="section-grid">
+      <div class="rail-number">07</div>
+      <div class="section-body">
+        <h2>Learnings and assumptions</h2>
+        <p class="lede">What the research and our conversations with your team tell us, and what we're still checking. Each assumption comes with a way to confirm it before it shapes the campaign.</p>
+
+        <div class="part">
+          <h3 class="label">Learnings</h3>
+          <div class="lines">
+            <div class="line"><p class="line-text">Buildings are full, so the pressure has moved to care, liability and NOI.</p><p class="line-note">The case for SafelyYou in assisted living has to be made in those terms. Section 02.</p></div>
+            <div class="line"><p class="line-text">Fall detection is moving from optional to expected.</p><p class="line-note">Insurers already ask about it, and the rules are moving toward more monitoring. Section 03.</p></div>
+            <div class="line"><p class="line-text">Buyers know SafelyYou, mostly for memory care.</p><p class="line-note">AI names it first and buyers search for it by name. Nobody has claimed assisted living, SafelyYou included. Section 04.</p></div>
+            <div class="line"><p class="line-text">Operators and capital partners use different words, and neither ties falls to NOI.</p><p class="line-note">That link is open for SafelyYou to make. Section 05.</p></div>
+            <div class="line"><p class="line-text">Net new buyers haven't built trust with SafelyYou yet.</p><p class="line-note">The best AL accounts trusted SafelyYou from memory care first. Net new operators start from awareness. Section 05.</p></div>
+            <div class="line"><p class="line-text">Privacy promises hold when they're on by default.</p><p class="line-note">In assisted living, the resident decides whether to trust the camera. Section 06.</p></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">What we heard from your team</h3>
+          <p>Every leader we spoke with wants assisted living to grow. In our stakeholder conversations, they didn't always describe the path the same way, and a few figures change from one team's materials to the next. That's common for a company moving into a new market, and it's worth settling before the campaign speaks for everyone.</p>
+          <div class="lines">
+            <div class="line"><p class="line-text">Leaders see different growth paths.</p><p class="line-note">Some conversations pointed to memory care customers adding assisted living. Others pointed to new logos. Media and messaging need one primary target to plan around.</p></div>
+            <div class="line"><p class="line-text">Leaders lead with different stories.</p><p class="line-note">Some lead with falls. Others lead with broader safety and wellness. Either can work, but buyers should hear one lead story, with the other in support.</p></div>
+            <div class="line"><p class="line-text">The same proof points show up in different versions.</p><p class="line-note">Fall reduction, ROI and payback figures vary across decks, web pages and review listings. One approved set, cleared by legal, keeps every team telling the same story.</p></div>
+            <div class="line"><p class="line-text">Answers live with different teams.</p><p class="line-note">Account definitions, customer data and claims each came from different people. One owner for go-to-market questions would speed up the next phase.</p></div>
+          </div>
+        </div>
+
+        <div class="part">
+          <h3 class="label">Assumptions to test</h3>
+          <div class="lines">
+            <div class="line"><p class="line-text">SafelyYou's privacy protections are on by default.</p><p class="line-note">Confirm with SafelyYou when staff review video and where it's processed, so every privacy line can be shown in the product.</p></div>
+            <div class="line"><p class="line-text">Inspiren is the lower-priced option in most deals.</p><p class="line-note">Check the sales team's read against SafelyYou's win and loss data.</p></div>
+            <div class="line"><p class="line-text">No competitor ranks for the non-brand terms buyers use.</p><p class="line-note">Recheck Sage under sagehealth.com, the domain it moved to in February 2026.</p></div>
+            <div class="line"><p class="line-text">Net new operators look like SafelyYou's best AL accounts on scale and ownership.</p><p class="line-note">Compare the target list against the AL customer profile once the criteria behind it are confirmed.</p></div>
+            <div class="line"><p class="line-text">Capital partners will weigh what falls cost against what fall detection costs.</p><p class="line-note">Test the money case with two or three capital partners before it leads the campaign.</p></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 08 Sources. Grouped by owner. Links go in once each one is
+       checked and can be opened outside Parallel Path. Internal work
+       stays unlinked. -->
+  <section class="card" id="sources">
+    <div class="section-grid">
+      <div class="rail-number">08</div>
+      <div class="section-body">
+        <h2>Sources</h2>
+        <div class="rows">
+          <div class="row"><div class="row-lab">Parallel Path research</div><div class="row-text">AI answer audit, competitor channel review, voice-of-customer review, review-site check and outside-the-category research, Dec 3, 2026. Search research in Ahrefs and Semrush, Nov 10, 2026. Resonate audiences, Nov 2026.</div></div>
+          <div class="row"><div class="row-lab">SafelyYou</div><div class="row-text">Stakeholder conversations, Oct to Dec 2026. AL customer data, Nov 2026, used in aggregate. Pricing read from the sales team.</div></div>
+          <div class="row"><div class="row-lab">Industry research</div><div class="row-text">NIC, PwC, AARP, Ziegler, CareScout, CNA, MedPro Group, Amwins, the 2026 CTO Hotline survey (Ziegler, Link-age, LeadingAge CAST), Pew Research Center.</div></div>
+          <div class="row"><div class="row-lab">Trade press</div><div class="row-text">Senior Housing News, McKnight's Senior Living, WTWH Media, GlobeSt.</div></div>
+          <div class="row"><div class="row-lab">Earnings calls</div><div class="row-text">Welltower Q4 2025 and Q3 2026, Ventas Q1 and Q3 2026, Sonida Q1 and Q2 2026, Brookdale Q4 2025.</div></div>
+          <div class="row"><div class="row-lab">US government</div><div class="row-text">CMS MDS 3.0 RAI Manual v1.20.1, Ohio General Assembly (SB 58, SB 154), Rhode Island General Assembly and Department of Health, FTC, NY Attorney General.</div></div>
+          <div class="row"><div class="row-lab">Other governments</div><div class="row-text">Danish Parliament and Retsinformation, VIVE, Dutch government, Japan Ministry of Health, Labour and Welfare, CQC, NHSX, Australian Department of Health, Ontario and Quebec legislation.</div></div>
+          <div class="row"><div class="row-lab">Company sources</div><div class="row-text">Homepages, LinkedIn posts, ads and press releases from SafelyYou, Sage, Inspiren, Teton, Nobi, Ring, Flock, Eufy and Apple.</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <div class="botbar">
+    <button class="badge-pill theme-btn" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch between light and dark"><svg class="pp-badge" aria-hidden="true"><use href="#pp-badge"></use></svg></button>
+    <div class="pill-group">
+      <span class="pill filled">SafelyYou</span>
+      <span class="pill light">Background Research</span>
+    </div>
+  </div>
+
+</div>
+</main>
+
+<div class="pp-mark" aria-hidden="true"><svg viewBox="0 0 1293 199.56"><use href="#pp-logo"></use></svg></div>
+
+</body>
+</html>

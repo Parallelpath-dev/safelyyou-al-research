@@ -1,0 +1,2051 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow, noarchive, noimageindex">
+<title>SafelyYou — Findings Session — Campaign Concept</title>
+<meta name="description" content="Welcome to a world where wellness wins.">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&family=IBM+Plex+Serif:wght@300;400;500;600&display=swap">
+<script src="https://share.parallelpath.com/_assets/js/pp-theme.js"></script>
+<link rel="stylesheet" href="https://share.parallelpath.com/_assets/css/pp-tokens.css">
+<link rel="stylesheet" href="https://share.parallelpath.com/_assets/css/pp.css">
+<style>
+/* ─────────────────────────────────────────────
+   SafelyYou, findings session, campaign concept
+   A full-screen deck. A new format, separate from presentation-template.
+
+   Every slide is a 16:9 stage designed at 1920 by 1080. One design pixel
+   is var(--u), so a size reads calc(N * var(--u)) where N is the pixel
+   value at 1920. Content reflows inside the slide. Nothing is placed by
+   position.
+
+   Nothing sits around the slide. No bar, no rail, no index. Each slide
+   has a folio at its foot, written by the script at the end of the page:
+   the P badge as the theme switch, the client, the session, the step,
+   and the page number. The cover is page 1 and shows no number.
+
+   The look is quiet. Headings are in the serif, everything read as body
+   is in the sans. A slide uses three or four type styles and no more.
+   Wide margins. A slide with images is a split: a narrow column at the
+   left with the slide's name and its words, and the images filling the
+   rest of the slide. A slide of words alone is one large line with
+   full-width rows under it, a topic at the left of each row and what
+   it means at the right. A concept slide has one image that runs off
+   the edge of the slide.
+
+   Tokens, pills and the P badge come from pp-tokens.css and pp.css.
+   This page does not load pp-deck.js and does not link pp-print.css.
+   It has its own print rules, one slide per page at 16 by 9 inches, in
+   the theme showing.
+
+   1. Stage
+   2. Type
+   3. Columns, rows, lines and lists
+   4. Placeholders
+   5. Cover and folio
+   6. Small screens
+   7. Print
+───────────────────────────────────────────── */
+
+/* ── 1. Stage ────────────────────────────────────────────────────
+   Before the script runs, and on a small screen, the slides stack as a
+   plain scroll. With the script, on a screen at least 821 wide and 480
+   tall, the deck is live: one slide at a time, as large as the window
+   allows, centered. The page behind it takes the slide's color, so a
+   window that is not 16:9 shows no edge. */
+:root { --tile: #ECECEC; --u: calc(100cqw / 1920); }
+/* On light the deck is on white with neutral gray tiles, so Parallel
+   Path's linen stays out of the color and look recommendations made for
+   the client. Linen is the source of the card, the cover's ink and the
+   mark on a filled pill, so white goes in at the source. Dark is as it
+   was. */
+:root:not([data-theme="dark"]) { --linen: #FFFFFF; }
+html { scroll-snap-type: none; scroll-padding-top: 0; }
+body { padding: 12px; font-family: var(--ui); }
+.fs-deck { display: flex; flex-direction: column; gap: 12px; max-width: 1600px; margin: 0 auto; }
+.fs-slide {
+  --ph: var(--tile);
+  --rule: max(1px, calc(1.5 * var(--u)));
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 16 / 9;
+  background: var(--card);
+  color: var(--ink);
+}
+:root[data-theme="dark"] .fs-slide { --ph: color-mix(in srgb, var(--ink) 10%, transparent); }
+.fs-body {
+  position: absolute;
+  inset: calc(96 * var(--u)) calc(120 * var(--u)) calc(168 * var(--u));
+  display: flex;
+  flex-direction: column;
+}
+@media screen {
+  html.fs-live, html.fs-live body { height: 100%; overflow: hidden; }
+  html.fs-live body { padding: 0; background: var(--card); }
+  html.fs-live.on-deep body { background: var(--deep); }
+  .fs-deck.is-live { display: block; max-width: none; }
+  .fs-deck.is-live .fs-slide {
+    display: none;
+    position: fixed;
+    inset: 0;
+    margin: auto;
+    width: min(100vw, 100vh * 16 / 9);
+    height: min(100vh, 100vw * 9 / 16);
+    aspect-ratio: auto;
+  }
+  .fs-deck.is-live .fs-slide.is-on { display: block; }
+}
+
+/* ── 2. Type ─────────────────────────────────────────────────────
+   Serif for headings: the slide's name, the one large line, and the
+   campaign lines. Sans for body: paragraphs, rows, lists, labels,
+   captions.
+
+     .fs-name     the slide's name, top left, the same place every slide
+     .fs-display  the one large line on a slide
+     .fs-text     body
+     .fs-lab      a label, body size, medium weight
+     .fs-n        a row number */
+.fs-name {
+  flex: none;
+  font-family: var(--serif);
+  font-weight: 400;
+  letter-spacing: -0.012em;
+  font-size: calc(36 * var(--u));
+  line-height: 1.15;
+  margin-bottom: calc(72 * var(--u));
+}
+.fs-name span { color: var(--ink-soft); margin-left: 0.3em; }
+.fs-name.fs-stacked span { display: block; margin-left: 0; }
+.fs-display {
+  font-family: var(--serif);
+  font-weight: 300;
+  letter-spacing: -0.022em;
+  font-size: calc(64 * var(--u));
+  line-height: 1.12;
+  text-wrap: balance;
+}
+.fs-display.wide { max-width: calc(1320 * var(--u)); }
+.fs-display.sm { font-size: calc(52 * var(--u)); line-height: 1.16; max-width: calc(1500 * var(--u)); }
+.fs-display.fs-hero { font-size: calc(104 * var(--u)); line-height: 1.06; letter-spacing: -0.03em; }
+.fs-measure { max-width: calc(780 * var(--u)); }
+.fs-text {
+  font-family: var(--ui);
+  font-weight: 400;
+  font-size: calc(26 * var(--u));
+  line-height: 1.46;
+  letter-spacing: -0.006em;
+  text-wrap: pretty;
+}
+.fs-text.soft { color: var(--ink-soft); }
+.fs-lab {
+  font-family: var(--ui);
+  font-weight: 500;
+  font-size: calc(26 * var(--u));
+  line-height: 1.46;
+  letter-spacing: -0.008em;
+}
+.fs-n {
+  font-family: var(--ui);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  font-size: calc(20 * var(--u));
+  letter-spacing: 0;
+  color: var(--ink-soft);
+}
+.mt-s { margin-top: calc(28 * var(--u)); }
+.mt-m { margin-top: calc(44 * var(--u)); }
+.mt-l { margin-top: calc(64 * var(--u)); }
+
+/* ── 3. Columns, rows, lines and lists ───────────────────────────
+   Split: a narrow column at the left with the slide's name and its
+   words, and a panel at the right, three times as wide, that fills the
+   slide's height. Images go in the panel. So does a list of copy points.
+   Rows: a label and a line, a hairline between them. Wide rows run
+   the width of the slide and sit at its foot.
+   Lines: numbered campaign lines, each on its own full-width row. A
+   noted line has a sentence or two about it at the right.
+   Lists: plain items, a hairline between them.
+   Bleed: one image that runs off the slide. At the right it keeps a
+   margin above and below. At the left it runs off the top and stops
+   above the folio, at the same line the words do. The words take the
+   other side. */
+.fs-rows.wide { margin-top: auto; }
+.fs-rows.wide .fs-row { grid-template-columns: calc(480 * var(--u)) minmax(0, calc(960 * var(--u))); }
+.fs-mid { margin: auto 0; max-width: calc(1400 * var(--u)); }
+
+.fs-bleed { position: absolute; }
+.fs-bleed.right { top: calc(96 * var(--u)); right: 0; bottom: calc(168 * var(--u)); width: calc(864 * var(--u)); }
+.fs-bleed.left { top: 0; left: 0; bottom: calc(168 * var(--u)); width: calc(1056 * var(--u)); }
+.fs-body.at-left { right: calc(984 * var(--u)); }
+.fs-body.at-right { left: calc(1176 * var(--u)); }
+.fs-body.at-right .fs-display { font-size: calc(52 * var(--u)); line-height: 1.16; }
+
+.fs-split {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: 1fr 3fr;
+  column-gap: calc(96 * var(--u));
+}
+.fs-split.half { grid-template-columns: 1fr 1fr; column-gap: calc(120 * var(--u)); }
+.fs-split > * { min-width: 0; min-height: 0; }
+.fs-split > .fs-phs { height: auto; }
+/* In the narrow column the second part of a slide's name drops to its
+   own line, the large line steps down, and a row stacks its label over
+   its line. */
+.fs-split .fs-name span { display: block; margin-left: 0; }
+/* A one-line name keeps the height of a two-line one, so the words
+   under it start at the same place on every split slide. */
+.fs-split:not(.half) .fs-name { min-height: calc(83 * var(--u)); }
+.fs-side .fs-display { font-size: calc(52 * var(--u)); line-height: 1.16; }
+.fs-side .fs-row { grid-template-columns: 1fr; gap: calc(4 * var(--u)); }
+
+.fs-row {
+  display: grid;
+  grid-template-columns: calc(200 * var(--u)) 1fr;
+  gap: calc(24 * var(--u));
+  align-items: baseline;
+  padding: calc(22 * var(--u)) 0;
+  border-top: var(--rule) solid var(--outline);
+}
+
+.fs-line {
+  display: grid;
+  grid-template-columns: calc(96 * var(--u)) 1fr;
+  align-items: baseline;
+  padding: calc(26 * var(--u)) 0;
+  border-top: var(--rule) solid var(--outline);
+}
+.fs-line p {
+  font-family: var(--serif);
+  font-weight: 300;
+  letter-spacing: -0.016em;
+  font-size: calc(36 * var(--u));
+  line-height: 1.22;
+  text-wrap: balance;
+}
+.fs-lines.lg .fs-line { padding: calc(36 * var(--u)) 0; }
+.fs-lines.lg .fs-line p { font-size: calc(48 * var(--u)); line-height: 1.15; letter-spacing: -0.02em; }
+/* Headlines. Each line on its own row, with the piece it is written for
+   at the right. */
+.fs-lines.tagged .fs-line { grid-template-columns: calc(96 * var(--u)) 1fr calc(200 * var(--u)); }
+.fs-tag { text-align: right; }
+/* Noted lines. The line at the left, what it says for the campaign at
+   the right. */
+.fs-lines.noted .fs-line { grid-template-columns: calc(96 * var(--u)) 5fr 7fr; padding: calc(22 * var(--u)) 0; }
+.fs-lines.lg.noted .fs-line { grid-template-columns: calc(96 * var(--u)) 6fr 5fr; padding: calc(28 * var(--u)) 0; }
+.fs-lines.noted .fs-line > p { padding-right: calc(48 * var(--u)); }
+.fs-lines.foot { margin-top: auto; }
+
+.fs-list { list-style: none; }
+.fs-list li {
+  font-family: var(--ui);
+  font-size: calc(26 * var(--u));
+  line-height: 1.46;
+  letter-spacing: -0.006em;
+  padding: calc(14 * var(--u)) 0;
+  border-top: var(--rule) solid var(--outline);
+}
+.fs-list.open li { padding: calc(22 * var(--u)) 0; }
+.fs-list + .fs-lab { display: block; margin-top: calc(34 * var(--u)); padding-bottom: calc(14 * var(--u)); }
+
+/* Logo directions. Two even groups down the panel. Each one opens on a
+   hairline, then its name and what it does for the brand on one line,
+   then its examples across the full width. */
+.fs-dirs { display: grid; grid-auto-rows: 1fr; row-gap: calc(64 * var(--u)); }
+.fs-dir {
+  min-height: 0;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  row-gap: calc(22 * var(--u));
+  padding-top: calc(22 * var(--u));
+  border-top: var(--rule) solid var(--outline);
+}
+.fs-dir .fs-row { border-top: 0; padding: 0; }
+.fs-dir .fs-phs { height: auto; }
+/* The same group with its name and line stacked at the left of its
+   examples, under one hairline. */
+.fs-dir.beside { grid-template-rows: none; grid-template-columns: calc(320 * var(--u)) 1fr; column-gap: calc(40 * var(--u)); }
+.fs-dir.beside .fs-row { grid-template-columns: 1fr; gap: calc(8 * var(--u)); align-content: start; }
+/* The groups as full-width rows under a large line, with no side column. */
+.fs-dirs.wide { flex: 1; min-height: 0; margin-top: calc(56 * var(--u)); row-gap: calc(48 * var(--u)); }
+.fs-dirs.wide .fs-dir.beside { grid-template-columns: calc(480 * var(--u)) 1fr; }
+
+/* Small pieces added for the second pass.
+   .fs-sub    a small heading over a paragraph, a list or a group of rows
+   .fs-sm     body or a label one step down
+   .fs-foot   a block at the foot of a slide */
+.fs-sub {
+  font-family: var(--ui);
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  line-height: 1.3;
+  letter-spacing: 0;
+  color: var(--ink-soft);
+  margin-bottom: calc(12 * var(--u));
+}
+.fs-sm { font-size: calc(20 * var(--u)); line-height: 1.4; }
+.fs-foot { margin-top: auto; }
+.fs-foot .fs-rows.wide { margin-top: 0; }
+/* A long line beside a left-bleed image steps down to fit the column. */
+.fs-body.at-right .fs-display.long { font-size: calc(40 * var(--u)); line-height: 1.2; }
+/* A list set in the serif, for a short list read as the slide's content. */
+.fs-list.lg li {
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: calc(32 * var(--u));
+  line-height: 1.22;
+  letter-spacing: -0.016em;
+  padding: calc(12 * var(--u)) 0;
+}
+/* Lines with no number, lines named in the first column, smaller lines,
+   and a line stepped back so the one beside it stands out. */
+.fs-lines.plain .fs-line { grid-template-columns: 5fr 7fr; }
+.fs-lines.lg.noted.named .fs-line { grid-template-columns: calc(160 * var(--u)) 6fr 5fr; }
+.fs-lines.noted.named .fs-line { grid-template-columns: calc(160 * var(--u)) 5fr 7fr; }
+.fs-lines.tagged.named .fs-line { grid-template-columns: calc(160 * var(--u)) 1fr calc(200 * var(--u)); }
+.fs-lines.sm .fs-line { padding: calc(15 * var(--u)) 0; }
+.fs-lines.sm .fs-line p { font-size: calc(30 * var(--u)); }
+.fs-lines.sm .fs-line > .fs-text { font-size: calc(22 * var(--u)); }
+.fs-lines.tight .fs-line { padding: calc(15 * var(--u)) 0; }
+.fs-line.dim > * { opacity: 0.3; }
+/* Copy points in a piece's box until the mockup is in. Left aligned. */
+.fs-ph.fs-copy {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  text-align: left;
+  padding: calc(72 * var(--u)) calc(88 * var(--u));
+  color: var(--ink);
+  font-weight: 400;
+}
+.fs-copy .fs-list { width: 100%; }
+.fs-copy .fs-list li { border-top: 0; padding: calc(7 * var(--u)) 0; }
+.fs-copy .fs-sub { margin-top: calc(40 * var(--u)); }
+/* Logo directions with the words small beside the examples, and with
+   the words in the left column so the examples take the whole panel. */
+.fs-dir.beside.sm { grid-template-columns: calc(250 * var(--u)) 1fr; }
+.fs-dirs.bare { row-gap: calc(16 * var(--u)); }
+.fs-dirs.bare .fs-phs { height: auto; min-height: 0; }
+
+/* ── 4. Placeholders ─────────────────────────────────────────────
+   Every image slot in this version. A light rectangle with a short
+   caption centered in it, in the sans. On dark it is a tint of the ink.
+   To fill one, replace the div with the image and keep its place. */
+.fs-ph {
+  min-width: 0;
+  min-height: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: calc(14 * var(--u));
+  background: var(--ph);
+  font-family: var(--ui);
+  font-weight: 500;
+  font-size: calc(20 * var(--u));
+  line-height: 1.3;
+  letter-spacing: -0.004em;
+  color: var(--ink-soft);
+}
+.fs-phs {
+  height: calc(500 * var(--u));
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 1fr;
+  gap: calc(16 * var(--u));
+}
+.fs-phs.grid2 { grid-auto-flow: row; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr 1fr; }
+.fs-phs.rows2 { grid-auto-flow: row; grid-template-columns: 1fr; grid-template-rows: 1fr 1fr; }
+/* A logo on a tile. The tile is white with a hairline outline in both
+   themes, since the logos are dark. Every logo is set in black. The
+   client's own is at full strength and the others step back to gray. */
+.fs-logo { background: #FFFFFF; border: var(--rule) solid color-mix(in srgb, #151515 18%, transparent); }
+.fs-logo img { filter: brightness(0); }
+.fs-logo.soft > * { opacity: 0.32; }
+.fs-logo img { display: block; width: calc(var(--w) * var(--u)); height: auto; }
+.fs-teton {
+  display: inline-flex;
+  align-items: center;
+  gap: calc(16 * var(--u));
+  font-family: var(--ui);
+  font-weight: 600;
+  font-size: calc(56 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.025em;
+  color: #111;
+}
+.fs-teton img { width: calc(54 * var(--u)); }
+
+/* ── 5. Cover and folio ──────────────────────────────────────────
+   The cover is on the deep fill, like the hero on a Parallel Path page.
+   On light the deep fill is Night, so the cover takes white ink and the
+   folio pills follow. The Parallel Path logo is the bare svg, no link.
+   The cover title is in the sans, the client's name in regular.
+
+   The folio is one line at the foot of every slide. The script writes
+   it from the template at the end of the page. */
+.fs-cover { --card: var(--deep); }
+:root:not([data-theme="dark"]) .fs-cover {
+  --ink: var(--linen);
+  --ink-soft: color-mix(in srgb, var(--linen) 66%, transparent);
+  --ink-contrast: var(--night);
+  --accent: var(--linen);
+  --highlight: var(--linen);
+  --outline: color-mix(in srgb, var(--linen) 22%, transparent);
+}
+.fs-cover .pp-logo { align-self: flex-start; height: calc(32 * var(--u)); fill: var(--paper); }
+.fs-cover-title {
+  margin: auto 0 calc(120 * var(--u));
+  max-width: none;
+  font-family: var(--ui);
+  font-weight: 400;
+  letter-spacing: -0.03em;
+  font-size: calc(152 * var(--u));
+  line-height: 1.08;
+  color: var(--paper);
+}
+.fs-cover-title .h1-project, .fs-cover-title .h1-sub { display: block; font-weight: 300; color: var(--paper-soft); }
+
+.fs-folio {
+  position: absolute;
+  left: calc(120 * var(--u));
+  right: calc(120 * var(--u));
+  bottom: calc(56 * var(--u));
+  height: calc(36 * var(--u));
+  display: flex;
+  align-items: center;
+  gap: calc(10 * var(--u));
+}
+.fs-folio .pill { font-size: calc(17 * var(--u)); line-height: 1.2; padding: calc(7 * var(--u)) calc(18 * var(--u)) calc(6 * var(--u)); }
+.fs-folio .theme-btn { height: calc(36 * var(--u)); padding: 0 calc(15 * var(--u)); }
+.fs-folio .theme-btn .pp-badge { height: calc(20 * var(--u)); }
+.fs-page {
+  margin-left: auto;
+  font-family: var(--ui);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+  font-size: calc(18 * var(--u));
+  line-height: 1;
+  color: var(--ink-soft);
+}
+
+/* ── 6. Small screens ────────────────────────────────────────────
+   A plain scroll. Each slide is as tall as what it holds, one column,
+   with type at reading sizes. Spacing written in --u halves. */
+@media screen and (max-width: 820px) {
+  :root { --u: 0.5px; }
+  body { padding: 8px; }
+  .fs-deck { gap: 8px; }
+  .fs-slide { aspect-ratio: auto; }
+  .fs-body { position: static; padding: 28px 22px 32px; }
+  .fs-folio { position: static; height: auto; flex-wrap: wrap; gap: 6px; margin: 0 22px 22px; }
+  .fs-folio .pill { font-size: 11.5px; padding: 5px 11px 4px; }
+  .fs-folio .theme-btn { height: 26px; padding: 0 11px; }
+  .fs-folio .theme-btn .pp-badge { height: 15px; }
+  .fs-page { font-size: 12.5px; }
+
+  .fs-name { font-size: 19px; margin-bottom: 22px; }
+  .fs-display { font-size: 30px; }
+  .fs-display.fs-hero { font-size: 40px; }
+  .fs-side .fs-display { font-size: 30px; }
+  .fs-text, .fs-lab, .fs-list li { font-size: 16px; }
+  .fs-n { font-size: 13px; }
+  .fs-line p { font-size: 21px; }
+  .fs-lines.lg .fs-line p { font-size: 24px; }
+  .fs-ph { font-size: 13px; }
+
+  .fs-split, .fs-split.half, .fs-dir { display: grid; grid-template-columns: 1fr; row-gap: 26px; }
+  .fs-split .fs-name, .fs-split:not(.half) .fs-name { margin-bottom: 0; min-height: 0; }
+  .fs-side > .fs-name + * { margin-top: 22px; }
+  .fs-dirs { display: block; }
+  .fs-row, .fs-rows.wide .fs-row { grid-template-columns: 1fr; gap: 2px; padding: 12px 0; }
+  .fs-rows.wide, .fs-lines.foot { margin-top: 26px; }
+  .fs-line, .fs-lines.lg .fs-line, .fs-lines.tagged .fs-line, .fs-lines.noted .fs-line, .fs-lines.lg.noted .fs-line { grid-template-columns: 46px 1fr; padding: 14px 0; }
+  .fs-tag, .fs-line > .fs-text { grid-column: 2; text-align: left; margin-top: 4px; }
+  .fs-lines.noted .fs-line > p { padding-right: 0; }
+  .fs-bleed, .fs-bleed.right, .fs-bleed.left { position: static; width: auto; margin: 0 22px 22px; }
+  .fs-mid { margin: 0; }
+  .fs-dir { row-gap: 10px; padding: 14px 0; }
+  .fs-dir.beside, .fs-dirs.wide .fs-dir.beside { grid-template-columns: 1fr; }
+  .fs-dirs.wide { margin-top: 26px; }
+  .fs-phs, .fs-phs.grid2 { height: auto; grid-auto-flow: row; grid-template-columns: 1fr 1fr; grid-template-rows: none; gap: 8px; }
+  .fs-dir .fs-phs { height: auto; grid-template-columns: repeat(3, 1fr); }
+  .fs-ph { aspect-ratio: 4 / 3; }
+  .mt-s { margin-top: 14px; }
+  .mt-m { margin-top: 20px; }
+  .mt-l { margin-top: 26px; }
+
+  .fs-sub { font-size: 13px; }
+  .fs-list.lg li { font-size: 20px; padding: 8px 0; }
+  .fs-lines.plain .fs-line, .fs-lines.lg.noted.named .fs-line, .fs-lines.noted.named .fs-line, .fs-lines.tagged.named .fs-line { grid-template-columns: 1fr; }
+  .fs-lines.plain .fs-line > *, .fs-lines.named .fs-line > * { grid-column: 1; }
+  .fs-lines.sm .fs-line p { font-size: 19px; }
+  .fs-lines.sm .fs-line > .fs-text { font-size: 15px; }
+  .fs-ph.fs-copy { aspect-ratio: auto; padding: 22px; }
+  .fs-foot { margin-top: 26px; }
+  .fs-dirs.bare .fs-phs + .fs-phs { margin-top: 8px; }
+
+  .fs-cover .pp-logo { height: 20px; }
+  .fs-cover-title { font-size: 36px; margin: 42vw 0 36px; }
+}
+
+/* ── 7. Print ────────────────────────────────────────────────────
+   On paper, and saved as a PDF, the deck is one slide to a page at 16
+   by 9 inches, the colors kept, in the theme showing. */
+@page { size: 16in 9in; margin: 0; }
+@media print {
+  html, body { background: none; margin: 0 !important; padding: 0 !important; height: auto; }
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  .fs-deck { display: block; max-width: none; margin: 0; }
+  .fs-slide { width: 16in; height: 9in; aspect-ratio: auto; margin: 0; break-after: page; break-inside: avoid; }
+  .fs-slide:last-child { break-after: auto; }
+}
+</style>
+<style id="jackson">
+/* Jackson's slides. Only jx- classes here. Michael's fs- classes are
+   never redefined. Sizes are in design pixels, calc(N * var(--u)). */
+
+/* A photo or screenshot inside a slot. From CLAUDE.md. */
+.fs-ph.jx-fill { padding: 0; overflow: hidden; }
+.fs-ph.jx-fill > img { width: 100%; height: 100%; object-fit: cover; object-position: top center; display: block; }
+.fs-ph.jx-fill.jx-contain > img { object-fit: contain; background: #202124; }
+a.jx-link { color: inherit; text-decoration: none; display: flex; }
+a.jx-link > .fs-ph { flex: 1; }
+
+/* A small line under the cover title. */
+.jx-cover-note { display: block; margin-top: calc(48 * var(--u)); font-size: calc(32 * var(--u)); line-height: 1.3; letter-spacing: -0.005em; font-weight: 400; color: var(--paper-soft); }
+@media screen and (max-width: 820px) { .jx-cover-note { font-size: 15px; margin-top: 18px; } }
+
+/* Steps that appear one after another, on screen only. */
+.fs-deck.is-live .fs-slide.is-on .jx-reveal.jx-d1 { animation-delay: 1s; }
+.fs-deck.is-live .fs-slide.is-on .jx-reveal.jx-d2 { animation-delay: 2s; }
+.fs-deck.is-live .fs-slide.is-on .jx-reveal.jx-d3 { animation-delay: 3s; }
+.fs-deck.is-live .fs-slide.is-on .jx-reveal.jx-d4 { animation-delay: 4s; }
+.jx-inline { display: inline-block; }
+.jx-soft { color: var(--ink-soft); }
+.fs-deck.is-live .fs-slide.is-on .jx-reveal.jx-d5 { animation-delay: 5s; }
+
+/* The line under a way-in title. Held to two lines' height so the
+   trigger list starts at the same place on every way-in slide. */
+.jx-lead { max-width: calc(1320 * var(--u)); min-height: calc(80 * var(--u)); }
+
+/* A source line under a stat. */
+.jx-src { font-family: var(--ui); font-size: calc(18 * var(--u)); line-height: 1.4; color: var(--ink-soft); }
+
+/* A line that appears a moment after the slide does, on screen only.
+   On paper and in the stacked scroll it is simply there. */
+@keyframes jx-in { from { opacity: 0; transform: translateY(calc(12 * var(--u))); } to { opacity: 1; transform: none; } }
+@media screen {
+  .fs-deck.is-live .fs-slide.is-on .jx-reveal { animation: jx-in 0.7s ease 1.4s both; }
+  .fs-deck.is-live .fs-slide.is-on .jx-reveal.jx-later { animation-delay: 3.2s; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .fs-deck.is-live .fs-slide.is-on .jx-reveal { animation: none; }
+}
+
+/* Big numbers in a row. */
+.jx-stats { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); column-gap: calc(64 * var(--u)); }
+.jx-stat { padding-top: calc(22 * var(--u)); border-top: var(--rule) solid var(--outline); }
+.jx-num {
+  display: block;
+  font-family: var(--serif);
+  font-weight: 300;
+  font-size: calc(104 * var(--u));
+  line-height: 1;
+  letter-spacing: -0.03em;
+  font-variant-numeric: lining-nums;
+  margin-bottom: calc(18 * var(--u));
+}
+
+/* A wall of company tiles, five across. */
+.jx-wall {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  grid-auto-rows: 1fr;
+  gap: calc(16 * var(--u));
+}
+.jx-wall.jx-three { grid-template-columns: repeat(3, 1fr); }
+.jx-wall .fs-ph {
+  flex-direction: column;
+  gap: calc(10 * var(--u));
+  font-size: calc(26 * var(--u));
+  color: #151515;
+}
+.jx-wall .fs-ph { position: relative; }
+.jx-wall .fs-ph .jx-tag { position: absolute; left: 0; right: 0; bottom: calc(28 * var(--u)); font-size: calc(18 * var(--u)); color: #6B6B6B; font-weight: 500; }
+
+/* A bar inside a row, its length set by --p (0 to 100). */
+.jx-bar { display: grid; grid-template-columns: minmax(0, 1fr) calc(120 * var(--u)); align-items: center; column-gap: calc(24 * var(--u)); }
+.jx-bar i { display: block; height: calc(14 * var(--u)); width: calc(var(--p) * 1%); background: var(--ink); }
+.jx-bar.soft i { background: color-mix(in srgb, var(--ink) 30%, transparent); }
+
+/* Two even columns of lists. */
+.jx-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(120 * var(--u)); }
+
+
+/* Tactic 1 panel: one quote, then two bars. Sits where a split's image goes. */
+.jx-panel { min-width: 0; display: flex; flex-direction: column; justify-content: space-between; padding: calc(72 * var(--u)); background: var(--ph); }
+.jx-quote { font-family: var(--serif); font-weight: 300; font-size: calc(48 * var(--u)); line-height: 1.2; letter-spacing: -0.015em; text-wrap: balance; }
+.jx-barrow { display: grid; grid-template-columns: calc(300 * var(--u)) minmax(0, 1fr); align-items: center; column-gap: calc(24 * var(--u)); margin-top: calc(18 * var(--u)); }
+.jx-barlab { font-family: var(--ui); font-size: calc(22 * var(--u)); }
+.jx-bar span { font-family: var(--ui); font-size: calc(22 * var(--u)); }
+
+/* Partner logos in a row's label column, set in black like Michael's logo tiles. */
+.fs-row.jx-midrow { align-items: center; }
+.jx-midrow .fs-text { margin: 0; }
+.jx-rowlogo { display: block; height: calc(52 * var(--u)); width: auto; filter: brightness(0); }
+
+/* Tactic 4: NOI calculator mockup. Always shows its final state; on screen,
+   once the slide is on, it fills itself in: three fields typed in turn,
+   a button press, then the results. Strong ease-out (animate skill). */
+.jx-calc { min-width: 0; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: calc(24 * var(--u)); padding: calc(56 * var(--u)); background: var(--ph); }
+.jx-calc-card { width: 100%; max-width: calc(820 * var(--u)); background: #FFFFFF; color: #151515; border: var(--rule) solid color-mix(in srgb, #151515 14%, transparent); padding: calc(48 * var(--u)) calc(56 * var(--u)); font-family: var(--ui); }
+.jx-calc-title { font-family: var(--serif); font-size: calc(32 * var(--u)); line-height: 1.2; }
+.jx-calc-fields { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); column-gap: calc(20 * var(--u)); margin-top: calc(32 * var(--u)); }
+.jx-field { display: flex; flex-direction: column; gap: calc(10 * var(--u)); }
+.jx-field-lab { font-size: calc(17 * var(--u)); color: #6B6B6B; font-weight: 500; }
+.jx-field-box { display: flex; align-items: center; height: calc(60 * var(--u)); padding: 0 calc(18 * var(--u)); border: var(--rule) solid color-mix(in srgb, #151515 22%, transparent); font-size: calc(24 * var(--u)); }
+.jx-typed { display: inline-block; white-space: nowrap; }
+.jx-calc-btn { display: inline-block; margin-top: calc(28 * var(--u)); padding: calc(16 * var(--u)) calc(28 * var(--u)); background: #151515; color: #FFFFFF; font-size: calc(20 * var(--u)); font-weight: 500; }
+.jx-calc-results { margin-top: calc(36 * var(--u)); border-top: var(--rule) solid color-mix(in srgb, #151515 14%, transparent); }
+.jx-res { display: flex; align-items: baseline; justify-content: space-between; padding: calc(16 * var(--u)) 0; border-bottom: var(--rule) solid color-mix(in srgb, #151515 10%, transparent); }
+.jx-res-lab { font-size: calc(20 * var(--u)); }
+.jx-res-num { font-family: var(--serif); font-size: calc(36 * var(--u)); line-height: 1.1; }
+.jx-calc-note { font-family: var(--ui); font-size: calc(16 * var(--u)); color: var(--ink-soft); }
+
+@keyframes jx-type { from { clip-path: inset(0 100% 0 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes jx-focus { 0%, 100% { border-color: color-mix(in srgb, #151515 22%, transparent); box-shadow: none; } 8%, 88% { border-color: #151515; box-shadow: 0 0 0 calc(3 * var(--u)) color-mix(in srgb, #151515 10%, transparent); } }
+@keyframes jx-press { 0%, 100% { transform: none; } 40% { transform: scale(0.96); } }
+@keyframes jx-rise { from { opacity: 0; transform: translateY(calc(10 * var(--u))); } to { opacity: 1; transform: none; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .fs-deck.is-live .fs-slide.is-on .jx-f1 .jx-field-box { animation: jx-focus 0.8s ease 0.8s both; }
+  .fs-deck.is-live .fs-slide.is-on .jx-f1 .jx-typed { animation: jx-type 0.45s steps(2, end) 0.95s both; }
+  .fs-deck.is-live .fs-slide.is-on .jx-f2 .jx-field-box { animation: jx-focus 0.9s ease 1.7s both; }
+  .fs-deck.is-live .fs-slide.is-on .jx-f2 .jx-typed { animation: jx-type 0.6s steps(5, end) 1.85s both; }
+  .fs-deck.is-live .fs-slide.is-on .jx-f3 .jx-field-box { animation: jx-focus 0.9s ease 2.7s both; }
+  .fs-deck.is-live .fs-slide.is-on .jx-f3 .jx-typed { animation: jx-type 0.65s steps(6, end) 2.85s both; }
+  .fs-deck.is-live .fs-slide.is-on .jx-calc-btn { animation: jx-press 0.16s ease-out 3.75s both; }
+  .fs-deck.is-live .fs-slide.is-on .jx-calc-results { animation: jx-in 0.01s linear 4s both; }
+  .fs-deck.is-live .fs-slide.is-on .jx-r1 { animation: jx-rise 0.5s cubic-bezier(0.23, 1, 0.32, 1) 4s both; }
+  .fs-deck.is-live .fs-slide.is-on .jx-r2 { animation: jx-rise 0.5s cubic-bezier(0.23, 1, 0.32, 1) 4.12s both; }
+  .fs-deck.is-live .fs-slide.is-on .jx-r3 { animation: jx-rise 0.6s cubic-bezier(0.23, 1, 0.32, 1) 4.28s both; }
+}
+
+/* Tactic 5 panel: the pool narrowing to ten, one step at a time. */
+.jx-narrow { justify-content: center; gap: calc(36 * var(--u)); }
+.jx-step { display: grid; grid-template-columns: calc(170 * var(--u)) minmax(0, 1fr); column-gap: calc(32 * var(--u)); align-items: start; }
+.jx-step-num { font-family: var(--serif); font-weight: 300; font-size: calc(72 * var(--u)); line-height: 1; letter-spacing: -0.02em; }
+.jx-step i { display: block; height: calc(14 * var(--u)); width: calc(var(--p) * 1%); min-width: calc(8 * var(--u)); background: var(--ink); margin-top: calc(10 * var(--u)); }
+@keyframes jx-dim { from { opacity: 1; } to { opacity: 0.3; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .fs-deck.is-live .fs-slide.is-on .jx-s1 { animation: jx-in 1s ease 1s both, jx-dim 0.8s ease 3.5s forwards; }
+  .fs-deck.is-live .fs-slide.is-on .jx-s2 { animation: jx-in 1s ease 3.5s both, jx-dim 0.8s ease 6s forwards; }
+  .fs-deck.is-live .fs-slide.is-on .jx-s3 { animation: jx-in 1s ease 6s both, jx-dim 0.8s ease 8.5s forwards; }
+  .fs-deck.is-live .fs-slide.is-on .jx-s4 { animation: jx-in 1s ease 8.5s both; }
+}
+.jx-step p { font-family: var(--ui); font-size: calc(22 * var(--u)); line-height: 1.35; margin-top: calc(14 * var(--u)); }
+
+/* Ported from pp-client-deck.css (section 6 and Night), for the divider,
+   stats, next steps and close layouts the template added. Michael's
+   in-page styles predate them. Delete this block once the deck links the
+   shared stylesheet. */
+.g-night { --card: var(--deep); }
+:root:not([data-theme="dark"]) .g-night {
+  --ink: var(--linen);
+  --ink-soft: color-mix(in srgb, var(--linen) 66%, transparent);
+  --ink-contrast: var(--night);
+  --accent: var(--linen);
+  --highlight: var(--linen);
+  --outline: color-mix(in srgb, var(--linen) 22%, transparent);
+  --ph: color-mix(in srgb, var(--linen) 12%, transparent);
+}
+@media screen { html.fs-live body:has(.fs-slide.g-night.is-on) { background: var(--deep); } }
+.fs-section .fs-name { margin: auto 0 calc(20 * var(--u)); color: var(--ink-soft); }
+.fs-close { margin-top: auto; margin-bottom: calc(32 * var(--u)); }
+.fs-stats { margin-top: auto; }
+.fs-stats.jx-stats-top { margin: auto 0; }
+.fs-stats.jx-stats-top + .fs-foot { margin-top: 0; }
+.jx-stats-top .fs-stat { padding: calc(14 * var(--u)) 0; align-items: center; }
+.jx-stats-top .fs-stat .num { font-size: calc(72 * var(--u)); }
+.jx-stats-top .fs-stat.jx-stat-line .fs-display { font-size: calc(44 * var(--u)); }
+a.jx-src-link { color: inherit; text-decoration: underline; text-decoration-thickness: var(--rule); text-underline-offset: 0.2em; }
+.fs-stat { display: grid; grid-template-columns: calc(480 * var(--u)) minmax(0, calc(960 * var(--u))); align-items: baseline; padding: calc(22 * var(--u)) 0; border-top: var(--rule) solid var(--outline); }
+.fs-stat .num { font-family: var(--serif); font-weight: 300; font-size: calc(88 * var(--u)); line-height: 1; letter-spacing: -0.03em; font-variant-numeric: lining-nums; }
+.fs-stat.jx-stat-line { grid-template-columns: minmax(0, calc(1440 * var(--u))); }
+.fs-stat.jx-stat-line .fs-display { font-family: var(--serif); }
+.fs-stat .fs-sm { display: block; margin-top: calc(6 * var(--u)); color: var(--ink-soft); }
+.fs-lines .pill { font-size: calc(18 * var(--u)); line-height: 1.2; padding: calc(7 * var(--u)) calc(18 * var(--u)) calc(6 * var(--u)); border-width: var(--rule); justify-self: start; }
+.fs-lines.steps .fs-line { grid-template-columns: calc(96 * var(--u)) 1fr calc(240 * var(--u)) calc(160 * var(--u)); padding: calc(22 * var(--u)) 0; }
+
+/* Paths forward: an illustrated trailhead in the deck's grays. Three
+   layers: the landscape at the back, the path cards in the middle, the
+   headline across the foreground. */
+.jx-scene-slide, .jx-zoomslide { overflow: hidden; }
+.jx-scene { position: absolute; left: 0; right: 0; top: 0; height: calc(840 * var(--u)); z-index: 0; }
+.jx-scene-svg { display: block; width: 100%; height: 100%; }
+.jx-scene-slide .fs-folio { visibility: hidden; }
+.jx-scene-body { z-index: 1; }
+.jx-scene-head { margin-top: auto; margin-bottom: calc(-90 * var(--u)); }
+.jx-h1 { fill: color-mix(in srgb, var(--ink) 6%, var(--card, #fff)); }
+.jx-h2 { fill: color-mix(in srgb, var(--ink) 10%, var(--card, #fff)); }
+.jx-h3 { fill: color-mix(in srgb, var(--ink) 16%, var(--card, #fff)); }
+.jx-h4 { fill: color-mix(in srgb, var(--ink) 22%, var(--card, #fff)); }
+.jx-h5 { fill: color-mix(in srgb, var(--ink) 29%, var(--card, #fff)); }
+.jx-m1 { fill: color-mix(in srgb, var(--ink) 27%, var(--card, #fff)); }
+.jx-m2 { fill: color-mix(in srgb, var(--ink) 17%, var(--card, #fff)); }
+.jx-m3 { fill: color-mix(in srgb, var(--ink) 21%, var(--card, #fff)); }
+.jx-m4 { fill: color-mix(in srgb, var(--ink) 14%, var(--card, #fff)); }
+.jx-paths-g path { fill: color-mix(in srgb, var(--ink) 4%, var(--card, #fff)); }
+.jx-tree { fill: color-mix(in srgb, var(--ink) 47%, var(--card, #fff)); }
+.jx-shrub { fill: color-mix(in srgb, var(--ink) 38%, var(--card, #fff)); }
+.jx-scene-card { fill: var(--card, #fff); stroke: color-mix(in srgb, var(--ink) 18%, var(--card, #fff)); stroke-width: 1.5; }
+.jx-zoomslide .jx-zoom-before { display: none; }
+@keyframes jx-zoom-go { 0%, 48% { transform: none; opacity: 1; } 94% { opacity: 1; } 100% { transform: translate(var(--tx), var(--ty)) scale(var(--zs)); opacity: 0; } }
+@keyframes jx-fadeout { to { opacity: 0; } }
+@keyframes jx-cardin { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
+@keyframes jx-unclip { from { clip-path: inset(var(--ct) 0 var(--ct) 0); } to { clip-path: inset(0 0 0 0); } }
+@keyframes jx-hide { from, to { opacity: 0; } }
+@keyframes jx-show { from { opacity: 0; } to { opacity: 1; } }
+@media screen and (min-width: 821px) and (prefers-reduced-motion: no-preference) {
+  .fs-deck.is-live .jx-scene-anim.is-on .jx-scene-head { animation: jx-in 0.8s ease 0.4s both; }
+  .fs-deck.is-live .jx-zoomslide .jx-zoom-before { display: block; position: absolute; inset: 0; z-index: 2; pointer-events: none; transform-origin: 0 0; background: var(--card, #fff); }
+  .fs-deck.is-live .jx-zoomslide.is-on .jx-zoom-before { animation: jx-zoom-go 2.3s cubic-bezier(0.645, 0.045, 0.355, 1) both; }
+  .fs-deck.is-live .jx-zoomslide.is-on .jx-zoom-fade { animation: jx-fadeout 0.45s ease 0.05s both; }
+  .fs-deck.is-live .jx-zoomslide.is-on .jx-card-in { transform-box: fill-box; animation: jx-cardin 0.5s cubic-bezier(0.23, 1, 0.32, 1) 0.45s both; }
+  .fs-deck.is-live .jx-zoomslide.is-on .jx-zoom-panel { animation: jx-hide 2.2s linear, jx-unclip 0.6s cubic-bezier(0.23, 1, 0.32, 1) 2.2s both; }
+  .fs-deck.is-live .jx-zoomslide.is-on .jx-zoom-text { animation: jx-show 0.6s ease 2.45s both; }
+  .fs-deck.is-live .jx-zoomslide.is-on .fs-folio { animation: jx-hide 2.3s linear, jx-show 0.5s ease 2.3s both; }
+}
+
+@media screen and (max-width: 820px) {
+  .jx-scene { position: relative; inset: auto; height: auto; aspect-ratio: 1920 / 840; margin: 0 22px; overflow: hidden; }
+  .jx-scene-head { margin-bottom: 0; }
+  .jx-zoomslide .jx-zoom-before { display: none !important; }
+  .fs-section .fs-name { margin-top: 40vw; }
+  .fs-close { margin-top: 30vw; }
+  .fs-lines.steps .fs-line { grid-template-columns: 46px 1fr; padding: 14px 0; }
+  .fs-stat { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
+  .fs-stat .num { font-size: 40px; }
+  .fs-stat.jx-stat-line { grid-template-columns: 1fr; }
+  .fs-stats.jx-stats-top { margin: 22px 0 0; }
+  .fs-stats.jx-stats-top + .fs-foot { margin-top: 26px; }
+  .fs-lines.steps .fs-line > :nth-child(n+3) { grid-column: 2; justify-self: start; margin-top: 6px; }
+  .jx-narrow { gap: 14px; }
+  .jx-step { grid-template-columns: 54px 1fr; column-gap: 12px; }
+  .jx-step-num { font-size: 28px; }
+  .jx-step i { height: 6px; margin-top: 4px; }
+  .jx-step p { font-size: 12px; margin-top: 6px; }
+  .jx-calc { padding: 16px; gap: 10px; }
+  .jx-calc-card { padding: 16px; }
+  .jx-calc-title { font-size: 17px; }
+  .jx-calc-fields { grid-template-columns: 1fr; row-gap: 8px; margin-top: 12px; }
+  .jx-field-lab, .jx-calc-note { font-size: 11px; }
+  .jx-field-box { height: 32px; font-size: 14px; padding: 0 10px; }
+  .jx-calc-btn { font-size: 12px; padding: 8px 12px; margin-top: 12px; }
+  .jx-calc-results { margin-top: 14px; }
+  .jx-res { padding: 6px 0; }
+  .jx-res-lab { font-size: 12px; }
+  .jx-res-num { font-size: 18px; }
+  .jx-rowlogo { height: 28px; }
+  .jx-panel { padding: 22px; row-gap: 24px; }
+  .jx-quote { font-size: 22px; }
+  .jx-barrow { grid-template-columns: 110px 1fr; column-gap: 10px; margin-top: 8px; }
+  .jx-barlab, .jx-bar span { font-size: 13px; }
+  .jx-num { font-size: 44px; margin-bottom: 8px; }
+  .jx-stats { grid-auto-flow: row; grid-template-columns: 1fr 1fr; row-gap: 18px; column-gap: 18px; }
+  .jx-wall, .jx-wall.jx-three { grid-template-columns: 1fr 1fr; gap: 8px; }
+  .jx-wall .fs-ph { font-size: 15px; aspect-ratio: 3 / 2; }
+  .jx-wall .fs-ph .jx-tag { font-size: 12px; bottom: 8px; }
+  .jx-cols { grid-template-columns: 1fr; row-gap: 22px; }
+  .jx-src { font-size: 12px; }
+  .jx-bar { grid-template-columns: 1fr 56px; }
+  .jx-bar i { height: 8px; }
+}
+  /* Funnel stage tag above a recommendation's eyebrow (Dec 9). */
+  .jx-stage { display: block; text-align: left; margin: 0 0 calc(10 * var(--u)); }
+</style>
+<script id="jackson-folio">
+/* Folio: after the cover, SafelyYou goes light and the pill for the
+   slide's section is filled. Findings Session on
+   our slides (data-by="jackson"), Campaign Concept on Michael's, nothing
+   extra on the cover. Runs after Michael's script has written the folios. */
+document.addEventListener('DOMContentLoaded', function () {
+  document.querySelectorAll('.fs-slide:not([data-cover])').forEach(function (s) {
+    var pills = s.querySelectorAll('.fs-folio .pill');
+    if (pills[0]) { pills[0].classList.remove('filled'); pills[0].classList.add('light'); }
+    var concept = !s.hasAttribute('data-by') || s.dataset.section === 'concept';
+    var on = pills[concept ? 2 : 1];
+    if (on) { on.classList.remove('light'); on.classList.add('filled'); }
+  });
+});
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="pp-logo" viewBox="0 0 1293 199.56"><path d="m20.33,171.14v-100.93c0-16.41-7.59-16.9-20.33-19.35v-7.35h74.23c41.89,0,75.21,11.27,75.21,45.32s-32.58,49.98-79.62,49.98c-3.92,0-3.92-10.53,0-10.53,33.56,0,39.2-18.62,39.2-37.97,0-18.13-4.16-36.01-32.34-36.01-14.94,0-17.88,3.92-17.88,11.27v105.59c0,16.41,7.59,16.9,20.33,19.35v7.35H0v-7.35c12.74-2.45,20.33-2.94,20.33-19.35Z"/><path d="m212.2,180.21c-8.33,8.82-21.8,19.35-40.67,19.35-15.43,0-31.36-7.1-31.36-25.97,0-22.05,21.07-27.44,50.71-36.01,7.59-2.45,16.66-3.92,21.31-11.02v-4.65c0-19.35-7.84-23.27-22.54-23.27-4.16,0-6.12,2.45-7.59,6.37-6.86,19.6-12.74,25.48-21.07,25.48s-12.74-5.63-12.74-11.76c0-18.62,39.69-30.87,61.74-30.87,24.74,0,37.73,14.45,37.73,37.73v48.26c0,7.59,8.08,9.8,18.37,3.67v7.1c-10.29,7.1-17.39,11.76-31.85,14.94-10.53,0-21.31-9.31-22.05-19.35Zm-21.56,3.18c8.08,0,15.43-5.63,21.56-13.72v-28.42l-18.13,4.9c-12.74,3.68-18.13,11.76-18.13,20.09,0,9.06,5.14,17.15,14.7,17.15Z"/><path d="m280.14,176.29v-53.9c0-8.82-1.96-13.72-17.39-15.19v-6.86c17.39-2.69,33.81-6.61,50.22-14.21l4.9,4.65-4.41,29.89h7.35c8.57-22.05,17.39-34.54,32.09-34.54,3.67,0,6.12.49,9.55,1.96v32.09c-5.88-2.94-11.51-3.68-16.17-3.68-22.05,0-30.62,17.64-30.62,34.3v25.48c0,10.78,5.88,12,18.13,14.21v7.35h-71.05v-7.35c11.51-2.2,17.39-3.43,17.39-14.21Z"/><path d="m430.61,180.21c-8.33,8.82-21.8,19.35-40.67,19.35-15.43,0-31.36-7.1-31.36-25.97,0-22.05,21.07-27.44,50.71-36.01,7.59-2.45,16.66-3.92,21.31-11.02v-4.65c0-19.35-7.84-23.27-22.54-23.27-4.16,0-6.12,2.45-7.59,6.37-6.86,19.6-12.74,25.48-21.07,25.48s-12.74-5.63-12.74-11.76c0-18.62,39.69-30.87,61.74-30.87,24.74,0,37.73,14.45,37.73,37.73v48.26c0,7.59,8.08,9.8,18.37,3.67v7.1c-10.29,7.1-17.39,11.76-31.85,14.94-10.53,0-21.31-9.31-22.05-19.35Zm-21.56,3.18c8.08,0,15.43-5.63,21.56-13.72v-28.42l-18.13,4.9c-12.74,3.68-18.13,11.76-18.13,20.09,0,9.06,5.14,17.15,14.7,17.15Z"/><path d="m496.41,176.29v-85.17c0-8.82.24-43.26-17.88-44.97v-6.86c17.39-1.96,33.56-6.37,48.51-13.96l4.9,4.65v146.31c0,10.78,5.14,12,17.88,14.21v7.35h-71.29v-7.35c12.74-2.2,17.88-3.43,17.88-14.21Z"/><path d="m563.5,176.29V36.26c0-8.82.24-13.72-17.88-15.43v-6.86c17.39-1.96,33.56-6.37,48.51-13.96l4.9,4.65v171.63c0,10.78,5.14,12,17.88,14.21v7.35h-71.29v-7.35c12.74-2.2,17.88-3.43,17.88-14.21Z"/><path d="m609.05,144.44c0-36.01,27.93-56.59,58.8-56.59,37.48,0,56.35,30.38,46.3,54.39h-69.09c3.18,23.76,17.88,38.22,39.2,38.22,11.02,0,21.07-3.92,25.97-10.29l5.14,4.16c-6.37,15.68-24.5,25.23-47.53,25.23-34.05,0-58.8-21.31-58.8-55.12Zm72.27-12.25c3.18-17.15-1.71-34.3-16.17-34.3-11.27,0-20.82,10.78-20.82,33.81v.49h36.99Z"/><path d="m729.46,176.29V36.26c0-8.82.24-13.72-17.88-15.43v-6.86c17.39-1.96,33.56-6.37,48.51-13.96l4.9,4.65v171.63c0,10.78,5.14,12,17.88,14.21v7.35h-71.29v-7.35c12.74-2.2,17.88-3.43,17.88-14.21Z"/><path d="m1026.33,179.47c-8.33,8.82-21.8,19.35-40.67,19.35-15.43,0-31.36-7.1-31.36-25.97,0-22.05,21.07-27.44,50.71-36.01,7.59-2.45,16.66-3.92,21.31-11.02v-4.65c0-19.35-7.84-23.27-22.54-23.27-4.16,0-6.12,2.45-7.59,6.37-6.86,19.6-12.74,25.48-21.07,25.48s-12.74-5.63-12.74-11.76c0-18.62,39.69-30.87,61.74-30.87,24.74,0,37.73,14.45,37.73,37.73v48.26c0,7.6,8.08,9.8,18.37,3.68v7.1c-10.29,7.1-17.39,11.76-31.85,14.94-10.53,0-21.31-9.31-22.05-19.35Zm-21.56,3.18c8.08,0,15.43-5.63,21.56-13.72v-28.42l-18.13,4.9c-12.74,3.68-18.13,11.76-18.13,20.09,0,9.06,5.14,17.15,14.7,17.15Z"/><path d="m1086.06,178.25v-75.21h-18.62v-9.8c16.66-6.13,32.34-15.68,44.83-27.19h9.31v25.23l29.4-2.69c-.49,5.39-.73,9.06-.73,14.45h-28.66v65.17c0,9.31,3.18,12.74,9.8,12.74,5.88,0,15.92-1.96,21.8-3.92v8.82c-10.04,3.92-27.93,9.55-41.89,13.72-14.94,0-25.23-12-25.23-21.31Z"/><path d="m1241.31,175.55v-47.04c0-16.9-5.88-21.8-14.45-21.8-5.39,0-12.74,1.96-21.31,12.25v56.59c0,10.78,4.9,12,13.47,14.21v7.35h-66.88v-7.35c12.74-2.2,17.88-3.43,17.88-14.21v-110.49c0-8.82.24-13.72-17.88-15.43v-6.86c17.39-1.96,33.56-6.37,48.51-13.96l4.9,4.65v74.97c10.53-11.51,21.07-21.31,39.44-21.31,26.21,0,31.85,20.82,31.85,37.73v50.71c0,10.78,4.9,12,16.17,14.21v7.35h-65.17v-7.35c8.57-2.2,13.47-3.43,13.47-14.21Z"/><path d="m834.45,170.09v-100.93c0-16.41-7.59-16.9-20.33-19.35v-7.35h74.23c41.89,0,75.21,11.27,75.21,45.32s-32.58,49.98-79.62,49.98c-3.92,0-3.92-10.53,0-10.53,33.56,0,39.2-18.62,39.2-37.97,0-18.13-4.16-36.01-32.34-36.01-14.94,0-17.88,3.92-17.88,11.27v105.59c0,16.41,7.59,16.9,20.33,19.35v7.35h-79.13v-7.35c12.74-2.45,20.33-2.94,20.33-19.35Z"/></symbol>
+  <symbol id="pp-badge" viewBox="0 0 510.42 429"><path d="m437.86,26.81C403.75,9.02,357.43,0,300.2,0H0v100.14l37.42,7.2s6.03,1.14,6.96,1.32v211.68c-.94.18-7.02,1.33-7.02,1.33l-37.36,7.18v100.14h356.95v-100.14l-37.42-7.19s-6.03-1.14-6.96-1.32v-20.75c55.36-2.72,101.87-15.86,135.47-38.41,40.81-27.4,62.39-67.58,62.39-116.2,0-51.81-25.77-93.78-72.56-118.17Zm-124.59,162.38c-.24,0-.48,0-.71.01v-73.34h0v-5.3c1.76-.4,5.1-.88,11.03-.88,25.1,0,32.76,8.94,32.76,38.28,0,26.74-6.86,41.23-43.07,41.23Z"/></symbol>
+</svg>
+
+<!-- The deck. One section per slide. The cover is page 1 and shows no
+     number, so Go-to-market recommendations is page 2. A line is labeled with a
+     short name and its number: Tag-2, Headline-1, Lockup-1. Tag-1 is the
+     tagline on page 11. The go-to-market rows keep the numbers from the
+     strategy. A clinician's name is a placeholder filled in with sample
+     information, set like the words around it. Each ad is one slide: a note on
+     the piece at the left, and the piece's copy points in its box. -->
+<main class="fs-deck" data-fs-deck>
+  <!-- JACKSON'S CHANGES
+       Cover title: "SafelyYou" / "Assisted living go-to-market strategy"
+       Cover: a small line under the title, "Findings and recommendations, December 2026" (span.jx-cover-note in the h1)
+       Folio pills: after the cover, SafelyYou is light and the section's pill is filled (Findings Session on our slides, Campaign Concept on Michael's), set by script#jackson-folio; the template itself is unchanged
+  -->
+
+  <!-- 1 Cover -->
+  <section class="fs-slide fs-cover" data-cover aria-label="Cover">
+    <div class="fs-body">
+      <svg class="pp-logo" role="img" aria-label="Parallel Path"><use href="#pp-logo"></use></svg>
+      <h1 class="fs-cover-title">SafelyYou<span class="h1-project">Assisted living go-to-market strategy</span><span class="jx-cover-note">Findings and recommendations, December&nbsp;2026</span></h1>
+    </div>
+  </section>
+
+  <!-- 2 What you asked for. Opens Jackson's findings. Section name on top, one large
+       line as the title (Jackson, Dec 7). -->
+  <section class="fs-slide" data-by="jackson" aria-label="What you asked for">
+    <div class="fs-body">
+      <h2 class="fs-name">Where we landed</h2>
+      <p class="fs-display wide">Identifying our way into assisted living</p>
+      <div class="mt-l">
+        <div class="fs-rows wide">
+          <div class="fs-row"><div class="fs-lab">Market deep dive</div><p class="fs-text">What differentiates us, why AL, and why now</p></div>
+          <div class="fs-row"><div class="fs-lab">Audience insights</div><p class="fs-text">Understanding our buyers</p></div>
+          <div class="fs-row"><div class="fs-lab">Strategy and recommendations</div><p class="fs-text">Defining our core value and most direct path to success</p></div>
+          <div class="fs-row"><div class="fs-lab">Creative concept</div><p class="fs-text">Bringing the strategy to life</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3 What we heard. Section name on top, one large line as the title.
+       Copy from SafelyYou's feedback, Dec 8. The kickoff line reports
+       what SafelyYou told us at kickoff. -->
+  <section class="fs-slide" data-by="jackson" aria-label="What we heard">
+    <div class="fs-body">
+      <h2 class="fs-name">Where we landed</h2>
+      <p class="fs-display wide">What we heard</p>
+      <div class="mt-l">
+        <div class="fs-rows wide">
+          <div class="fs-row"><div class="fs-lab">Kickoff</div><p class="fs-text">SafelyYou is the category creator and the most accurate fall detection solution on the market.</p></div>
+          <div class="fs-row"><div class="fs-lab">Stakeholder interviews</div><p class="fs-text">With occupancy steady and at an all-time high, communities are shifting priorities from LOS to community-building and resident healthspan.</p></div>
+          <div class="fs-row"><div class="fs-lab">Market research</div><p class="fs-text">With competition focused on the technology, there&rsquo;s an opening for us to be the human-enhanced solution.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4 The market. Section divider. -->
+  <section class="fs-slide fs-section g-night" data-by="jackson" aria-label="The market">
+    <div class="fs-body">
+      <p class="fs-name">2</p>
+      <h2 class="fs-display fs-hero">The market</h2>
+    </div>
+  </section>
+
+  <!-- 5 The market, Where we looked. Screenshot of the research page,
+       linked to the live site. Says we did a lot of research, cover what
+       shaped decisions today, and the rest is theirs after the call
+       (SafelyYou feedback, Dec 8). -->
+  <section class="fs-slide" data-by="jackson" aria-label="The market, Where we looked">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">The market <span>Where we looked</span></h2>
+          <p class="fs-text">We covered a lot of ground, and here&rsquo;s just a snapshot. Today we&rsquo;ll focus on the core insights that shaped our strategic decision.</p>
+          <ul class="fs-list mt-s">
+            <li>Industry and secondary research</li>
+            <li>Buyers in their own words</li>
+            <li>Competitors&rsquo; ads, sites and social</li>
+            <li>AI answers and search</li>
+            <li>SafelyYou&rsquo;s customer data</li>
+          </ul>
+          <p class="fs-text mt-s">The full research is on its own page for your team to review after our call.</p>
+        </div>
+        <a class="jx-link" href="../research-leave-behind/" target="_blank" rel="noopener"><div class="fs-ph jx-fill"><img src="_assets/research-page.png" alt="The SafelyYou background research page"></div></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 The market, The moment. Opens the three shifts. -->
+  <section class="fs-slide" data-by="jackson" aria-label="The market, Why now, why AL">
+    <div class="fs-body">
+      <h2 class="fs-name">The market <span>Why now, why AL</span></h2>
+      <div class="fs-mid">
+        <p class="fs-display fs-hero">The moment is right for SafelyYou to enter assisted living.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7 The market, Technology. Stats in the template's stats layout,
+       McKnight's survey as cited in V3. -->
+  <section class="fs-slide" data-by="jackson" aria-label="The market, Technology">
+    <div class="fs-body">
+      <h2 class="fs-name">The market <span>Technology</span></h2>
+      <p class="fs-display wide">Communities are already testing new technologies.</p>
+      <div class="fs-stats jx-stats-top">
+        <div class="fs-stat"><p class="num">~60%</p><p class="fs-text">Senior living communities piloting tools or already running several systems<span class="fs-sm">McKnight&rsquo;s Senior Living, tech priorities survey</span></p></div>
+        <div class="fs-stat"><p class="num">40%+</p><p class="fs-text">Piloting or fully using AI. The most common applications of AI focus on enhancing resident care and improving care decision-making.<span class="fs-sm">McKnight&rsquo;s Senior Living, tech priorities survey</span></p></div>
+      </div>
+      <div class="fs-foot jx-reveal">
+        <h3 class="fs-sub">Where SafelyYou fits</h3>
+        <p class="fs-display sm">SafelyYou gives communities a view of each resident&rsquo;s condition over time, and clinical support for care planning.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8 The market, Healthspan. Same layout as Technology. Sources from
+       SafelyYou's feedback, Dec 8. -->
+  <section class="fs-slide" data-by="jackson" aria-label="The market, Healthspan">
+    <div class="fs-body">
+      <h2 class="fs-name">The market <span>Healthspan</span></h2>
+      <p class="fs-display wide">Communities are now focused on enabling their residents to live more years in good health.</p>
+      <div class="fs-stats jx-stats-top">
+        <div class="fs-stat jx-stat-line"><p class="fs-display sm">Providers made a &ldquo;consequential shift&rdquo; toward healthspan.<span class="fs-sm"><a class="jx-src-link" href="https://www.pwc.com/us/en/industries/financial-services/asset-wealth-management/real-estate/emerging-trends-in-real-estate-pwc-uli/property-type-outlook/senior-housing.html" target="_blank" rel="noopener">PwC and ULI, Emerging Trends in Real Estate, senior housing</a></span></p></div>
+        <div class="fs-stat"><p class="num">46%</p><p class="fs-text">Adults over 80 see technology as an ally in healthy aging.<span class="fs-sm"><a class="jx-src-link" href="https://www.aarp.org/pri/topics/technology/internet-media-devices/2026-technology-trends-older-adults/" target="_blank" rel="noopener">AARP, 2026 Technology Trends Among Older Adults</a></span></p></div>
+      </div>
+      <div class="fs-foot jx-reveal">
+        <h3 class="fs-sub">Where SafelyYou fits</h3>
+        <p class="fs-display sm">SafelyYou helps residents keep their health, independence and dignity for longer.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9 The market, Liability. MedPro's 54%. The pricing line uses the
+       research page's wording, inside the Amwins source (not "at renewal"). CNA's 53% (the outline's
+       stat) sits on Michael's Print ad slide, and his notes hold it until
+       SafelyYou clears it. Swap back once it's cleared. -->
+  <section class="fs-slide" data-by="jackson" aria-label="The market, Liability">
+    <div class="fs-body">
+      <h2 class="fs-name">The market <span>Liability</span></h2>
+      <p class="fs-display wide">Falls are the biggest liability in assisted living.</p>
+      <div class="fs-stats jx-stats-top">
+        <div class="fs-stat"><p class="num">54%</p><p class="fs-text">Assisted living liability cases involving a fall, 2017 to mid-2025<span class="fs-sm"><a class="jx-src-link" href="https://resource.medpro.com/documents/10502/5086245/Senior+Care_Data+Insight.pdf" target="_blank" rel="noopener">MedPro Group, Senior Care Data Insight, 2026</a></span></p></div>
+        <div class="fs-stat jx-stat-line"><p class="fs-display sm">Insurers now ask about fall detection when they price coverage.<span class="fs-sm"><a class="jx-src-link" href="https://www.amwins.com/resources-and-insights/market-insights/article/liability-insurance-market-for-senior-care-remains-fragmented" target="_blank" rel="noopener">Amwins, Liability insurance market for senior care remains fragmented</a></span></p></div>
+      </div>
+      <div class="fs-foot jx-reveal">
+        <h3 class="fs-sub">Where SafelyYou fits</h3>
+        <p class="fs-display sm">SafelyYou reduces falls and related ER visits, decreasing liability for communities.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 10 The market, Competitors. Logos from Michael's _assets. -->
+  <section class="fs-slide" data-by="jackson" aria-label="The market, Competitors">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">The market <span>Competitors</span></h2>
+          <p class="fs-display">Three primary competitors.</p>
+        </div>
+        <div class="fs-phs">
+          <div class="fs-ph fs-logo"><img src="_assets/logo-sage.svg" alt="Sage" style="--w: 220"></div>
+          <div class="fs-ph fs-logo"><img src="_assets/logo-inspiren.svg" alt="Inspiren" style="--w: 280"></div>
+          <div class="fs-ph fs-logo"><span class="fs-teton" role="img" aria-label="Teton"><img src="_assets/logo-teton-icon.svg" alt=""><span>Teton</span></span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11 The market, Their story. Framing from the AI answer audit and
+       the owned-channel audit, Dec 3. -->
+  <section class="fs-slide" data-by="jackson" aria-label="The market, Their messaging">
+    <div class="fs-body">
+      <h2 class="fs-name">The market <span>Their messaging</span></h2>
+      <p class="fs-display wide">They all tell the same story: integrated, real-time and AI-first.</p>
+      <div class="fs-foot">
+        <h3 class="fs-sub">How our competitors position themselves</h3>
+        <div class="fs-rows wide">
+          <div class="fs-row"><div class="fs-lab">Sage</div><p class="fs-text">&ldquo;The modern nurse call and fall management platform for senior living and skilled nursing&rdquo;</p></div>
+          <div class="fs-row"><div class="fs-lab">Inspiren</div><p class="fs-text">&ldquo;The unified ecosystem for senior living&rdquo;</p></div>
+          <div class="fs-row"><div class="fs-lab">Teton</div><p class="fs-text">&ldquo;Harnessing the power of AI to help you deliver better care&rdquo;</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 12 The market, Our difference. One list, no labels; it appears a moment later.
+       Copy from SafelyYou's feedback, Dec 8. -->
+  <section class="fs-slide" data-by="jackson" aria-label="The market, Our differentiators">
+    <div class="fs-body">
+      <h2 class="fs-name">The market <span>Our differentiators</span></h2>
+      <p class="fs-display wide">SafelyYou does it differently.</p>
+      <div class="fs-foot jx-reveal">
+      <h3 class="fs-sub">What SafelyYou enables</h3>
+      <ul class="fs-list lg">
+        <li>Understand each resident&rsquo;s condition over time.</li>
+        <li>See when and where care is given, and meet each resident&rsquo;s needs.</li>
+        <li>Benefit from the market&rsquo;s most accurate fall detection system.</li>
+        <li>Interpret falls and adjust care planning with support from a certified clinician.</li>
+      </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 13 Who we're talking to. Section divider. -->
+  <section class="fs-slide fs-section g-night" data-by="jackson" aria-label="Who we're talking to">
+    <div class="fs-body">
+      <p class="fs-name">3</p>
+      <h2 class="fs-display fs-hero">Who we&rsquo;re talking to</h2>
+    </div>
+  </section>
+
+  <!-- 14 Audience, Senior living executives. The section name stays on top; the large
+       line is the title. "They answer to" builds one item at a time and
+       stays. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Audience, Senior living executives">
+    <div class="fs-body">
+      <h2 class="fs-name">Audience</h2>
+      <p class="fs-display wide">Senior living executives come first.</p>
+      <p class="fs-text mt-m jx-lead">The CEO, COO and VP of Clinical at communities with 60+ assisted living beds.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d1">They answer to</h3>
+        <ul class="fs-list lg">
+          <li class="jx-reveal jx-d1">Capital partners</li>
+          <li class="jx-reveal jx-d2">Their board</li>
+          <li class="jx-reveal jx-d3">Liability insurers</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 15 Audience, Our way in: liability. Title, then "liability," then
+       each trigger. The trigger block sits at the same height on every
+       way-in slide. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: liability">
+    <div class="fs-body">
+      <h2 class="fs-name">Audience</h2>
+      <p class="fs-display wide">Our way in <span class="jx-inline jx-soft jx-reveal jx-d1">liability</span></p>
+      <p class="fs-text mt-m jx-lead jx-reveal jx-d2">Catch decline before it turns into a fall or claim. When a fall does happen, get a clear record of what happened, why, and a clinician&rsquo;s guidance on what to change.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d3">What starts the conversation</h3>
+        <ul class="fs-list">
+          <li class="jx-reveal jx-d3">A serious fall where the warning signs were there in hindsight</li>
+          <li class="jx-reveal jx-d4">A family asks how the care team missed their loved one&rsquo;s decline</li>
+          <li class="jx-reveal jx-d5">A claim, or a citation for poor monitoring and documentation</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 16 Audience, Our way in: NOI -->
+  <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: NOI">
+    <div class="fs-body">
+      <h2 class="fs-name">Audience</h2>
+      <p class="fs-display wide">Our way in <span class="jx-inline jx-soft jx-reveal jx-d1">NOI</span></p>
+      <p class="fs-text mt-m jx-lead jx-reveal jx-d2">Healthier residents stay longer. Longer stays mean fewer move-outs and better margins.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d3">What starts the conversation</h3>
+        <ul class="fs-list">
+          <li class="jx-reveal jx-d3">The board or a capital partner asks about slipping NOI</li>
+          <li class="jx-reveal jx-d4">Annual planning, an eCall system at end of life or a new community opening</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 17 Audience, Our way in: pricing -->
+  <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: pricing">
+    <div class="fs-body">
+      <h2 class="fs-name">Audience</h2>
+      <p class="fs-display wide">Our way in <span class="jx-inline jx-soft jx-reveal jx-d1">pricing</span></p>
+      <p class="fs-text mt-m jx-lead jx-reveal jx-d2">Accurately measure staff activity to ensure quality of care and allocation of resources, then charge accordingly for the service provided.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d3">What starts the conversation</h3>
+        <ul class="fs-list">
+          <li class="jx-reveal jx-d3">The board or a capital partner asks about plans for rising resident needs</li>
+          <li class="jx-reveal jx-d4">Annual planning, an eCall system at end of life or a new community opening</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 18 Audience, What blocks us. Each blocker appears in turn. Copy from
+       SafelyYou's feedback, Dec 8. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Audience, What blocks us">
+    <div class="fs-body">
+      <h2 class="fs-name">Audience</h2>
+      <p class="fs-display wide">What blocks us</p>
+      <div class="mt-l">
+        <h3 class="fs-sub">How we answer each one</h3>
+        <div class="fs-rows wide">
+          <div class="fs-row jx-reveal jx-d1"><div class="fs-lab">Privacy</div><p class="fs-text">Explain how it works: process on-device, transmit relevant events only</p></div>
+          <div class="fs-row jx-reveal jx-d2"><div class="fs-lab">Unclear ROI</div><p class="fs-text">Make the case in their terms: labor hours, level of care, move-outs avoided</p></div>
+          <div class="fs-row jx-reveal jx-d3"><div class="fs-lab">Integration</div><p class="fs-text">Show how it works seamlessly with their existing systems: eCall, EHR</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 19 Audience, Capital partners. Built like the senior living
+       executives slide. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Audience, Capital partners">
+    <div class="fs-body">
+      <h2 class="fs-name">Audience</h2>
+      <p class="fs-display wide">Capital partners come second.</p>
+      <p class="fs-text mt-m jx-lead">Asset managers at REITs and private equity firms. They don&rsquo;t run procurement, but they shape what their companies prioritize.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d1">They answer to</h3>
+        <ul class="fs-list lg">
+          <li class="jx-reveal jx-d1">Investment committees</li>
+          <li class="jx-reveal jx-d2">Shareholders</li>
+          <li class="jx-reveal jx-d3">Fund investors</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 20 Audience, Our way in: NOI and risk -->
+  <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: NOI and risk">
+    <div class="fs-body">
+      <h2 class="fs-name">Audience</h2>
+      <p class="fs-display wide">Our way in <span class="jx-inline jx-soft jx-reveal jx-d1">NOI and risk</span></p>
+      <p class="fs-text mt-m jx-lead jx-reveal jx-d2">See churn go down with fewer move-outs and increased LOS. Have confidence operators are mitigating fall-related liability. Track performance across the portfolio.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d3">What starts the conversation</h3>
+        <ul class="fs-list">
+          <li class="jx-reveal jx-d3">A quarter where occupancy or margin falls short</li>
+          <li class="jx-reveal jx-d4">A rival owner reports gains from senior living technology</li>
+          <li class="jx-reveal jx-d5">A large fall claim at one of their companies</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 21 Audience, What blocks capital partners. Built like What blocks
+       us; each blocker appears in turn. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Audience, What blocks capital partners">
+    <div class="fs-body">
+      <h2 class="fs-name">Audience</h2>
+      <p class="fs-display wide">What blocks us</p>
+      <div class="mt-l">
+        <h3 class="fs-sub">How we answer each one</h3>
+        <div class="fs-rows wide">
+          <div class="fs-row jx-reveal jx-d1"><div class="fs-lab">Unclear ROI</div><p class="fs-text">Make the falls-to-NOI case in their terms, with figures SafelyYou legal clears</p></div>
+          <div class="fs-row jx-reveal jx-d2"><div class="fs-lab">One solution</div><p class="fs-text">Highlight our accuracy compared to the competition and our integration with eCall and EHR systems</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 22 The strategy. Section divider. -->
+  <section class="fs-slide fs-section g-night" data-by="jackson" aria-label="The strategy">
+    <div class="fs-body">
+      <p class="fs-name">4</p>
+      <h2 class="fs-display fs-hero">The strategy</h2>
+    </div>
+  </section>
+
+  <!-- 23 The strategy, Value proposition. Leads the strategy section
+       (V3 core value proposition; Jackson chose it Dec 7). -->
+  <section class="fs-slide" data-by="jackson" aria-label="The strategy, Value proposition">
+    <div class="fs-body">
+      <h2 class="fs-name">The strategy <span>Value proposition</span></h2>
+      <div class="fs-mid">
+        <p class="fs-display fs-hero">Spot changes in wellness early and care for every resident individually.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 24 The strategy, Priority tactics. Combines the goals and the five
+       tactics (Jackson, Dec 7). Funnel order, narrow to broad (Dec 9):
+       conversion, interest, awareness. -->
+  <section class="fs-slide" data-by="jackson" aria-label="The strategy, Our recommendations">
+    <div class="fs-body">
+      <h2 class="fs-name">The strategy <span>Our recommendations</span></h2>
+      <p class="fs-display wide">In a new market where we&rsquo;re not fully known, we&rsquo;ll build trust and prove value early to get closed deals faster.</p>
+      <p class="fs-text mt-s fs-measure">The goal is good leads. We&rsquo;ll prove our difference to buyers at every stage in the marketing journey to get them.</p>
+      <div class="fs-lines tight tagged foot">
+        <div class="fs-line"><span class="fs-n">1</span><p>Give special attention where ROI is highest.</p><span class="fs-n fs-tag">Conversion</span></div>
+        <div class="fs-line"><span class="fs-n">2</span><p>Demonstrate value with an NOI calculator.</p><span class="fs-n fs-tag">Interest</span></div>
+        <div class="fs-line"><span class="fs-n">3</span><p>Take back search.</p><span class="fs-n fs-tag">Interest</span></div>
+        <div class="fs-line"><span class="fs-n">4</span><p>Partner with a trade association.</p><span class="fs-n fs-tag">Interest</span></div>
+        <div class="fs-line"><span class="fs-n">5</span><p>Build a campaign around our clinicians.</p><span class="fs-n fs-tag">Awareness</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 25 Tactic 1, Give special attention where ROI is highest. Split like
+       slide 26. Panel: how the pool narrowed to ten (169, 131, 99, 10),
+       from the right-fit work, Nov 20 to Dec 2. Each step fades in slowly
+       and the one before it steps back. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, Give special attention where ROI is highest">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <p class="fs-n fs-tag jx-stage">Conversion</p>
+          <h2 class="fs-name">Recommendation 1 <span>Give special attention where ROI is highest</span></h2>
+          <p class="fs-text">Buyers now expect personal attention in the procurement process. A one-to-few account-based approach gives it to them.</p>
+        </div>
+        <div class="jx-panel jx-narrow">
+          <p class="fs-sub">How we got to ten</p>
+          <div class="jx-step jx-s1"><span class="jx-step-num">169</span><div><i style="--p:100"></i><p>Companies that look like SafelyYou&rsquo;s existing assisted living customers</p></div></div>
+          <div class="jx-step jx-s2"><span class="jx-step-num">131</span><div><i style="--p:77.5"></i><p>After removing open opportunities, recent losses and faith-based groups</p></div></div>
+          <div class="jx-step jx-s3"><span class="jx-step-num">99</span><div><i style="--p:58.6"></i><p>After removing competitor customers, duplicates and companies without assisted living</p></div></div>
+          <div class="jx-step jx-s4"><span class="jx-step-num">10</span><div><i style="--p:5.9"></i><p>Picked by size, fit and metro: 402 communities, about 23,400 assisted living beds</p></div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 26 Tactic 1, The plan. Outline words ("operators" is "companies").
+       Materials appear first, then offers. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, The plan">
+    <div class="fs-body">
+      <h2 class="fs-name">Give special attention where ROI is highest <span>The plan</span></h2>
+      <p class="fs-display sm">Reach the top 10 companies by size, attribute and metro area on every channel with dynamic content and high-touch offerings.</p>
+      <div class="jx-cols fs-foot">
+        <div class="jx-reveal">
+          <h3 class="fs-sub">Sample materials</h3>
+          <ul class="fs-list">
+            <li>Dynamic web page, email content and digital ads (Meta, Google, LinkedIn)</li>
+            <li>Unique direct mailer series</li>
+            <li>Personalized dinner invitations from George</li>
+          </ul>
+        </div>
+        <div class="jx-reveal jx-later">
+          <h3 class="fs-sub">Time-bound offers to consider</h3>
+          <ul class="fs-list">
+            <li>Performance guarantee</li>
+            <li>Free consultation with a clinician</li>
+            <li>Free EHR integration</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 27 Tactic 1, Targets. Logos set in black like the competitor tiles.
+       The first four run communities in the highest-cost AL metros. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, Targets">
+    <div class="fs-body">
+      <h2 class="fs-name">Give special attention where ROI is highest <span>Targets</span></h2>
+      <div class="jx-wall">
+        <div class="fs-ph fs-logo"><img src="_assets/logo-kisco.png" alt="Kisco Senior Living" style="--w: 230"><span class="jx-tag">San Jose metro</span></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-inspirit.png" alt="Inspirit Senior Living" style="--w: 260"><span class="jx-tag">Trenton metro</span></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-volante.png" alt="Volante Senior Living" style="--w: 220"><span class="jx-tag">Trenton metro</span></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-harborchase.png" alt="HarborChase" style="--w: 200"><span class="jx-tag">New Haven metro</span></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-edgewood.png" alt="Edgewood Healthcare" style="--w: 230"></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-grace.png" alt="Grace Management" style="--w: 190"></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-cedarhurst.png" alt="Cedarhurst Senior Living" style="--w: 260"></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-meridian.svg" alt="Meridian Senior Living" style="--w: 240"></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-waters.png" alt="The Waters Senior Living" style="--w: 250"></div>
+        <div class="fs-ph fs-logo"><img src="_assets/logo-centurypark.svg" alt="Century Park Associates" style="--w: 260"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 28 Tactic 2, Demonstrate value with an NOI calculator. Split like
+       slide 26. Panel: a calculator mockup that fills itself in when the
+       slide is on screen (choreographed per the animate and choreograph
+       skills). Figures are illustrative and say so. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 2, Demonstrate value with an NOI calculator">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <p class="fs-n fs-tag jx-stage">Interest</p>
+          <h2 class="fs-name">Recommendation 2 <span>Demonstrate value with an NOI calculator</span></h2>
+          <p class="fs-text">Executives and capital partners both care about NOI, and both are skeptical of SafelyYou&rsquo;s value.</p>
+        </div>
+        <div class="jx-calc" role="img" aria-label="A mockup of an NOI calculator being filled in, with illustrative results">
+          <div class="jx-calc-card">
+            <p class="jx-calc-title">NOI calculator</p>
+            <div class="jx-calc-fields">
+              <div class="jx-field jx-f1"><span class="jx-field-lab">Communities</span><span class="jx-field-box"><span class="jx-typed">12</span></span></div>
+              <div class="jx-field jx-f2"><span class="jx-field-lab">Assisted living beds</span><span class="jx-field-box"><span class="jx-typed">1,080</span></span></div>
+              <div class="jx-field jx-f3"><span class="jx-field-lab">Average monthly rate</span><span class="jx-field-box"><span class="jx-typed">$5,400</span></span></div>
+            </div>
+            <span class="jx-calc-btn">See my NOI impact</span>
+            <div class="jx-calc-results">
+              <div class="jx-res jx-r1"><span class="jx-res-lab">Staff hours returned a year</span><span class="jx-res-num">4,200</span></div>
+              <div class="jx-res jx-r2"><span class="jx-res-lab">Move-outs avoided a year</span><span class="jx-res-num">18</span></div>
+              <div class="jx-res jx-r3"><span class="jx-res-lab">Added NOI a year</span><span class="jx-res-num">$1.2M</span></div>
+            </div>
+          </div>
+          <p class="jx-calc-note">Mockup. Figures are illustrative until SafelyYou&rsquo;s assisted living data is in.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 29 Tactic 2, The plan. Channels appear a moment later. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 2, The plan">
+    <div class="fs-body">
+      <h2 class="fs-name">Demonstrate value with an NOI calculator <span>The plan</span></h2>
+      <p class="fs-display wide">Once the data shows the impact on NOI, let assisted living buyers run the numbers themselves.</p>
+      <p class="fs-text mt-m fs-measure">A calculator hooks both operator executives and capital partners, and shows SafelyYou&rsquo;s value up front.</p>
+      <div class="fs-foot jx-reveal">
+        <h3 class="fs-sub">Sample placements</h3>
+        <div class="fs-rows wide">
+          <div class="fs-row"><div class="fs-lab">SeniorCare Investor</div><p class="fs-text">Levin Associates&rsquo; newsletter</p></div>
+          <div class="fs-row"><div class="fs-lab">Seniors Housing Business</div><p class="fs-text">Print and digital</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 30 Tactic 3, Take back search. Rationale: the original line, with "missing from AL answers"
+       changed to "not first," which the chart and the research page support. Panel: Google AI Overview quote (research page, section 04),
+       then first-place rate when named, unbranded prompts 1-4 vs 5-9,
+       counted from the AI answer audit sheet (rank 1 of fall-tech companies). -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 3, Take back search">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <p class="fs-n fs-tag jx-stage">Interest</p>
+          <h2 class="fs-name">Recommendation 3 <span>Take back search</span></h2>
+          <p class="fs-text">AI answers put SafelyYou first for memory care, but not for assisted living. No competitor ranks for unbranded assisted living searches, so the position is open.</p>
+        </div>
+        <div class="jx-panel">
+          <div class="jx-reveal">
+            <p class="jx-quote">&ldquo;Medical Guardian and Bay Alarm Medical stand out as top fall detection systems&hellip;&rdquo;</p>
+            <p class="fs-sub mt-s">Google AI Overview, when asked for the best fall detection system for assisted living</p>
+          </div>
+          <div class="jx-reveal jx-later">
+            <p class="fs-sub">How often SafelyYou comes up first when named by AI</p>
+            <div class="jx-barrow mt-s"><span class="jx-barlab">Memory care</span><div class="jx-bar"><i style="--p:94"></i><span>29 of 31</span></div></div>
+            <div class="jx-barrow"><span class="jx-barlab">Assisted living</span><div class="jx-bar soft"><i style="--p:43"></i><span>16 of 37</span></div></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 31 Tactic 3, SEO and GEO foundation. Outline words, AL spelled out.
+       Built like slide 21. Visual pending: research page cited-sources chart. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 3, SEO and GEO foundation">
+    <div class="fs-body">
+      <h2 class="fs-name">Take back search <span>SEO and GEO foundation</span></h2>
+      <p class="fs-display wide">Build the assisted living foundation.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d1">What we prioritize</h3>
+        <ul class="fs-list">
+          <li class="jx-reveal jx-d1">Homepage enhancements with the proof AI systems look for</li>
+          <li class="jx-reveal jx-d2">An assisted living landing page</li>
+          <li class="jx-reveal jx-d3">Search and rescue of the pages and posts that feed AI results</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- 32 Tactic 3, Competitive conquest ads. Outline words, plus comparison
+       pages (Jackson). Inspiren branded volume: research page, section 04.
+       Built like slide 22. Visual pending: branded search chart. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 3, Competitive conquest ads">
+    <div class="fs-body">
+      <h2 class="fs-name">Take back search <span>Competitive conquest ads</span></h2>
+      <p class="fs-display wide">Buy the high-intent real estate.</p>
+      <div class="mt-l">
+        <h3 class="fs-sub jx-reveal jx-d1">What we run</h3>
+        <div class="fs-rows wide">
+          <div class="fs-row jx-reveal jx-d1"><div class="fs-lab">Battlecard paid search ads</div><p class="fs-text">Compare our data and methodology to theirs: sample size, clinical expertise, ROI</p></div>
+          <div class="fs-row jx-reveal jx-d2"><div class="fs-lab">Comparison pages</div><p class="fs-text">A landing page for each competitor that demonstrates what makes us better, starting with Inspiren, the most-searched name in the category</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 33 Tactic 4, Partner with a trade association. Split like slide 26.
+       Panel: four photos from the 2025 NIC Spring Conference
+       sponsorship prospectus (stage, audience, NIC Cafe, branded workspaces). -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 4, Partner with a trade association">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <p class="fs-n fs-tag jx-stage">Interest</p>
+          <h2 class="fs-name">Recommendation 4 <span>Partner with a trade association</span></h2>
+          <p class="fs-text">Healthcare professionals trust trade associations and accreditation bodies more than any other kind of institution.</p>
+        </div>
+        <div class="fs-phs grid2">
+          <div class="fs-ph jx-fill"><img src="_assets/nic-letters.jpg" alt="Attendees walking past the NIC letters at an NIC conference"></div>
+          <div class="fs-ph jx-fill"><img src="_assets/slec-panel.jpg" alt="A panel session at Argentum&rsquo;s Senior Living Executive Conference" style="object-position: 20% center"></div>
+          <div class="fs-ph jx-fill"><img src="_assets/ahca-expo.jpg" alt="The expo hall at AHCA/NCAL&rsquo;s Delivering Solutions" style="object-position: center top"></div>
+          <div class="fs-ph jx-fill"><img src="_assets/nic-workspaces.jpg" alt="Sponsor-branded private workspaces at NIC"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 34 Tactic 4, The plan. Example partners appear a moment later. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 4, The plan">
+    <div class="fs-body">
+      <h2 class="fs-name">Partner with a trade association <span>The plan</span></h2>
+      <p class="fs-display wide">Show buyers that SafelyYou has the trust of the groups they trust most.</p>
+      <p class="fs-text mt-m fs-measure">Partner with a trade association on a timely, industry-wide survey.</p>
+      <div class="fs-foot jx-reveal">
+        <h3 class="fs-sub">Example partners</h3>
+        <div class="fs-rows wide">
+          <div class="fs-row jx-midrow"><div class="fs-lab"><img class="jx-rowlogo" src="_assets/logo-nic.png" alt="NIC"></div><p class="fs-text">AgeTech portfolio</p></div>
+          <div class="fs-row jx-midrow"><div class="fs-lab"><img class="jx-rowlogo" src="_assets/logo-argentum.svg" alt="Argentum"></div><p class="fs-text">AI Leadership Institute</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 35 Tactic 5, Build a campaign around our clinicians. Split like
+       slide 26. Panel pending: Michael's clinician mockups. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, Build a campaign around our clinicians">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <p class="fs-n fs-tag jx-stage">Awareness</p>
+          <h2 class="fs-name">Recommendation 5 <span>Build a campaign around our clinicians</span></h2>
+          <p class="fs-text">SafelyYou&rsquo;s clinical support team is one of our strongest differentiators.</p>
+        </div>
+        <div class="fs-ph">Clinician campaign mockups, pending</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 36 Tactic 5, The plan. Themes appear first, then channels. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, The plan">
+    <div class="fs-body">
+      <h2 class="fs-name">Build a campaign around our clinicians <span>The plan</span></h2>
+      <p class="fs-display sm">Feature the real faces and voices of SafelyYou&rsquo;s clinicians across every channel senior living executives use.</p>
+      <div class="jx-cols fs-foot">
+        <div class="jx-reveal">
+          <h3 class="fs-sub">Campaign themes</h3>
+          <ul class="fs-list">
+            <li>Combined years of expertise</li>
+            <li>Certifications held</li>
+            <li>Why they do this work</li>
+            <li>Community and resident success stories</li>
+          </ul>
+        </div>
+        <div class="jx-reveal jx-later">
+          <h3 class="fs-sub">Sample placements</h3>
+          <ul class="fs-list">
+            <li>McKnight&rsquo;s Newsmakers podcast</li>
+            <li>McKnight&rsquo;s Daily Briefing newsletter</li>
+            <li>NCAL&rsquo;s Provider Magazine, in print</li>
+            <li>Senior Housing News, digital</li>
+            <li>Customer Match ads on YouTube</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 37 Go-to-market recommendations. The five tactics from the strategy, with the
+       short titles from its deck outline. -->
+  <section class="fs-slide" aria-label="Go-to-market recommendations">
+    <div class="fs-body">
+      <h2 class="fs-name">Go-to-market recommendations</h2>
+      <div class="fs-lines noted tight">
+        <div class="fs-line"><span class="fs-n">1</span><p>Take back search.</p><div class="fs-text">Stronger organic and AI search results, with paid search on top</div></div>
+        <div class="fs-line"><span class="fs-n">2</span><p>Partner with a trade association.</p><div class="fs-text">An industry-wide survey with an association customers trust</div></div>
+        <div class="fs-line"><span class="fs-n">3</span><p>Build a campaign around our clinicians.</p><div class="fs-text">Ads across channels with the faces and voices of SafelyYou&rsquo;s clinical team</div></div>
+        <div class="fs-line"><span class="fs-n">4</span><p>Demonstrate value with an NOI calculator.</p><div class="fs-text">A tool that shows the business case to capital partners and customers</div></div>
+        <div class="fs-line"><span class="fs-n">5</span><p>Give special attention where ROI is highest.</p><div class="fs-text">Personal outreach to the companies with the most potential</div></div>
+      </div>
+      <p class="fs-text soft fs-measure fs-foot">Go-to-market recommendations are ways to bring our strategy and positioning work to life in a campaign for the brand.</p>
+    </div>
+  </section>
+
+  <!-- 38 Go-to-market recommendations, Selected. The same rows in the same place,
+       with the idea the concepts are built on at full strength. -->
+  <section class="fs-slide" aria-label="Go-to-market recommendations, Selected">
+    <div class="fs-body">
+      <h2 class="fs-name">Go-to-market recommendations <span>Selected</span></h2>
+      <div class="fs-lines noted tight">
+        <div class="fs-line dim"><span class="fs-n">1</span><p>Take back search.</p><div class="fs-text"></div></div>
+        <div class="fs-line dim"><span class="fs-n">2</span><p>Partner with a trade association.</p><div class="fs-text"></div></div>
+        <div class="fs-line"><span class="fs-n">3</span><p>Build a campaign around our clinicians.</p><div class="fs-text">Our clinical team is one of SafelyYou&rsquo;s strongest differentiators. A campaign built on our clinicians makes the brand more human and more expert.</div></div>
+        <div class="fs-line dim"><span class="fs-n">4</span><p>Demonstrate value with an NOI calculator.</p><div class="fs-text"></div></div>
+        <div class="fs-line dim"><span class="fs-n">5</span><p>Give special attention where ROI is highest.</p><div class="fs-text"></div></div>
+      </div>
+      <p class="fs-text soft fs-measure fs-foot">The creative concepts in this deck are based on the clinician campaign. They could also fit other brand awareness campaigns that help set up a new position for the brand.</p>
+    </div>
+  </section>
+
+  <!-- 39 Creative concept. Section divider, opens Michael's concept section. -->
+  <section class="fs-slide fs-section g-night" data-by="jackson" data-section="concept" aria-label="Creative concept">
+    <div class="fs-body">
+      <p class="fs-name">5</p>
+      <h2 class="fs-display fs-hero">Creative concept</h2>
+    </div>
+  </section>
+
+  <!-- 40 Brand evolution. Opens the concept section. -->
+  <section class="fs-slide" aria-label="Brand evolution">
+    <div class="fs-body">
+      <h2 class="fs-name">Brand evolution</h2>
+      <p class="fs-display wide">SafelyYou created a new category and now needs to distinguish itself from new competitors.</p>
+      <p class="fs-text mt-m fs-measure">Every brand evolves over time to match what it offers, find its own place in its category and build a cultural connection.</p>
+      <p class="fs-text mt-m fs-measure">The campaign concepts that follow could be a first step toward an updated look and feel for the brand.</p>
+    </div>
+  </section>
+
+  <!-- 41 Contents. An overview of the concept section. -->
+  <section class="fs-slide" aria-label="Contents">
+    <div class="fs-body">
+      <h2 class="fs-name">Contents</h2>
+      <div class="fs-lines noted plain">
+        <div class="fs-line"><p>Campaign concept</p><div class="fs-text">Differentiation, big idea, tagline</div></div>
+        <div class="fs-line"><p>Ad previews</p><div class="fs-text">Digital ad, print ad</div></div>
+        <div class="fs-line"><p>Verbal and visual direction</p><div class="fs-text">Headlines, campaign look, logo, lockup lines</div></div>
+        <div class="fs-line"><p>Additional concepts</p><div class="fs-text">Direct mailers, podcast ad, curated dinner</div></div>
+        <div class="fs-line"><p>Working together</p><div class="fs-text">Ways to keep going from here</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 42 Differentiation -->
+  <section class="fs-slide" aria-label="Differentiation">
+    <div class="fs-body">
+      <h2 class="fs-name">Differentiation</h2>
+      <p class="fs-display wide">Every company in this category sells AI for senior living. SafelyYou comes with a clinical team.</p>
+      <div class="fs-foot">
+        <h3 class="fs-sub">What sets us apart</h3>
+        <div class="fs-rows wide">
+          <div class="fs-row"><div class="fs-lab">Care teams</div><p class="fs-text">A SafelyYou clinician reviews each fall or change in wellness the AI detects and helps staff adjust a resident&rsquo;s care</p></div>
+          <div class="fs-row"><div class="fs-lab">Residents and families</div><p class="fs-text">A fall gets a fast response and a clinician&rsquo;s follow-up</p></div>
+          <div class="fs-row"><div class="fs-lab">Leadership teams</div><p class="fs-text">A record of what happened and what changed in care, with people looking out for your residents and your business</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 43 Campaign concept -->
+  <section class="fs-slide" aria-label="Campaign concept">
+    <div class="fs-body at-left">
+      <h2 class="fs-name">Campaign concept</h2>
+      <p class="fs-display fs-hero">Meet your clinicians</p>
+      <h3 class="fs-sub mt-m">What&rsquo;s inside</h3>
+      <p class="fs-text">SafelyYou&rsquo;s clinicians introduce themselves to senior living executives by name and in their own words. Each ad ties the clinician to the AI, showing what the technology detects and what the clinician does with it.</p>
+      <h3 class="fs-sub mt-m">Campaign goal</h3>
+      <p class="fs-text">This campaign builds on the SafelyYou brand as it is and moves it a step forward. This effort could be the first of many communications that shape how customers see SafelyYou, along with capital partners, community leaders, caregivers and families.</p>
+    </div>
+    <div class="fs-ph fs-bleed right">Clinician with a care team</div>
+  </section>
+
+  <!-- 44 Campaign concept, Audience. Primary is the strategy's executive
+       decision-makers. Secondary is its capital partners, plus the groups
+       named on the Campaign concept slide. -->
+  <section class="fs-slide" aria-label="Campaign concept, Audience">
+    <div class="fs-body at-right">
+      <h2 class="fs-name fs-stacked">Campaign concept <span>Audience</span></h2>
+      <h3 class="fs-sub">Primary: senior living executives</h3>
+      <ul class="fs-list lg">
+        <li>COOs</li>
+        <li>VPs of Clinical</li>
+        <li>CEOs</li>
+      </ul>
+      <h3 class="fs-sub mt-m">Secondary</h3>
+      <ul class="fs-list lg">
+        <li>Capital partners</li>
+        <li>Community leaders and care teams</li>
+        <li>Residents and families</li>
+      </ul>
+    </div>
+    <div class="fs-ph fs-bleed left">Senior living executives</div>
+  </section>
+
+  <!-- 45 Campaign concept, Tension -->
+  <section class="fs-slide" aria-label="Campaign concept, Tension">
+    <div class="fs-body at-right">
+      <h2 class="fs-name fs-stacked">Campaign concept <span>Tension</span></h2>
+      <p class="fs-display long">Senior living executives and their teams have to balance caring for residents with introducing innovations that improve care, keep the business strong and expand what they can offer.</p>
+      <p class="fs-text mt-m">This campaign positions SafelyYou as the company that brings human care and technology together.</p>
+    </div>
+    <div class="fs-ph fs-bleed left">Resident with a caregiver</div>
+  </section>
+
+  <!-- 46 Campaign concept, Big idea -->
+  <section class="fs-slide" aria-label="Campaign concept, Big idea">
+    <div class="fs-body at-right">
+      <h2 class="fs-name fs-stacked">Campaign concept <span>Big idea</span></h2>
+      <p class="fs-display">SafelyYou comes with a clinical team, and customers should know them by name.</p>
+    </div>
+    <div class="fs-ph fs-bleed left">Clinician portrait</div>
+  </section>
+
+  <!-- 47 Tagline. One line shown large. -->
+  <section class="fs-slide" aria-label="Tagline">
+    <div class="fs-body">
+      <h2 class="fs-name">Tagline</h2>
+      <div class="fs-mid">
+        <p class="fs-display fs-hero">AI that comes with a clinical team.</p>
+        <p class="fs-text soft mt-m fs-measure">A tagline gives customers one line to remember SafelyYou by. This tagline expresses our point of differentiation and invites our primary audience to see SafelyYou as both human and expert.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 48 Alternate taglines -->
+  <section class="fs-slide" aria-label="Alternate taglines">
+    <div class="fs-body">
+      <h2 class="fs-name">Alternate taglines</h2>
+      <p class="fs-text fs-measure">We considered other campaign taglines that could become headlines or other verbal brand assets.</p>
+      <div class="fs-lines noted sm named foot">
+        <div class="fs-line"><span class="fs-n">Tag-2</span><p>An extension of your care team.</p><div class="fs-text">Puts SafelyYou&rsquo;s clinicians on the same side as a community&rsquo;s staff.</div></div>
+        <div class="fs-line"><span class="fs-n">Tag-3</span><p>Our people looking out for your people.</p><div class="fs-text">Leads with people while the other companies in the category lead with AI. &ldquo;Your people&rdquo; can mean residents and staff.</div></div>
+        <div class="fs-line"><span class="fs-n">Tag-4</span><p>More good years.</p><div class="fs-text">Names the benefit for residents and families. It&rsquo;s the most emotional of the lines and works for any audience.</div></div>
+        <div class="fs-line"><span class="fs-n">Tag-5</span><p>Here for you.</p><div class="fs-text">Plays on the name. Executives, care teams and residents can each hear it as theirs.</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 49 Digital ad, Clinician intro. The box will hold the ad in a
+       laptop mockup. For now it lists the ad's copy points. -->
+  <section class="fs-slide" aria-label="Digital ad, Clinician intro">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Digital ad <span>Clinician intro</span></h2>
+          <p class="fs-text">A SafelyYou clinician introduces themselves to customers in their own words.</p>
+          <p class="fs-text mt-s">Knowing a clinician by name builds trust in the technology.</p>
+          <h3 class="fs-sub mt-l">Placements</h3>
+          <ul class="fs-list">
+            <li>LinkedIn</li>
+            <li>Industry websites</li>
+            <li>Trade newsletters</li>
+          </ul>
+        </div>
+        <div class="fs-ph fs-copy">
+          <ul class="fs-list">
+            <li>Clinician portrait</li>
+            <li>Headline</li>
+            <li>Rosemary Ellis, SafelyYou clinical consultant</li>
+            <li>Button: Meet the clinical team</li>
+            <li>Logo, tagline</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 50 Print ad, Clinician profile. The box will hold the print ad
+       mockup. For now it lists the ad's copy points. The publications
+       are the print channels named in the strategy. The stats come from
+       Carner's messaging pathways email to SafelyYou, 12/4/26, and are
+       waiting on Lana to clear them. -->
+  <section class="fs-slide" aria-label="Print ad, Clinician profile">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Print ad <span>Clinician profile</span></h2>
+          <p class="fs-text">In print a clinician can say more about how they work with a community&rsquo;s care team.</p>
+          <p class="fs-text mt-s">Customers see how the AI and the clinical team work together.</p>
+          <h3 class="fs-sub mt-l">Placements</h3>
+          <ul class="fs-list">
+            <li>McKnight&rsquo;s Senior Living</li>
+            <li>NCAL&rsquo;s Provider Magazine</li>
+          </ul>
+        </div>
+        <div class="fs-ph fs-copy">
+          <ul class="fs-list">
+            <li>Clinician portrait</li>
+            <li>Headline</li>
+            <li>Rosemary Ellis, SafelyYou clinical consultant</li>
+            <li>Body copy, about 60 words</li>
+            <li>Logo, tagline</li>
+          </ul>
+          <h3 class="fs-sub">Supporting points</h3>
+          <ul class="fs-list">
+            <li>SafelyYou clinician reviews detected falls with your team</li>
+            <li>45% fewer falls and 80% fewer fall-related ER visits within a year</li>
+            <li>Falls are 53% of insurance claims in assisted living, per CNA</li>
+            <li>SafelyYou&rsquo;s AI spots changes in wellness early</li>
+            <li>Trained on 600,000+ events across 1,000+ communities</li>
+            <li>Processes everything on-device, and only transmits relevant fall events</li>
+            <li>Works with the EHR and eCall systems your team is already using</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 51 Additional headlines -->
+  <section class="fs-slide" aria-label="Additional headlines">
+    <div class="fs-body">
+      <h2 class="fs-name">Additional headlines</h2>
+      <div class="fs-lines tagged named">
+        <div class="fs-line"><span class="fs-n">Headline-1</span><p>I&rsquo;m the clinical consultant who comes with SafelyYou&rsquo;s AI.</p><span class="fs-n fs-tag">Digital ad</span></div>
+        <div class="fs-line"><span class="fs-n">Headline-2</span><p>SafelyYou&rsquo;s AI detects the fall. I help your team work out what happened and what to do about it.</p><span class="fs-n fs-tag">Digital ad</span></div>
+        <div class="fs-line"><span class="fs-n">Headline-3</span><p>I got into this work for residents like yours.</p><span class="fs-n fs-tag">Digital ad</span></div>
+        <div class="fs-line"><span class="fs-n">Headline-4</span><p>Meet Rosemary. She reviews the falls SafelyYou&rsquo;s AI detects.</p><span class="fs-n fs-tag">Print ad</span></div>
+        <div class="fs-line"><span class="fs-n">Headline-5</span><p>SafelyYou&rsquo;s AI spots the change. I help your care team decide what to do about it.</p><span class="fs-n fs-tag">Print ad</span></div>
+        <div class="fs-line"><span class="fs-n">Headline-6</span><p>I want to prevent future falls. So does your care team.</p><span class="fs-n fs-tag">Print ad</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 52 Campaign look, Overview. The soft paragraph is a placeholder
+       for the art direction summary, written once the images are picked. -->
+  <section class="fs-slide" aria-label="Campaign look, Overview">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Campaign look <span>Overview</span></h2>
+          <p class="fs-display">Warm.<br>Expert.<br>Personal.<br>Plainspoken.</p>
+          <p class="fs-text mt-m">The campaign look starts from the SafelyYou brand and leads with its clinicians.</p>
+          <p class="fs-text soft mt-s">A short description of the photography will go here. It will summarize the art direction once the images are selected.</p>
+        </div>
+        <div class="fs-phs grid2">
+          <div class="fs-ph">Clinician portrait</div>
+          <div class="fs-ph">Clinician with a care team</div>
+          <div class="fs-ph">Resident with a caregiver</div>
+          <div class="fs-ph">Handwritten note</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 53 Campaign look, Layout and design -->
+  <section class="fs-slide" aria-label="Campaign look, Layout and design">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Campaign look <span>Layout and design</span></h2>
+          <p class="fs-text">Open layouts bring a refined look to the brand. Our visual language becomes that of a leader in the field and presents SafelyYou as one complete solution.</p>
+          <p class="fs-text mt-s">Presenting a single portrait and message with ample open space communicates authority and confidence.</p>
+        </div>
+        <div class="fs-phs grid2">
+          <div class="fs-ph">Layout example</div>
+          <div class="fs-ph">Layout example</div>
+          <div class="fs-ph">Layout example</div>
+          <div class="fs-ph">Layout example</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 54 Campaign look, Photography -->
+  <section class="fs-slide" aria-label="Campaign look, Photography">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Campaign look <span>Photography</span></h2>
+          <p class="fs-text">Photos of SafelyYou&rsquo;s own clinicians show customers the people they&rsquo;d be working with.</p>
+          <p class="fs-text mt-s">Ideally the clinicians are photographed for the campaign. High-quality stock imagery with an editorial approach works too.</p>
+          <p class="fs-text mt-s">Blurred backgrounds, subjects looking away from the camera and the organic grain of film show consideration and care.</p>
+        </div>
+        <div class="fs-phs grid2">
+          <div class="fs-ph">Clinician portrait</div>
+          <div class="fs-ph">Clinician portrait</div>
+          <div class="fs-ph">Clinician with a care team</div>
+          <div class="fs-ph">Resident at a community</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 55 Campaign look, Color -->
+  <section class="fs-slide" aria-label="Campaign look, Color">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Campaign look <span>Color</span></h2>
+          <p class="fs-text">We recommend keeping the brand teal to a primary accent, around 10-20% of the color in a layout, with the supporting brand colors at around 5%. Open space and neutral tones make up the rest.</p>
+          <p class="fs-text mt-s">Warm neutrals in place of pure white or cool grays could give our colors an organic and human touch.</p>
+        </div>
+        <div class="fs-phs">
+          <div class="fs-ph">Color</div>
+          <div class="fs-ph">Color</div>
+          <div class="fs-ph">Color</div>
+          <div class="fs-ph">Color</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 56 Campaign look, Typography -->
+  <section class="fs-slide" aria-label="Campaign look, Typography">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Campaign look <span>Typography</span></h2>
+          <p class="fs-text">A humanist serif in place of the current geometric sans communicates humanity, establishment and trust. The serif also backs up the editorial feel of the photography.</p>
+          <p class="fs-text mt-s">A sans supports the serif in smaller copy to keep text legible and professional.</p>
+        </div>
+        <div class="fs-phs rows2">
+          <div class="fs-ph">Serif example</div>
+          <div class="fs-ph">Sans example</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 57 Competitor logos. Sage, Inspiren and SafelyYou are the files
+       from each company's own site. Teton's site sets its name as live
+       text beside its icon, so the name here is set in this page's sans. -->
+  <section class="fs-slide" aria-label="Competitor logos">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Competitor logos</h2>
+          <p class="fs-text">Our customers already compare SafelyYou to these companies. We recommend evolving the logotype and brand mark to reflect our refined and proven approach.</p>
+        </div>
+        <div class="fs-phs grid2">
+          <div class="fs-ph fs-logo soft"><img src="_assets/logo-sage.svg" alt="Sage" style="--w: 250"></div>
+          <div class="fs-ph fs-logo soft"><img src="_assets/logo-inspiren.svg" alt="Inspiren" style="--w: 330"></div>
+          <div class="fs-ph fs-logo soft"><span class="fs-teton" role="img" aria-label="Teton"><img src="_assets/logo-teton-icon.svg" alt=""><span>Teton</span></span></div>
+          <div class="fs-ph fs-logo"><img src="_assets/logo-safelyyou.svg" alt="SafelyYou" style="--w: 350"></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 58 Logo directions. Each group's name and line are in the left
+       column, and the examples take the whole panel. -->
+  <section class="fs-slide" aria-label="Logo directions">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Logo directions</h2>
+          <p class="fs-text">An updated logo is a chance to show the care behind SafelyYou&rsquo;s technology. Customers could see a trusted clinical partner at first glance.</p>
+          <h3 class="fs-lab fs-sm mt-m">Logotype</h3>
+          <p class="fs-text fs-sm">The SafelyYou name in a style that communicates trust and establishment.</p>
+          <h3 class="fs-lab fs-sm mt-s">Brand mark</h3>
+          <p class="fs-text fs-sm">A symbol about people and care, not tied to a pictorial representation.</p>
+        </div>
+        <div class="fs-dirs bare">
+          <div class="fs-phs"><div class="fs-ph">Logotype example</div><div class="fs-ph">Logotype example</div><div class="fs-ph">Logotype example</div></div>
+          <div class="fs-phs"><div class="fs-ph">Brand mark example</div><div class="fs-ph">Brand mark example</div><div class="fs-ph">Brand mark example</div></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 59 Lockup lines -->
+  <section class="fs-slide" aria-label="Lockup lines">
+    <div class="fs-body">
+      <h2 class="fs-name">Lockup lines</h2>
+      <p class="fs-text fs-measure">A shift in how our brand is represented could come with a logo lockup that features a tagline. The tagline could also appear across other marketing as hero text.</p>
+      <div class="fs-lines noted sm named foot">
+        <div class="fs-line"><span class="fs-n">Lockup-1</span><p>AI clarity. Clinician care.</p><div class="fs-text">Names where each one comes from, the AI and the clinical team</div></div>
+        <div class="fs-line"><span class="fs-n">Lockup-2</span><p>Clear answers. Better care.</p><div class="fs-text">States the benefit for care teams in everyday words</div></div>
+        <div class="fs-line"><span class="fs-n">Lockup-3</span><p>Clarity. Care.</p><div class="fs-text">SafelyYou&rsquo;s technology and its people in the fewest words</div></div>
+        <div class="fs-line"><span class="fs-n">Lockup-4</span><p>Clarity meets care.</p><div class="fs-text">Says the AI and the clinicians work together</div></div>
+        <div class="fs-line"><span class="fs-n">Lockup-5</span><p>Clarity and care.</p><div class="fs-text">Plain wording that sounds like something a person would say</div></div>
+        <div class="fs-line"><span class="fs-n">Lockup-6</span><p>Care with clarity.</p><div class="fs-text">Leads with care, which customers put first</div></div>
+        <div class="fs-line"><span class="fs-n">Lockup-7</span><p>Clarity and care for you.</p><div class="fs-text">Ends on the you in SafelyYou</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 60 Additional campaign concepts, overview. Each concept has its
+       own slide after this one. -->
+  <section class="fs-slide" aria-label="Additional campaign concepts">
+    <div class="fs-body">
+      <h2 class="fs-name">Additional campaign concepts</h2>
+      <p class="fs-display wide">The campaign can go beyond traditional marketing.</p>
+      <p class="fs-text mt-m fs-measure">The following concepts give customers more ways to connect with SafelyYou&rsquo;s clinical team.</p>
+      <div class="fs-lines noted plain foot">
+        <div class="fs-line"><p>Direct mailers</p><div class="fs-text">A note from a SafelyYou clinician arrives by mail</div></div>
+        <div class="fs-line"><p>Podcast ad</p><div class="fs-text">A clinician voices an ad on a senior living podcast</div></div>
+        <div class="fs-line"><p>Curated dinner</p><div class="fs-text">Executives meet clinicians at a dinner during an industry conference</div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 61 Additional concepts, Direct mailers -->
+  <section class="fs-slide" aria-label="Additional concepts, Direct mailers">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Additional concepts <span>Direct mailers</span></h2>
+          <p class="fs-text">A note from a SafelyYou clinician arrives by mail, addressed to a senior living executive by name.</p>
+          <p class="fs-text mt-s">A later version could add a video mailer with a message from the clinician.</p>
+        </div>
+        <div class="fs-phs">
+          <div class="fs-ph">Mailer</div>
+          <div class="fs-ph">Video mailer</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 62 Additional concepts, Podcast ad -->
+  <section class="fs-slide" aria-label="Additional concepts, Podcast ad">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Additional concepts <span>Podcast ad</span></h2>
+          <p class="fs-text">A SafelyYou clinician voices a short ad on a senior living podcast and says why they do this work.</p>
+          <p class="fs-text mt-s">Customers hear the clinical team in a clinician&rsquo;s own voice.</p>
+          <p class="fs-text mt-s">This could also be a good PR opportunity.</p>
+        </div>
+        <div class="fs-ph">Podcast</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 63 Additional concepts, Curated dinner -->
+  <section class="fs-slide" aria-label="Additional concepts, Curated dinner">
+    <div class="fs-body">
+      <div class="fs-split">
+        <div class="fs-side">
+          <h2 class="fs-name">Additional concepts <span>Curated dinner</span></h2>
+          <p class="fs-text">SafelyYou&rsquo;s founder invites a small group of senior living executives to dinner during an industry conference, with clinicians at the table.</p>
+          <p class="fs-text mt-s">Guests meet the people from the ads in person.</p>
+          <p class="fs-text mt-s">The dinner is a good PR opportunity too.</p>
+        </div>
+        <div class="fs-ph">Dinner</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 64 Working together. Ways to keep working after the concepts. -->
+  <section class="fs-slide" aria-label="Working together">
+    <div class="fs-body">
+      <h2 class="fs-name">Working together</h2>
+      <p class="fs-display wide">There are a few ways we can help from here.</p>
+      <div class="fs-lines noted plain foot">
+        <div class="fs-line"><p>Campaign launch</p><div class="fs-text">Clinician campaign produced and placed across channels</div></div>
+        <div class="fs-line"><p>Landing pages and search</p><div class="fs-text">Campaign landing page, website updates, search</div></div>
+        <div class="fs-line"><p>More go-to-market recommendations</p><div class="fs-text">Another one from the list, like the NOI calculator</div></div>
+        <div class="fs-line"><p>Message testing</p><div class="fs-text">Campaign lines and variations tested with customers</div></div>
+        <div class="fs-line"><p>Brand refresh</p><div class="fs-text">Updated look, voice, positioning across the brand</div></div>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- 65 Next steps. Template layout. Dates TBD until set. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Next steps">
+    <div class="fs-body">
+      <h2 class="fs-name">Next steps</h2>
+      <div class="fs-lines steps">
+        <div class="fs-line"><span class="fs-n">1</span><p>React to the strategy and the creative concept</p><span class="pill light">SafelyYou</span><span class="fs-n fs-tag">TBD</span></div>
+        <div class="fs-line"><span class="fs-n">2</span><p>Clear new claims and the calculator figures with legal</p><span class="pill light">SafelyYou</span><span class="fs-n fs-tag">TBD</span></div>
+        <div class="fs-line"><span class="fs-n">3</span><p>Finalize the strategy and the creative concept</p><span class="pill light">Parallel Path</span><span class="fs-n fs-tag">TBD</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 66 Discussion. Template close on Night. -->
+  <section class="fs-slide g-night" data-by="jackson" aria-label="Discussion">
+    <div class="fs-body">
+      <p class="fs-display fs-hero fs-close">Questions? Reactions?</p>
+    </div>
+  </section>
+</main>
+
+<!-- The folio. Copied into every slide by the script below. -->
+<template id="fs-folio">
+  <button class="badge-pill theme-btn" type="button" data-theme-toggle aria-label="Dark mode" aria-pressed="false" title="Switch between light and dark"><svg class="pp-badge" aria-hidden="true"><use href="#pp-badge"></use></svg></button>
+  <span class="pill filled">SafelyYou</span>
+  <span class="pill light">Findings Session</span>
+  <span class="pill light">Campaign Concept</span>
+  <span class="fs-page"></span>
+</template>
+
+<script>
+/* Runs the deck. It sits at the end of the body so the folios are in
+   place before pp-theme.js looks for the theme buttons.
+
+   Next: right or down arrow, space, Page Down. Back: left or up arrow,
+   Page Up. Home and End. F for full screen. A swipe on a touch screen.
+   The address ends in the page number, #5 on page 5. The cover is
+   page 1 and shows no number. */
+(function () {
+  var deck = document.querySelector('[data-fs-deck]');
+  if (!deck) return;
+  var root = document.documentElement;
+  var slides = Array.prototype.slice.call(deck.querySelectorAll('.fs-slide'));
+  var tpl = document.getElementById('fs-folio');
+
+  /* The folio and the page number. Pages count from the cover. */
+  slides.forEach(function (s, i) {
+    var f = document.createElement('footer');
+    f.className = 'fs-folio';
+    f.appendChild(tpl.content.cloneNode(true));
+    var page = f.querySelector('.fs-page');
+    if (s.hasAttribute('data-cover')) page.remove();
+    else page.textContent = i + 1;
+    s.id = String(i + 1);
+    s.appendChild(f);
+  });
+
+  var mq = window.matchMedia('(min-width: 821px) and (min-height: 480px)');
+  var live = false, cur = 0;
+
+  function fromHash() {
+    var m = /^#(\d+)$/.exec(location.hash);
+    if (!m) return null;
+    var i = parseInt(m[1], 10) - 1;
+    return i >= 0 && i < slides.length ? i : null;
+  }
+
+  function show(i, quiet) {
+    cur = Math.max(0, Math.min(slides.length - 1, i));
+    slides.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); });
+    root.classList.toggle('on-deep', live && slides[cur].hasAttribute('data-cover'));
+    if (quiet) return;
+    try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
+  }
+
+  function setLive(on) {
+    live = on;
+    deck.classList.toggle('is-live', on);
+    root.classList.toggle('fs-live', on);
+    show(cur, true);
+    if (!on && cur) slides[cur].scrollIntoView();
+  }
+
+  document.addEventListener('keydown', function (e) {
+    if (!live || e.metaKey || e.ctrlKey || e.altKey) return;
+    var tag = (e.target && e.target.tagName) || '';
+    if (/INPUT|TEXTAREA|SELECT/.test(tag)) return;
+    var k = e.key, d = 0, to = null;
+    if (k === ' ' && tag === 'BUTTON') return;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') d = 1;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') d = -1;
+    else if (k === 'Home') to = 0;
+    else if (k === 'End') to = slides.length - 1;
+    else if (k === 'f' || k === 'F') {
+      if (document.fullscreenElement) document.exitFullscreen();
+      else if (root.requestFullscreen) root.requestFullscreen();
+      return;
+    }
+    if (!d && to === null) return;
+    e.preventDefault();
+    show(d ? cur + d : to);
+  });
+
+  var tx = 0, ty = 0;
+  window.addEventListener('touchstart', function (e) {
+    if (!live || e.touches.length !== 1) return;
+    tx = e.touches[0].clientX; ty = e.touches[0].clientY;
+  }, { passive: true });
+  window.addEventListener('touchend', function (e) {
+    if (!live || !e.changedTouches.length) return;
+    var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+    show(cur + (dx < 0 ? 1 : -1));
+  }, { passive: true });
+
+  window.addEventListener('hashchange', function () {
+    var n = fromHash();
+    if (n === null || n === cur) return;
+    show(n, true);
+    if (!live) slides[cur].scrollIntoView();
+  });
+
+  if (mq.addEventListener) mq.addEventListener('change', function () { setLive(mq.matches); });
+  else if (mq.addListener) mq.addListener(function () { setLive(mq.matches); });
+
+  cur = fromHash() || 0;
+  setLive(mq.matches);
+})();
+</script>
+
+</body>
+</html>
