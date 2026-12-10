@@ -671,7 +671,8 @@ a.jx-link > .fs-ph { flex: 1; }
 .fs-section .fs-name { margin: auto 0 calc(20 * var(--u)); color: var(--ink-soft); }
 .fs-close { margin-top: auto; margin-bottom: calc(32 * var(--u)); }
 .fs-stats { margin-top: auto; }
-.fs-stats.jx-stats-top { margin-top: calc(28 * var(--u)); }
+.fs-stats.jx-stats-top { margin: auto 0; }
+.fs-stats.jx-stats-top + .fs-foot { margin-top: 0; }
 .jx-stats-top .fs-stat { padding: calc(14 * var(--u)) 0; align-items: center; }
 .jx-stats-top .fs-stat .num { font-size: calc(72 * var(--u)); }
 .jx-stats-top .fs-stat.jx-stat-line .fs-display { font-size: calc(44 * var(--u)); }
@@ -734,6 +735,8 @@ a.jx-src-link { color: inherit; text-decoration: underline; text-decoration-thic
   .fs-stat { grid-template-columns: 1fr; gap: 4px; padding: 14px 0; }
   .fs-stat .num { font-size: 40px; }
   .fs-stat.jx-stat-line { grid-template-columns: 1fr; }
+  .fs-stats.jx-stats-top { margin: 22px 0 0; }
+  .fs-stats.jx-stats-top + .fs-foot { margin-top: 26px; }
   .fs-lines.steps .fs-line > :nth-child(n+3) { grid-column: 2; justify-self: start; margin-top: 6px; }
   .jx-narrow { gap: 14px; }
   .jx-step { grid-template-columns: 54px 1fr; column-gap: 12px; }
