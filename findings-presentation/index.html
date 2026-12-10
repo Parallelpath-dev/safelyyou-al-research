@@ -589,6 +589,8 @@ a.jx-link > .fs-ph { flex: 1; }
 
 /* Two even columns of lists. */
 .jx-cols { display: grid; grid-template-columns: 1fr 1fr; column-gap: calc(120 * var(--u)); }
+/* ABM plan: materials get the wider column so every row stays on one line (Dec 10). */
+.jx-cols.jx-cols-wide { grid-template-columns: 3fr 2fr; }
 
 
 /* Tactic 1 panel: one quote, then two bars. Sits where a split's image goes. */
@@ -1223,13 +1225,13 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="fs-body">
       <h2 class="fs-name">Give special attention where ROI is highest <span>The plan</span></h2>
       <p class="fs-display sm">Reach the top 10 companies by size, attribute and metro area on every channel with dynamic content and high-touch offerings.</p>
-      <div class="jx-cols fs-foot">
+      <div class="jx-cols jx-cols-wide fs-foot">
         <div class="jx-reveal">
           <h3 class="fs-sub">Sample materials</h3>
           <ul class="fs-list">
             <li>Dynamic web page, email content and digital ads (Meta, Google, LinkedIn)</li>
             <li>Unique direct mailer series</li>
-            <li>Personalized dinner invitations from George at the industry events they attend</li>
+            <li>Personalized dinner invitations from George at priority industry events</li>
             <li>Invitations to premium sports and entertainment experiences</li>
           </ul>
         </div>
