@@ -771,6 +771,9 @@ a.jx-src-link { color: inherit; text-decoration: underline; text-decoration-thic
 }
   /* Funnel stage tag above a recommendation's eyebrow (Dec 9). */
   .jx-stage { display: block; text-align: left; margin: 0 0 calc(10 * var(--u)); }
+  /* "All materials" pill in the folio (Dec 10). */
+  .fs-folio .jx-home { color: inherit; text-decoration: none; }
+  .fs-folio .jx-home:hover, .fs-folio .jx-home:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
 </style>
 <script id="jackson-folio">
 /* Folio: after the cover, SafelyYou goes light and the pill for the
@@ -784,6 +787,16 @@ document.addEventListener('DOMContentLoaded', function () {
     var concept = !s.hasAttribute('data-by') || s.dataset.section === 'concept';
     var on = pills[concept ? 2 : 1];
     if (on) { on.classList.remove('light'); on.classList.add('filled'); }
+  });
+  /* "All materials" goes back to the home page that links the deck and the
+     research (safelyyou-al-gtm.parallelpath.com). Every slide, cover included. */
+  document.querySelectorAll('.fs-folio').forEach(function (f) {
+    if (f.querySelector('.jx-home')) return;
+    var a = document.createElement('a');
+    a.className = 'pill light jx-home';
+    a.href = '../';
+    a.textContent = 'All materials';
+    f.insertBefore(a, f.querySelector('.fs-page'));
   });
 });
 </script>
@@ -806,7 +819,7 @@ document.addEventListener('DOMContentLoaded', function () {
   <!-- JACKSON'S CHANGES
        Cover title: "SafelyYou" / "Assisted living go-to-market strategy"
        Cover: a small line under the title, "Findings and recommendations, December 2026" (span.jx-cover-note in the h1)
-       Folio pills: after the cover, SafelyYou is light and the section's pill is filled (Findings Session on our slides, Campaign Concept on Michael's), set by script#jackson-folio; the template itself is unchanged
+       Folio pills: after the cover, SafelyYou is light and the section's pill is filled (Findings Session on our slides, Campaign Concept on Michael's), set by script#jackson-folio, which also adds an "All materials" pill linking to the home page (Michael approved, Dec 10); the template itself is unchanged
   -->
 
   <!-- 1 Cover -->
