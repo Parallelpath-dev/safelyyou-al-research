@@ -804,23 +804,36 @@ document.addEventListener('DOMContentLoaded', function () {
 });
 </script>
 <style id="jackson-read">
-/* Stakeholder quotes: name and title over the role line; quotes read in. */
+/* Stakeholder quotes: name over role on the left, quote on the right.
+   Live on screen, the three quotes share one spot: each fades in, reads in
+   word by word, holds, then fades out for the next. The last one stays.
+   Print and reduced motion show all three stacked. */
 .jx-quotes .fs-lab .jx-role { display: block; margin-top: calc(6 * var(--u)); color: color-mix(in srgb, currentColor 60%, transparent); }
-.jx-quotes .fs-text { font-size: calc(30 * var(--u)); line-height: 1.32; }
 @keyframes jx-ink { from { opacity: 0.25; } to { opacity: 1; } }
+@keyframes jx-qin { from { opacity: 0; transform: translateY(calc(12 * var(--u))); } to { opacity: 1; transform: none; } }
+@keyframes jx-qout { from { opacity: 1; } to { opacity: 0; } }
 @media screen and (prefers-reduced-motion: no-preference) {
+  .fs-deck.is-live .jx-quotes { display: grid; }
+  .fs-deck.is-live .jx-quotes .fs-row { grid-area: 1 / 1; opacity: 0; }
+  .fs-deck.is-live .jx-quotes .fs-text { font-size: calc(40 * var(--u)); line-height: 1.3; }
+  .fs-deck.is-live .fs-slide.is-on .jx-quotes .fs-row {
+    animation: jx-qin 0.6s ease var(--qin) both, jx-qout 0.6s ease var(--qout, 9999s) forwards;
+  }
   .fs-deck.is-live .fs-slide .jx-read .jx-w { opacity: 0.25; }
   .fs-deck.is-live .fs-slide.is-on .jx-read .jx-w { animation: jx-ink 0.45s ease both; }
 }
 </style>
 <script id="jackson-read-js">
-/* Splits each .jx-read quote into words and staggers them at about
-   230 words a minute, quote after quote, with a short pause between. */
+/* Splits each .jx-read quote into words, staggers them at about 230 words
+   a minute, and times each quote's row to fade in before it and out after. */
 document.addEventListener('DOMContentLoaded', function () {
-  var START = 1.2, PER_WORD = 0.26, PAUSE = 0.9;
-  document.querySelectorAll('.fs-slide').forEach(function (slide) {
-    var t = START, quotes = slide.querySelectorAll('.jx-read');
-    quotes.forEach(function (q) {
+  var START = 1.2, FADE = 0.6, PER_WORD = 0.26, HOLD = 1.8;
+  document.querySelectorAll('.jx-quotes').forEach(function (box) {
+    var t = START, rows = box.querySelectorAll('.fs-row');
+    rows.forEach(function (row, r) {
+      var q = row.querySelector('.jx-read');
+      row.style.setProperty('--qin', t.toFixed(2) + 's');
+      t += FADE;
       var words = q.textContent.trim().split(/\s+/);
       q.textContent = '';
       words.forEach(function (w, i) {
@@ -832,7 +845,8 @@ document.addEventListener('DOMContentLoaded', function () {
         q.appendChild(s);
         if (i < words.length - 1) q.appendChild(document.createTextNode(' '));
       });
-      t += PAUSE;
+      t += HOLD;
+      if (r < rows.length - 1) { row.style.setProperty('--qout', t.toFixed(2) + 's'); t += FADE; }
     });
   });
 });
