@@ -824,7 +824,7 @@ document.addEventListener('DOMContentLoaded', function () {
 <script id="jackson-read-js">
 /* Times each quote in .jx-seq: fade in, hold, fade out as the next arrives. */
 document.addEventListener('DOMContentLoaded', function () {
-  var START = 1.0, FADE = 0.6, HOLD = 7;
+  var START = 1.0, FADE = 0.6, HOLD = 2.45;
   document.querySelectorAll('.jx-seq').forEach(function (box) {
     var t = START, rows = box.querySelectorAll('.fs-row');
     rows.forEach(function (row, r) {
