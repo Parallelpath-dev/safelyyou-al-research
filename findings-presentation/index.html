@@ -776,6 +776,30 @@ a.jx-src-link { color: inherit; text-decoration: underline; text-decoration-thic
   /* "All materials" pill in the folio (Dec 10). */
   .fs-folio .jx-home { color: inherit; text-decoration: none; }
   .fs-folio .jx-home:hover, .fs-folio .jx-home:focus-visible { text-decoration: underline; text-underline-offset: 0.2em; }
+
+/* Dec 11: stakeholder quotes and hypotheses. */
+/* Stakeholder quotes: name over role on the left, quote on the right.
+   .jx-seq: live on screen, the three quotes share one spot and come in one
+   after another; the last one stays. .jx-all: all three, stacked.
+   Print and reduced motion show .jx-seq stacked too. */
+.jx-quotes .fs-lab .jx-role { display: block; margin-top: calc(6 * var(--u)); color: color-mix(in srgb, currentColor 60%, transparent); }
+.jx-quotes.jx-all .fs-text { font-size: calc(26 * var(--u)); line-height: 1.35; }
+@keyframes jx-qin { from { opacity: 0; transform: translateY(calc(12 * var(--u))); } to { opacity: 1; transform: none; } }
+@keyframes jx-qout { from { opacity: 1; } to { opacity: 0; } }
+@media screen and (prefers-reduced-motion: no-preference) {
+  .fs-deck.is-live .jx-seq { display: grid; }
+  .fs-deck.is-live .jx-seq .fs-row { grid-area: 1 / 1; opacity: 0; }
+  .fs-deck.is-live .jx-seq .fs-text { font-size: calc(40 * var(--u)); line-height: 1.3; }
+  .fs-deck.is-live .fs-slide.is-on .jx-seq .fs-row {
+    animation: jx-qin 0.6s ease var(--qin) both, jx-qout 0.6s ease var(--qout, 9999s) forwards;
+  }
+}
+/* Hypotheses: two equal columns with an arrow between, a rule above each row. */
+.jx-hyp { display: grid; grid-template-columns: 1fr calc(70 * var(--u)) 1fr; column-gap: calc(30 * var(--u)); align-items: baseline; }
+.jx-hyp > .fs-text, .jx-hyp > .jx-arrow { border-top: 1px solid color-mix(in srgb, currentColor 25%, transparent); padding: calc(20 * var(--u)) 0 calc(22 * var(--u)); margin: 0; }
+.jx-hyp > .fs-sub { margin: 0 0 calc(14 * var(--u)); }
+.jx-hyp .jx-was { color: color-mix(in srgb, currentColor 55%, transparent); }
+.jx-hyp .jx-arrow { text-align: center; font-size: calc(30 * var(--u)); line-height: 1.3; color: color-mix(in srgb, currentColor 45%, transparent); }
 </style>
 <script id="jackson-folio">
 /* Folio: after the cover, SafelyYou goes light and the pill for the
@@ -799,6 +823,20 @@ document.addEventListener('DOMContentLoaded', function () {
     a.href = '../';
     a.textContent = 'All materials';
     f.insertBefore(a, f.querySelector('.fs-page'));
+  });
+});
+</script>
+<script id="jackson-quotes">
+/* Times each quote in .jx-seq: fade in, hold, fade out as the next arrives. */
+document.addEventListener('DOMContentLoaded', function () {
+  var START = 1.0, FADE = 0.6, HOLD = 2.45;
+  document.querySelectorAll('.jx-seq').forEach(function (box) {
+    var t = START, rows = box.querySelectorAll('.fs-row');
+    rows.forEach(function (row, r) {
+      row.style.setProperty('--qin', t.toFixed(2) + 's');
+      t += FADE + HOLD;
+      if (r < rows.length - 1) row.style.setProperty('--qout', t.toFixed(2) + 's');
+    });
   });
 });
 </script>
@@ -866,7 +904,39 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 4 The market. Section divider. -->
+  <!-- 4 Where we landed, Stakeholder interviews. The quotes come in one at a
+       time in the same spot; the next slide shows all three. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Where we landed, Stakeholder interviews, one at a time">
+    <div class="fs-body">
+      <h2 class="fs-name">Where we landed <span>Stakeholder interviews</span></h2>
+      <p class="fs-display wide">Insights that informed our strategy.</p>
+      <div class="fs-foot">
+        <div class="fs-rows wide jx-quotes jx-seq">
+          <div class="fs-row"><div class="fs-lab">Paul Bussi<span class="jx-role">Chief Revenue Officer</span></div><p class="fs-text">&ldquo;An operator wants to know, how is the condition of the resident changing over time? How much time is a staff member spending in the room compared to their baseline? This way, they can make sure that they&rsquo;re staffing appropriately and that the amount they&rsquo;re charging fits the cost and effort they&rsquo;re putting in.&rdquo;</p></div>
+          <div class="fs-row"><div class="fs-lab">Mike McMillan<span class="jx-role">Executive Vice President of Sales</span></div><p class="fs-text">&ldquo;Think of length of stay this way: let&rsquo;s say you have 100 beds, and you&rsquo;re averaging 90 folks in the building. To maintain that average over a year, do you need 110 residents, or do you need 150? Every time you have to pull a person in and out to maintain that 90% drives down the margin.&rdquo;</p></div>
+          <div class="fs-row"><div class="fs-lab">Sarah Morgenstein<span class="jx-role">Director of Enterprise Programs</span></div><p class="fs-text">&ldquo;Positioning SafelyYou as the standard of care has been more successful than the opt-in approach, even when there is a cost associated with it. I just spoke to a community last week, and they said they position SafelyYou as part of their concierge wellness services that they offer in the community.&rdquo;</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5 Where we landed, Stakeholder interviews, all three. Follows the
+       one-at-a-time slide. -->
+  <section class="fs-slide" data-by="jackson" aria-label="Where we landed, Stakeholder interviews, all three">
+    <div class="fs-body">
+      <h2 class="fs-name">Where we landed <span>Stakeholder interviews</span></h2>
+      <p class="fs-display wide">Insights that informed our strategy.</p>
+      <div class="fs-foot">
+        <div class="fs-rows wide jx-quotes jx-all">
+          <div class="fs-row"><div class="fs-lab">Paul Bussi<span class="jx-role">Chief Revenue Officer</span></div><p class="fs-text">&ldquo;An operator wants to know, how is the condition of the resident changing over time? How much time is a staff member spending in the room compared to their baseline? This way, they can make sure that they&rsquo;re staffing appropriately and that the amount they&rsquo;re charging fits the cost and effort they&rsquo;re putting in.&rdquo;</p></div>
+          <div class="fs-row"><div class="fs-lab">Mike McMillan<span class="jx-role">Executive Vice President of Sales</span></div><p class="fs-text">&ldquo;Think of length of stay this way: let&rsquo;s say you have 100 beds, and you&rsquo;re averaging 90 folks in the building. To maintain that average over a year, do you need 110 residents, or do you need 150? Every time you have to pull a person in and out to maintain that 90% drives down the margin.&rdquo;</p></div>
+          <div class="fs-row"><div class="fs-lab">Sarah Morgenstein<span class="jx-role">Director of Enterprise Programs</span></div><p class="fs-text">&ldquo;Positioning SafelyYou as the standard of care has been more successful than the opt-in approach, even when there is a cost associated with it. I just spoke to a community last week, and they said they position SafelyYou as part of their concierge wellness services that they offer in the community.&rdquo;</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6 The market. Section divider. -->
   <section class="fs-slide fs-section g-night" data-by="jackson" aria-label="The market">
     <div class="fs-body">
       <p class="fs-name">2</p>
@@ -874,7 +944,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 5 The market, Where we looked. Screenshot of the research page,
+  <!-- 7 The market, Where we looked. Screenshot of the research page,
        linked to the live site. Says we did a lot of research, cover what
        shaped decisions today, and the rest is theirs after the call
        (SafelyYou feedback, Dec 8). -->
@@ -898,7 +968,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 6 The market, The moment. Opens the three shifts. -->
+  <!-- 8 The market, The moment. Opens the three shifts. -->
   <section class="fs-slide" data-by="jackson" aria-label="The market, Why now, why AL">
     <div class="fs-body">
       <h2 class="fs-name">The market <span>Why now, why AL</span></h2>
@@ -908,7 +978,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 7 The market, Technology. Stats in the template's stats layout,
+  <!-- 9 The market, Technology. Stats in the template's stats layout,
        McKnight's survey as cited in V3. -->
   <section class="fs-slide" data-by="jackson" aria-label="The market, Technology">
     <div class="fs-body">
@@ -925,7 +995,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 8 The market, Healthspan. Same layout as Technology. Sources from
+  <!-- 10 The market, Healthspan. Same layout as Technology. Sources from
        SafelyYou's feedback, Dec 8. -->
   <section class="fs-slide" data-by="jackson" aria-label="The market, Healthspan">
     <div class="fs-body">
@@ -942,7 +1012,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 9 The market, Liability. MedPro's 54%. The pricing line uses the
+  <!-- 11 The market, Liability. MedPro's 54%. The pricing line uses the
        research page's wording, inside the Amwins source (not "at renewal"). CNA's 53% (the outline's
        stat) sits on Michael's Print ad slide, and his notes hold it until
        SafelyYou clears it. Swap back once it's cleared. -->
@@ -961,7 +1031,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 10 The market, Competitors. Logos from Michael's _assets. -->
+  <!-- 12 The market, Competitors. Logos from Michael's _assets. -->
   <section class="fs-slide" data-by="jackson" aria-label="The market, Competitors">
     <div class="fs-body">
       <div class="fs-split">
@@ -978,7 +1048,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 11 The market, Their story. Framing from the AI answer audit and
+  <!-- 13 The market, Their story. Framing from the AI answer audit and
        the owned-channel audit, Dec 3. -->
   <section class="fs-slide" data-by="jackson" aria-label="The market, Their messaging">
     <div class="fs-body">
@@ -995,7 +1065,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 12 The market, Our difference. One list, no labels; it appears a moment later.
+  <!-- 14 The market, Our difference. One list, no labels; it appears a moment later.
        Copy from SafelyYou's feedback, Dec 8. -->
   <section class="fs-slide" data-by="jackson" aria-label="The market, Our differentiators">
     <div class="fs-body">
@@ -1013,7 +1083,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 13 Who we're talking to. Section divider. -->
+  <!-- 15 Who we're talking to. Section divider. -->
   <section class="fs-slide fs-section g-night" data-by="jackson" aria-label="Who we're talking to">
     <div class="fs-body">
       <p class="fs-name">3</p>
@@ -1021,7 +1091,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 14 Audience, Senior living executives. The section name stays on top; the large
+  <!-- 16 Audience, Senior living executives. The section name stays on top; the large
        line is the title. "They answer to" builds one item at a time and
        stays. -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Senior living executives">
@@ -1040,14 +1110,14 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 15 Audience, Our way in: liability. Title, then "liability," then
+  <!-- 17 Audience, Our way in: liability. Title, then "liability," then
        each trigger. The trigger block sits at the same height on every
        way-in slide. -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: liability">
     <div class="fs-body">
       <h2 class="fs-name">Audience</h2>
       <p class="fs-display wide">Our way in <span class="jx-inline jx-soft jx-reveal jx-d1">liability</span></p>
-      <p class="fs-text mt-m jx-lead jx-reveal jx-d2">Catch decline before it turns into a fall or claim. When a fall does happen, get a clear record of what happened, why, and a clinician&rsquo;s guidance on what to change.</p>
+      <p class="fs-text mt-m jx-lead jx-reveal jx-d2">Catch decline before it turns into a fall or claim. When a fall does occur, get a clear record of what happened, why, and a clinician&rsquo;s guidance on what to change.</p>
       <div class="mt-l">
         <h3 class="fs-sub jx-reveal jx-d3">What starts the conversation</h3>
         <ul class="fs-list">
@@ -1059,7 +1129,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 16 Audience, Our way in: NOI -->
+  <!-- 18 Audience, Our way in: NOI -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: NOI">
     <div class="fs-body">
       <h2 class="fs-name">Audience</h2>
@@ -1075,7 +1145,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 17 Audience, Our way in: pricing -->
+  <!-- 19 Audience, Our way in: pricing -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: pricing">
     <div class="fs-body">
       <h2 class="fs-name">Audience</h2>
@@ -1091,7 +1161,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 18 Audience, What blocks us. Each blocker appears in turn. Copy from
+  <!-- 20 Audience, What blocks us. Each blocker appears in turn. Copy from
        SafelyYou's feedback, Dec 8. -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, What blocks us">
     <div class="fs-body">
@@ -1108,7 +1178,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 19 Audience, Capital partners. Built like the senior living
+  <!-- 21 Audience, Capital partners. Built like the senior living
        executives slide. -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Capital partners">
     <div class="fs-body">
@@ -1126,7 +1196,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 20 Audience, Our way in: NOI and risk -->
+  <!-- 22 Audience, Our way in: NOI and risk -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, Our way in: NOI and risk">
     <div class="fs-body">
       <h2 class="fs-name">Audience</h2>
@@ -1143,7 +1213,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 21 Audience, What blocks capital partners. Built like What blocks
+  <!-- 23 Audience, What blocks capital partners. Built like What blocks
        us; each blocker appears in turn. -->
   <section class="fs-slide" data-by="jackson" aria-label="Audience, What blocks capital partners">
     <div class="fs-body">
@@ -1159,7 +1229,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 22 The strategy. Section divider. -->
+  <!-- 24 The strategy. Section divider. -->
   <section class="fs-slide fs-section g-night" data-by="jackson" aria-label="The strategy">
     <div class="fs-body">
       <p class="fs-name">4</p>
@@ -1167,7 +1237,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 23 The strategy, Value proposition. Leads the strategy section
+  <!-- 25 The strategy, Value proposition. Leads the strategy section
        (V3 core value proposition; Jackson chose it Dec 7). -->
   <section class="fs-slide" data-by="jackson" aria-label="The strategy, Value proposition">
     <div class="fs-body">
@@ -1178,7 +1248,23 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 24 The strategy, Priority tactics. Combines the goals and the five
+  <!-- 26 The strategy, Our hypotheses. Assumption on the left in gray, the
+       hypothesis on the right; the hypotheses come in a beat later. -->
+  <section class="fs-slide" data-by="jackson" aria-label="The strategy, Our hypotheses">
+    <div class="fs-body">
+      <h2 class="fs-name">The strategy <span>Our hypotheses</span></h2>
+      <p class="fs-display wide">Reframing and testing existing assumptions.</p>
+      <div class="fs-foot jx-hyp">
+        <h3 class="fs-sub jx-reveal">The assumption</h3><span></span><h3 class="fs-sub jx-reveal jx-later">Our hypothesis</h3>
+        <p class="fs-text jx-was jx-reveal">Communities primarily want to mitigate falls.</p><span class="jx-arrow jx-reveal jx-later" aria-hidden="true">&rarr;</span><p class="fs-text jx-reveal jx-later">Communities want to understand resident condition over time.</p>
+        <p class="fs-text jx-was jx-reveal">Length of stay isn&rsquo;t relevant with high occupancy.</p><span class="jx-arrow jx-reveal jx-later" aria-hidden="true">&rarr;</span><p class="fs-text jx-reveal jx-later">Less churn means lower costs and higher margins.</p>
+        <p class="fs-text jx-was jx-reveal">Opt-in gives communities choice.</p><span class="jx-arrow jx-reveal jx-later" aria-hidden="true">&rarr;</span><p class="fs-text jx-reveal jx-later">Standard of care is the easier sell.</p>
+        <p class="fs-text jx-was jx-reveal">Sub-branding (eg, Halo) is needed.</p><span class="jx-arrow jx-reveal jx-later" aria-hidden="true">&rarr;</span><p class="fs-text jx-reveal jx-later">Buyers care about the benefits a solution creates, not what it&rsquo;s called.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 27 The strategy, Priority tactics. Combines the goals and the five
        tactics (Jackson, Dec 7). Funnel order, narrow to broad (Dec 9):
        conversion, interest, awareness. -->
   <section class="fs-slide" data-by="jackson" aria-label="The strategy, Our recommendations">
@@ -1196,7 +1282,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 25 Tactic 1, Give special attention where ROI is highest. Split like
+  <!-- 28 Tactic 1, Give special attention where ROI is highest. Split like
        slide 26. Panel: how the pool narrowed to ten (169, 131, 99, 10),
        from the right-fit work, Nov 20 to Dec 2. Each step fades in slowly
        and the one before it steps back. -->
@@ -1219,7 +1305,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 26 Tactic 1, The plan. Outline words ("operators" is "companies").
+  <!-- 29 Tactic 1, The plan. Outline words ("operators" is "companies").
        Materials appear first, then offers. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, The plan">
     <div class="fs-body">
@@ -1247,7 +1333,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 27 Tactic 1, Targets. Logos set in black like the competitor tiles.
+  <!-- 30 Tactic 1, Targets. Logos set in black like the competitor tiles.
        The first four run communities in the highest-cost AL metros. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 1, Targets">
     <div class="fs-body">
@@ -1267,7 +1353,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 28 Tactic 2, Demonstrate value with an NOI calculator. Split like
+  <!-- 31 Tactic 2, Demonstrate value with an NOI calculator. Split like
        slide 26. Panel: a calculator mockup that fills itself in when the
        slide is on screen (choreographed per the animate and choreograph
        skills). Figures are illustrative and say so. -->
@@ -1300,7 +1386,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 29 Tactic 2, The plan. Channels appear a moment later. -->
+  <!-- 32 Tactic 2, The plan. Channels appear a moment later. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 2, The plan">
     <div class="fs-body">
       <h2 class="fs-name">Demonstrate value with an NOI calculator <span>The plan</span></h2>
@@ -1316,7 +1402,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 30 Tactic 3, Take back search. Rationale: the original line, with "missing from AL answers"
+  <!-- 33 Tactic 3, Take back search. Rationale: the original line, with "missing from AL answers"
        changed to "not first," which the chart and the research page support. Panel: Google AI Overview quote (research page, section 04),
        then first-place rate when named, unbranded prompts 1-4 vs 5-9,
        counted from the AI answer audit sheet (rank 1 of fall-tech companies). -->
@@ -1343,7 +1429,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 31 Tactic 3, SEO and GEO foundation. Outline words, AL spelled out.
+  <!-- 34 Tactic 3, SEO and GEO foundation. Outline words, AL spelled out.
        Built like slide 21. Visual pending: research page cited-sources chart. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 3, SEO and GEO foundation">
     <div class="fs-body">
@@ -1360,7 +1446,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 32 Tactic 3, Competitive conquest ads. Outline words, plus comparison
+  <!-- 35 Tactic 3, Competitive conquest ads. Outline words, plus comparison
        pages (Jackson). Inspiren branded volume: research page, section 04.
        Built like slide 22. Visual pending: branded search chart. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 3, Competitive conquest ads">
@@ -1377,7 +1463,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 33 Tactic 4, Partner with a trade association. Split like slide 26.
+  <!-- 36 Tactic 4, Partner with a trade association. Split like slide 26.
        Panel: four photos from the 2025 NIC Spring Conference
        sponsorship prospectus (stage, audience, NIC Cafe, branded workspaces). -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 4, Partner with a trade association">
@@ -1398,7 +1484,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 34 Tactic 4, The plan. Example partners appear a moment later. -->
+  <!-- 37 Tactic 4, The plan. Example partners appear a moment later. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 4, The plan">
     <div class="fs-body">
       <h2 class="fs-name">Partner with a trade association <span>The plan</span></h2>
@@ -1414,7 +1500,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 35 Tactic 5, Build a campaign around our clinicians. Split like
+  <!-- 38 Tactic 5, Build a campaign around our clinicians. Split like
        slide 26. Panel pending: Michael's clinician mockups. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, Build a campaign around our clinicians">
     <div class="fs-body">
@@ -1429,7 +1515,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 36 Tactic 5, The plan. Themes appear first, then channels. -->
+  <!-- 39 Tactic 5, The plan. Themes appear first, then channels. -->
   <section class="fs-slide" data-by="jackson" aria-label="Tactic 5, The plan">
     <div class="fs-body">
       <h2 class="fs-name">Build a campaign around our clinicians <span>The plan</span></h2>
@@ -1458,7 +1544,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 37 Go-to-market recommendations. The five tactics from the strategy, with the
+  <!-- 40 Go-to-market recommendations. The five tactics from the strategy, with the
        short titles from its deck outline. -->
   <section class="fs-slide" aria-label="Go-to-market recommendations">
     <div class="fs-body">
@@ -1474,7 +1560,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 38 Go-to-market recommendations, Selected. The same rows in the same place,
+  <!-- 41 Go-to-market recommendations, Selected. The same rows in the same place,
        with the idea the concepts are built on at full strength. -->
   <section class="fs-slide" aria-label="Go-to-market recommendations, Selected">
     <div class="fs-body">
@@ -1490,7 +1576,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 39 Creative concept. Section divider, opens Michael's concept section. -->
+  <!-- 42 Creative concept. Section divider, opens Michael's concept section. -->
   <section class="fs-slide fs-section g-night" data-by="jackson" data-section="concept" aria-label="Creative concept">
     <div class="fs-body">
       <p class="fs-name">5</p>
@@ -1498,7 +1584,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 40 Brand evolution. Opens the concept section. -->
+  <!-- 43 Brand evolution. Opens the concept section. -->
   <section class="fs-slide" aria-label="Brand evolution">
     <div class="fs-body">
       <h2 class="fs-name">Brand evolution</h2>
@@ -1508,7 +1594,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 41 Contents. An overview of the concept section. -->
+  <!-- 44 Contents. An overview of the concept section. -->
   <section class="fs-slide" aria-label="Contents">
     <div class="fs-body">
       <h2 class="fs-name">Contents</h2>
@@ -1522,7 +1608,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 42 Differentiation -->
+  <!-- 45 Differentiation -->
   <section class="fs-slide" aria-label="Differentiation">
     <div class="fs-body">
       <h2 class="fs-name">Differentiation</h2>
@@ -1538,7 +1624,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 43 Campaign concept -->
+  <!-- 46 Campaign concept -->
   <section class="fs-slide" aria-label="Campaign concept">
     <div class="fs-body at-left">
       <h2 class="fs-name">Campaign concept</h2>
@@ -1551,7 +1637,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="fs-ph fs-bleed right">Clinician with a care team</div>
   </section>
 
-  <!-- 44 Campaign concept, Audience. Primary is the strategy's executive
+  <!-- 47 Campaign concept, Audience. Primary is the strategy's executive
        decision-makers. Secondary is its capital partners, plus the groups
        named on the Campaign concept slide. -->
   <section class="fs-slide" aria-label="Campaign concept, Audience">
@@ -1573,7 +1659,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="fs-ph fs-bleed left">Senior living executives</div>
   </section>
 
-  <!-- 45 Campaign concept, Tension -->
+  <!-- 48 Campaign concept, Tension -->
   <section class="fs-slide" aria-label="Campaign concept, Tension">
     <div class="fs-body at-right">
       <h2 class="fs-name fs-stacked">Campaign concept <span>Tension</span></h2>
@@ -1583,7 +1669,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="fs-ph fs-bleed left">Resident with a caregiver</div>
   </section>
 
-  <!-- 46 Campaign concept, Big idea -->
+  <!-- 49 Campaign concept, Big idea -->
   <section class="fs-slide" aria-label="Campaign concept, Big idea">
     <div class="fs-body at-right">
       <h2 class="fs-name fs-stacked">Campaign concept <span>Big idea</span></h2>
@@ -1592,7 +1678,7 @@ document.addEventListener('DOMContentLoaded', function () {
     <div class="fs-ph fs-bleed left">Clinician portrait</div>
   </section>
 
-  <!-- 47 Tagline. One line shown large. -->
+  <!-- 50 Tagline. One line shown large. -->
   <section class="fs-slide" aria-label="Tagline">
     <div class="fs-body">
       <h2 class="fs-name">Tagline</h2>
@@ -1603,7 +1689,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 48 Alternate taglines -->
+  <!-- 51 Alternate taglines -->
   <section class="fs-slide" aria-label="Alternate taglines">
     <div class="fs-body">
       <h2 class="fs-name">Alternate taglines</h2>
@@ -1617,7 +1703,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 49 Digital ad, Clinician intro. The box will hold the ad in a
+  <!-- 52 Digital ad, Clinician intro. The box will hold the ad in a
        laptop mockup. For now it lists the ad's copy points. -->
   <section class="fs-slide" aria-label="Digital ad, Clinician intro">
     <div class="fs-body">
@@ -1646,7 +1732,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 50 Print ad, Clinician profile. The box will hold the print ad
+  <!-- 53 Print ad, Clinician profile. The box will hold the print ad
        mockup. For now it lists the ad's copy points. The publications
        are the print channels named in the strategy. The stats come from
        Carner's messaging pathways email to SafelyYou, 12/4/26, and are
@@ -1687,7 +1773,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 51 Additional headlines -->
+  <!-- 54 Additional headlines -->
   <section class="fs-slide" aria-label="Additional headlines">
     <div class="fs-body">
       <h2 class="fs-name">Additional headlines</h2>
@@ -1702,7 +1788,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 52 Campaign look, Overview. The soft paragraph is a placeholder
+  <!-- 55 Campaign look, Overview. The soft paragraph is a placeholder
        for the art direction summary, written once the images are picked. -->
   <section class="fs-slide" aria-label="Campaign look, Overview">
     <div class="fs-body">
@@ -1723,7 +1809,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 53 Campaign look, Layout and design -->
+  <!-- 56 Campaign look, Layout and design -->
   <section class="fs-slide" aria-label="Campaign look, Layout and design">
     <div class="fs-body">
       <div class="fs-split">
@@ -1742,7 +1828,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 54 Campaign look, Photography -->
+  <!-- 57 Campaign look, Photography -->
   <section class="fs-slide" aria-label="Campaign look, Photography">
     <div class="fs-body">
       <div class="fs-split">
@@ -1762,7 +1848,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 55 Campaign look, Color -->
+  <!-- 58 Campaign look, Color -->
   <section class="fs-slide" aria-label="Campaign look, Color">
     <div class="fs-body">
       <div class="fs-split">
@@ -1781,7 +1867,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 56 Campaign look, Typography -->
+  <!-- 59 Campaign look, Typography -->
   <section class="fs-slide" aria-label="Campaign look, Typography">
     <div class="fs-body">
       <div class="fs-split">
@@ -1798,7 +1884,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 57 Competitor logos. Sage, Inspiren and SafelyYou are the files
+  <!-- 60 Competitor logos. Sage, Inspiren and SafelyYou are the files
        from each company's own site. Teton's site sets its name as live
        text beside its icon, so the name here is set in this page's sans. -->
   <section class="fs-slide" aria-label="Competitor logos">
@@ -1818,7 +1904,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 58 Logo directions. Each group's name and line are in the left
+  <!-- 61 Logo directions. Each group's name and line are in the left
        column, and the examples take the whole panel. -->
   <section class="fs-slide" aria-label="Logo directions">
     <div class="fs-body">
@@ -1839,7 +1925,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 59 Lockup lines -->
+  <!-- 62 Lockup lines -->
   <section class="fs-slide" aria-label="Lockup lines">
     <div class="fs-body">
       <h2 class="fs-name">Lockup lines</h2>
@@ -1856,7 +1942,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 60 Additional campaign concepts, overview. Each concept has its
+  <!-- 63 Additional campaign concepts, overview. Each concept has its
        own slide after this one. -->
   <section class="fs-slide" aria-label="Additional campaign concepts">
     <div class="fs-body">
@@ -1871,7 +1957,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 61 Additional concepts, Direct mailers -->
+  <!-- 64 Additional concepts, Direct mailers -->
   <section class="fs-slide" aria-label="Additional concepts, Direct mailers">
     <div class="fs-body">
       <div class="fs-split">
@@ -1888,7 +1974,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 62 Additional concepts, Podcast ad -->
+  <!-- 65 Additional concepts, Podcast ad -->
   <section class="fs-slide" aria-label="Additional concepts, Podcast ad">
     <div class="fs-body">
       <div class="fs-split">
@@ -1903,7 +1989,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 63 Additional concepts, Curated dinner -->
+  <!-- 66 Additional concepts, Curated dinner -->
   <section class="fs-slide" aria-label="Additional concepts, Curated dinner">
     <div class="fs-body">
       <div class="fs-split">
@@ -1918,7 +2004,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 64 Working together. Ways to keep working after the concepts. -->
+  <!-- 67 Working together. Ways to keep working after the concepts. -->
   <section class="fs-slide" aria-label="Working together">
     <div class="fs-body">
       <h2 class="fs-name">Working together</h2>
@@ -1934,7 +2020,7 @@ document.addEventListener('DOMContentLoaded', function () {
   </section>
 
 
-  <!-- 65 Next steps. Template layout. Dates TBD until set. -->
+  <!-- 68 Next steps. Template layout. Dates TBD until set. -->
   <section class="fs-slide" data-by="jackson" aria-label="Next steps">
     <div class="fs-body">
       <h2 class="fs-name">Next steps</h2>
@@ -1946,7 +2032,7 @@ document.addEventListener('DOMContentLoaded', function () {
     </div>
   </section>
 
-  <!-- 66 Discussion. Template close on Night. -->
+  <!-- 69 Discussion. Template close on Night. -->
   <section class="fs-slide g-night" data-by="jackson" aria-label="Discussion">
     <div class="fs-body">
       <p class="fs-display fs-hero fs-close">Questions? Reactions?</p>
