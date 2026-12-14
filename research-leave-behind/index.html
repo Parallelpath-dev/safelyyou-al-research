@@ -330,7 +330,7 @@
 .section-body .part > * + p.note.chart-title { margin-top: 40px; }
 .section-body .part > .big-line + p.note.chart-title,
 .section-body .part > .label + p.note.chart-title { margin-top: 20px; }
-.section-body .part > .chart-title + :is(.bars, .table-wrap) { margin-top: 18px; }
+.section-body .part > .chart-title + :is(.bars, .table-wrap, .rows) { margin-top: 18px; }
 .section-body .part > .logos + .table-wrap { margin-top: 28px; }
 
 /* Bars stop near the text measure, so a value sits close to its bar
@@ -423,14 +423,14 @@
 
         <div class="part">
           <h3 class="label">What we did</h3>
-          <p>Since our kickoff, we've asked AI tools the questions operators and capital partners ask, analyzed earnings calls and what competitors post and advertise, tracked how buyers search, and studied what other industries learned first. We used AI tools to gather and sort public sources. Each finding names its source.</p>
+          <p>Since our kickoff, we've asked AI tools the questions operators and capital partners ask, analyzed earnings calls and what competitors post and advertise, tracked how buyers search, and studied what other industries learned first. We use AI tools to help round out our research, gathering, sorting and analyzing large amounts of publicly available data. Each finding names its source.</p>
           <div class="rows">
-            <div class="row"><div class="row-lab">AI answer audit</div><div class="row-text">360 answers from 5 AI platforms to 24 operator and investor questions. Section 04.</div></div>
-            <div class="row"><div class="row-lab">Competitor channels</div><div class="row-text">998 ads and social posts from Sage, Inspiren, Teton and Nobi, plus their homepages. Section 04.</div></div>
-            <div class="row"><div class="row-lab">Search</div><div class="row-text">45 search terms tracked in Ahrefs and Semrush. Section 04.</div></div>
-            <div class="row"><div class="row-lab">Voice of the customer</div><div class="row-text">91 quotes from 27 public sources, and 7 earnings calls from Welltower, Ventas, Sonida and Brookdale. Section 05.</div></div>
-            <div class="row"><div class="row-lab">Privacy lessons</div><div class="row-text">About 770 ads from brands that faced similar privacy concerns: Ring, Flock and Eufy. Section 06.</div></div>
-            <div class="row"><div class="row-lab">Stakeholder conversations</div><div class="row-text">Kickoff and follow-up conversations with SafelyYou leaders. Section 07.</div></div>
+            <div class="row"><div class="row-lab"><a href="#buyers">AI answer audit</a></div><div class="row-text">360 answers from 5 AI platforms to 24 operator and investor questions. Section 04.</div></div>
+            <div class="row"><div class="row-lab"><a href="#buyers">Competitor channels</a></div><div class="row-text">998 ads and social posts from Sage, Inspiren, Teton and Nobi, plus their homepages. Section 04.</div></div>
+            <div class="row"><div class="row-lab"><a href="#buyers">Search</a></div><div class="row-text">45 search terms tracked in Ahrefs and Semrush. Section 04.</div></div>
+            <div class="row"><div class="row-lab"><a href="#audiences">Voice of the customer</a></div><div class="row-text">91 quotes from 27 public sources, and 7 earnings calls from Welltower, Ventas, Sonida and Brookdale. Section 05.</div></div>
+            <div class="row"><div class="row-lab"><a href="#additional">Privacy lessons</a></div><div class="row-text">About 770 ads from brands that faced similar privacy concerns: Ring, Flock and Eufy. Section 06.</div></div>
+            <div class="row"><div class="row-lab"><a href="#learnings">Stakeholder conversations</a></div><div class="row-text">Kickoff and follow-up conversations with SafelyYou leaders. Section 07.</div></div>
           </div>
         </div>
 
@@ -454,18 +454,18 @@
           <h3 class="label">Demand is climbing</h3>
           <p class="big-line">Assisted living is filling faster than operators can build or adopt the technology to keep up.</p>
           <div class="stats">
-            <div class="stat"><p class="stat-num">89.5%</p><p class="stat-text">Senior housing occupancy in the first quarter of 2026. Half of primary markets are at 90% or higher.</p><p class="stat-source">Source: NIC, Senior Housing News</p></div>
-            <div class="stat"><p class="stat-num">1/3</p><p class="stat-text">Growth in the 80+ population by 2030, about 5 million more people.</p><p class="stat-source">Source: NIC</p></div>
-            <div class="stat"><p class="stat-num">Near record low</p><p class="stat-text">New construction, held back by building, labor and capital costs.</p><p class="stat-source">Source: PwC, GlobeSt</p></div>
+            <div class="stat"><p class="stat-num">89.5%</p><p class="stat-text">Senior housing occupancy in the first quarter of 2026. About a third of primary markets are at 90% or higher.</p><p class="stat-source">Source: <a href="https://www.nic.org/blog/senior-housing-occupancy-climbs-to-89-5-as-record-demand-meets-record-low-new-supply-in-first-quarter-2026/" target="_blank" rel="noopener">NIC</a>, <a href="https://seniorhousingnews.com/2026/04/23/average-senior-living-occupancy-surpasses-90-as-low-development-levels-signal-scarcity-ahead/" target="_blank" rel="noopener">Senior Housing News</a></p></div>
+            <div class="stat"><p class="stat-num">1/3</p><p class="stat-text">Growth in the 80+ population by 2030, about 5 million more people.</p><p class="stat-source">Source: <a href="https://www.businesswire.com/news/home/20260826247098/en/" target="_blank" rel="noopener">NIC MAP</a></p></div>
+            <div class="stat"><p class="stat-num">Near record low</p><p class="stat-text">New construction, held back by building, labor and capital costs.</p><p class="stat-source">Source: <a href="https://www.pwc.com/us/en/industries/financial-services/asset-wealth-management/real-estate/emerging-trends-in-real-estate-pwc-uli/property-type-outlook/senior-housing.html" target="_blank" rel="noopener">PwC</a>, <a href="https://www.globest.com/2026/04/24/senior-housing-occupancy-rises-as-capital-constraints-stall-new-development/" target="_blank" rel="noopener">GlobeSt</a></p></div>
           </div>
         </div>
 
         <div class="part">
           <h3 class="label">Adoption is slow</h3>
           <div class="stats">
-            <div class="stat"><p class="stat-num">8.3%</p><p class="stat-text">Communities running several AI systems. Another 40.5% are just starting to explore AI.</p><p class="stat-source">Source: McKnight's Senior Living</p></div>
-            <div class="stat"><p class="stat-num">26.1%</p><p class="stat-text">Operators who feel very confident applying new technology.</p><p class="stat-source">Source: McKnight's Senior Living</p></div>
-            <div class="stat"><p class="stat-num">77%</p><p class="stat-text">Operators who name interoperability a core problem. Data security is their top-rated concern.</p><p class="stat-source">Source: WTWH Media, McKnight's Senior Living</p></div>
+            <div class="stat"><p class="stat-num">8.3%</p><p class="stat-text">Communities running several AI systems. Another 40.5% are just starting to explore AI.</p><p class="stat-source">Source: <a href="https://www.mcknightsseniorliving.com/news/caution-curiosity-drive-senior-living-and-care-operator-tech-priorities-survey/" target="_blank" rel="noopener">McKnight&#39;s Senior Living</a></p></div>
+            <div class="stat"><p class="stat-num">26.1%</p><p class="stat-text">Operators who feel very confident applying new technology.</p><p class="stat-source">Source: <a href="https://www.mcknightsseniorliving.com/news/caution-curiosity-drive-senior-living-and-care-operator-tech-priorities-survey/" target="_blank" rel="noopener">McKnight&#39;s Senior Living</a></p></div>
+            <div class="stat"><p class="stat-num">77%</p><p class="stat-text">Operators who name interoperability a core problem. In a 2026 survey, data security was the top-rated concern.</p><p class="stat-source">Source: <a href="https://seniorhousingnews.com/2025/07/01/argentum-technology-survey-identifies-top-trends-barriers-in-senior-living/" target="_blank" rel="noopener">Argentum and A Place for Mom, 2025</a>, <a href="https://www.mcknightsseniorliving.com/news/caution-curiosity-drive-senior-living-and-care-operator-tech-priorities-survey/" target="_blank" rel="noopener">McKnight&#39;s Senior Living</a></p></div>
           </div>
           <p>Slow, cautious adoption favors a long-term partner that works with the systems operators already run and keeps up as acuity rises.</p>
         </div>
@@ -475,27 +475,27 @@
           <p class="big-line">Full buildings move the pressure to care, risk and margin.</p>
           <p>With demand covered, operators answer to families on care, to insurers on risk, and to capital partners on NOI.</p>
           <div class="stats">
-            <div class="stat"><p class="stat-num">Healthspan</p><p class="stat-text">Wellness and healthspan, the years lived in good health, have replaced amenities as the priority.</p><p class="stat-source">Source: PwC</p></div>
-            <div class="stat"><p class="stat-num">46%</p><p class="stat-text">Adults 80 and older who see technology as an ally in healthy aging.</p><p class="stat-source">Source: AARP</p></div>
-            <div class="stat"><p class="stat-num">83.6%</p><p class="stat-text">Assisted living fall claims that involve a resident with dementia.</p><p class="stat-source">Source: CNA</p></div>
+            <div class="stat"><p class="stat-num">Healthspan</p><p class="stat-text">Wellness and healthspan, the years lived in good health, now outrank amenities as the priority.</p><p class="stat-source">Source: <a href="https://www.pwc.com/us/en/industries/financial-services/asset-wealth-management/real-estate/emerging-trends-in-real-estate-pwc-uli/property-type-outlook/senior-housing.html" target="_blank" rel="noopener">PwC</a></p></div>
+            <div class="stat"><p class="stat-num">46%</p><p class="stat-text">Adults 80 and older who see technology as an ally in healthy aging.</p><p class="stat-source">Source: <a href="https://www.aarp.org/2026techtrends" target="_blank" rel="noopener">AARP</a></p></div>
+            <div class="stat"><p class="stat-num">83.6%</p><p class="stat-text">Assisted living fall claims that involve a resident with dementia.</p><p class="stat-source">Source: <a href="https://www.cna.com/sites/default/files/assets/CNA-Aging-Services-Claim-Report-12th-Edition.pdf" target="_blank" rel="noopener">CNA</a></p></div>
           </div>
         </div>
 
         <div class="part">
           <h3 class="label">Liability</h3>
           <div class="stats">
-            <div class="stat"><p class="stat-num">53%</p><p class="stat-text">Assisted living insurance claims that involve a fall. Falls are also 54% of AL liability cases since 2017.</p><p class="stat-source">Source: CNA, MedPro Group</p></div>
-            <div class="stat"><p class="stat-num">$275K</p><p class="stat-text">Average cost of a fall claim involving a resident with dementia.</p><p class="stat-source">Source: CNA</p></div>
-            <div class="stat"><p class="stat-num">$150K to $350K</p><p class="stat-text">Typical slip-and-fall settlements, then and now.</p><p class="stat-source">Source: Amwins</p></div>
+            <div class="stat"><p class="stat-num">53%</p><p class="stat-text">Assisted living insurance claims that involve a fall. Falls are also 54% of AL liability cases since 2017.</p><p class="stat-source">Source: <a href="https://www.cna.com/sites/default/files/assets/CNA-Aging-Services-Claim-Report-12th-Edition.pdf" target="_blank" rel="noopener">CNA</a>, <a href="https://resource.medpro.com/documents/10502/5086245/Senior+Care_Data+Insight.pdf" target="_blank" rel="noopener">MedPro Group</a></p></div>
+            <div class="stat"><p class="stat-num">$275K</p><p class="stat-text">Average cost of a fall claim involving a resident with dementia.</p><p class="stat-source">Source: <a href="https://www.cna.com/sites/default/files/assets/CNA-Aging-Services-Claim-Report-12th-Edition.pdf" target="_blank" rel="noopener">CNA</a></p></div>
+            <div class="stat"><p class="stat-num">$150K to $350K</p><p class="stat-text">Where slip-and-fall settlements have moved. Cases that used to settle for $150K now land around $350K.</p><p class="stat-source">Source: <a href="https://www.amwins.com/resources-and-insights/market-insights/article/liability-insurance-market-for-senior-care-remains-fragmented" target="_blank" rel="noopener">Amwins, Sep 2025</a></p></div>
           </div>
         </div>
 
         <div class="part">
           <h3 class="label">NOI</h3>
           <div class="stats">
-            <div class="stat"><p class="stat-num">$15B</p><p class="stat-text">Senior housing transactions in 2025, a record. The sector led all major property types in one-year returns.</p><p class="stat-source">Source: NIC</p></div>
-            <div class="stat"><p class="stat-num">90%</p><p class="stat-text">Nonprofit providers reporting rising staffing costs. At Brookdale, a for-profit operator, labor is about 65% of facility operating expenses.</p><p class="stat-source">Source: Ziegler, Brookdale Senior Living Q4 2025 earnings call</p></div>
-            <div class="stat"><p class="stat-num">~$136K</p><p class="stat-text">What one resident pays over an average stay: a $6,200 monthly median over about 22 months.</p><p class="stat-source">Source: CareScout (median monthly cost) and AHCA/NCAL (median stay)</p></div>
+            <div class="stat"><p class="stat-num">$15B</p><p class="stat-text">Senior housing transactions in 2025. The sector led all major property types in one-year returns.</p><p class="stat-source">Source: <a href="https://www.businesswire.com/news/home/20260826247098/en/" target="_blank" rel="noopener">NIC MAP</a></p></div>
+            <div class="stat"><p class="stat-num">90%</p><p class="stat-text">Providers, mostly nonprofit, reporting rising staffing costs. At Brookdale, a for-profit operator, labor is about 65% of facility operating expenses.</p><p class="stat-source">Source: <a href="https://www.ziegler.com/media/0vlf4kv1/july-cfo-hotline-2026-state-of-the-senior-living-workforce.pdf" target="_blank" rel="noopener">Ziegler CFO Hotline, Jul 2026</a>, <a href="https://www.fool.com/earnings/call-transcripts/2026/02/19/brookdale-bkd-q4-2025-earnings-call-transcript" target="_blank" rel="noopener">Brookdale Senior Living Q4 2025 earnings call</a></p></div>
+            <div class="stat"><p class="stat-num">~$136K</p><p class="stat-text">What one resident pays over an average stay: a $6,200 monthly median over about 22 months.</p><p class="stat-source">Source: <a href="https://www.carescout.com/cost-of-care" target="_blank" rel="noopener">CareScout</a> (median monthly cost) and <a href="https://publish.ahcancal.org/Assisted-Living/Policy/Documents/Affordable%20Assisted%20Living/NCAL%20White%20Paper%20-%20Affordable%20Assisted%20Living%202023.pdf" target="_blank" rel="noopener">AHCA/NCAL</a> (median stay)</p></div>
           </div>
         </div>
       </div>
@@ -514,27 +514,28 @@
           <h3 class="label">The adoption track</h3>
           <p class="big-line">Senior living technology climbs the same track, and fall detection is near the top.</p>
           <p>There's little public data on technology adoption in assisted living, so we looked at the segments next to it.</p>
+          <p class="note chart-title">Stage of adoption</p>
           <div class="rows">
             <div class="row"><div class="row-lab">Emerging</div><div class="row-text">AI documentation and decision support</div></div>
             <div class="row"><div class="row-lab">Early adopter</div><div class="row-text">Telehealth and resident engagement</div></div>
-            <div class="row"><div class="row-lab">Expected, crossing now</div><div class="row-text">Fall detection. About a quarter of nonprofit providers use automatic fall detection today, and 29% plan to invest more in it in 2026.</div></div>
+            <div class="row"><div class="row-lab">Expected, crossing now</div><div class="row-text">Fall detection. About a quarter of nonprofit providers used automatic fall detection as of mid-2026, and 29% planned to invest more in it in 2026.</div></div>
             <div class="row"><div class="row-lab">Standard of care</div><div class="row-text">EHRs, and wander management in memory care</div></div>
           </div>
-          <p class="note source">Source: Parallel Path assessment. Figures from the 2026 CTO Hotline survey (Ziegler, Link-age, LeadingAge CAST).</p>
+          <p class="note source">Source: Parallel Path assessment. Figures from the <a href="https://leadingage.org/wp-content/uploads/2026/07/ziegler-linkage-leadingage-cast-cto-hotline_0726_fnl.pdf" target="_blank" rel="noopener">2026 CTO Hotline survey</a> (Ziegler, Link-age, LeadingAge CAST).</p>
         </div>
 
         <div class="part">
           <h3 class="label">Outside signals</h3>
           <p class="big-line">Insurers are asking first, and the rules are starting to follow.</p>
           <div class="rows">
-            <div class="row"><div class="row-lab">Insurers</div><div class="row-text">Underwriters now ask operators for details on monitoring technology and fall detection systems when they price coverage. <span class="soft">Amwins</span></div></div>
-            <div class="row"><div class="row-lab">Skilled nursing goes first</div><div class="row-text">In October 2025, CMS broadened what counts as a fall on the nursing home resident assessment, which feeds its fall quality measures. State camera laws are moving the same way. Rights that began in nursing homes already cover assisted living in one state, and bills in another would extend them. <span class="soft">CMS MDS 3.0 RAI Manual v1.20.1, Rhode Island and Ohio legislation</span></div></div>
+            <div class="row"><div class="row-lab">Insurers</div><div class="row-text">Underwriters now ask operators about monitoring technology when they price coverage. <span class="soft"><a href="https://www.amwins.com/resources-and-insights/market-insights/article/liability-insurance-market-for-senior-care-remains-fragmented" target="_blank" rel="noopener">Amwins, Sep 2025</a></span></div></div>
+            <div class="row"><div class="row-lab">Skilled nursing goes first</div><div class="row-text">In October 2025, CMS broadened what counts as a fall on the nursing home resident assessment, which feeds its fall quality measures. State camera laws are moving the same way. Rights that began in nursing homes already cover assisted living in one state, and a pending bill in another would extend them. <span class="soft"><a href="https://www.cms.gov/medicare/quality/nursing-home-improvement/resident-assessment-instrument-manual" target="_blank" rel="noopener">CMS MDS 3.0 RAI Manual v1.20.1</a> (<a href="https://health.wyo.gov/wp-content/uploads/2025/09/AAPACN_Oct-1-2025-MDS-Changes-At-a-Glance_v5.pdf" target="_blank" rel="noopener">AAPACN summary</a>), <a href="https://webserver.rilegislature.gov/Statutes/TITLE23/23-17.29/23-17.29-1.htm" target="_blank" rel="noopener">Rhode Island</a> and <a href="https://www.legislature.ohio.gov/download?key=26200" target="_blank" rel="noopener">Ohio</a> legislation</span></div></div>
           </div>
         </div>
 
         <div class="part">
           <h3 class="label">What it means for SafelyYou</h3>
-          <p>Insurers already ask about fall detection, and the rules are moving toward more monitoring. If that continues, capital partners will start weighing what the technology costs against what falls cost, and against the cost of adding it later under pressure. That math favors operators who adopt early.</p>
+          <p>Insurers already ask about monitoring technology, and the rules are moving toward more monitoring. If that continues, capital partners will start weighing what the technology costs against what falls cost, and against the cost of adding it later under pressure. That math favors operators who adopt early.</p>
         </div>
       </div>
     </div>
@@ -547,7 +548,7 @@
       <div class="rail-number">04</div>
       <div class="section-body">
         <h2>What buyers see when they look</h2>
-        <p class="lede">SafelyYou is in a strong position in memory care. AI tools name it first across platforms, competitors bid on its name, and its branded search outpaces most of the competitive set. Building on that base means positioning SafelyYou just as clearly for assisted living, so buyers know it serves both memory care and assisted living.</p>
+        <p class="lede">SafelyYou is in a strong position in memory care. AI tools name it first across platforms, competitors bid on its name, and its branded search outpaces most of the competitive set. Building on that base means positioning SafelyYou just as clearly for assisted living, so buyers come to see it as a whole-building option.</p>
 
         <div class="part">
           <h3 class="label">How we did it</h3>
@@ -585,7 +586,7 @@
 
         <div class="part">
           <h3 class="label">Google AI Overviews</h3>
-          <p class="big-line">Asked about assisted living, Google answers for families.</p>
+          <p class="big-line">Asked about assisted living, Google recommends consumer pendants.</p>
           <p>On "what's the best fall detection system for assisted living," Google's AI Overview recommended consumer alert pendants in all three runs. Across the unbranded assisted living questions it named SafelyYou in 3 of 15 answers, while Gemini named it in 13 of 15.</p>
           <div class="quotes">
             <figure class="quote"><blockquote>&ldquo;Medical Guardian and Bay Alarm Medical stand out as top fall detection systems for older adults&hellip;&rdquo;</blockquote><figcaption>Google AI Overview, asked &ldquo;What's the best fall detection system for assisted living?&rdquo;</figcaption></figure>
@@ -595,7 +596,7 @@
         <div class="part">
           <h3 class="label">Head to head</h3>
           <p class="big-line">SafelyYou gets the memory care wing. Competitors get the building.</p>
-          <p>In head-to-head answers, AI called Sage and Inspiren the broader platform about 6 times in 10, and SafelyYou less than half the time. Asked directly, every answer said SafelyYou works in assisted living, but without that question the memory care version wins. Most answers that name SafelyYou never mention its clinical team.</p>
+          <p>In head-to-head answers, AI called Sage and Inspiren the broader platform about 6 times in 10, and SafelyYou less than half the time. Asked directly, every answer said SafelyYou works in assisted living, but without that question the memory care narrative wins. Most answers that name SafelyYou never mention its clinical team.</p>
           <div class="quotes">
             <figure class="quote"><blockquote>&ldquo;SafelyYou acts as an automated visual safety net, whereas Sage functions as a centralized care-delivery and communication operating system.&rdquo;</blockquote><figcaption>Gemini, asked &ldquo;SafelyYou vs Sage&rdquo;</figcaption></figure>
           </div>
@@ -614,7 +615,7 @@
 
         <div class="part">
           <h3 class="label">Cited sources</h3>
-          <p class="big-line">Someone else is writing the comparison.</p>
+          <p class="big-line">Someone else is influencing the comparison.</p>
           <p>SafelyYou's own site is the source AI cites most. Second is Butlr, whose "best fall detection systems" and "SafelyYou alternatives" posts feed the comparison answers.</p>
           <p class="note chart-title">Share of all 360 answers that cite each site</p>
           <div class="bars">
@@ -718,7 +719,7 @@
 
         <div class="part">
           <h3 class="label">What it means for SafelyYou</h3>
-          <p>SafelyYou has the attention. AI names it first, buyers search for it by name, and competitors bid on that name. What it doesn't have yet is an assisted living story, and no one else has claimed one either. The platforms are selling the whole building. SafelyYou's opening is depth in falls, told for assisted living, in the money terms capital partners use.</p>
+          <p>SafelyYou has the attention. What it doesn't have yet is an assisted living story, and no one else has claimed one either. The platforms are selling the whole building.</p>
         </div>
       </div>
     </div>
@@ -762,9 +763,9 @@
           <p class="big-line">Operators buy visibility, then ask for proof.</p>
           <p>Needs is the biggest theme, with 26 quotes, 20 of them from operators. They describe a blind spot between rounds, and they want to know why a fall happened, not only that it did. Before they buy, they want proof and a plan for their staff: 14 quotes question vendor claims and 21 are about staffing.</p>
           <div class="quotes">
-            <figure class="quote"><blockquote>&ldquo;Our core problem was visibility and early intervention.&rdquo;</blockquote><figcaption>President, Phoenix Senior Living. Senior Housing News, Jul 2026</figcaption></figure>
-            <figure class="quote"><blockquote>&ldquo;That's the difference between documenting an incident and actually understanding it.&rdquo;</blockquote><figcaption>COO, Maplewood Senior Living. Senior Housing News, Jul 2026</figcaption></figure>
-            <figure class="quote"><blockquote>&ldquo;There's lots of cool tech, but how are we going to get them to use it?&rdquo;</blockquote><figcaption>Co-CEO, Agemark Senior Living. Bridge the Gap podcast</figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;Our core problem was visibility and early intervention.&rdquo;</blockquote><figcaption>President, Phoenix Senior Living. <a href="https://seniorhousingnews.com/2026/07/29/how-senior-living-operators-fall-detection-tech-to-avoid-er-visits-blind-spots/" target="_blank" rel="noopener">Senior Housing News, Jul 2026</a></figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;That's the difference between documenting an incident and actually understanding it.&rdquo;</blockquote><figcaption>COO, Maplewood Senior Living. <a href="https://seniorhousingnews.com/2026/07/29/how-senior-living-operators-fall-detection-tech-to-avoid-er-visits-blind-spots/" target="_blank" rel="noopener">Senior Housing News, Jul 2026</a></figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;There's lots of cool tech, but how are we going to get them to use it?&rdquo;</blockquote><figcaption>Co-CEO, Agemark Senior Living. <a href="https://www.youtube.com/watch?v=KhgcefSp0nw&amp;t=470s" target="_blank" rel="noopener">Bridge the Gap podcast</a></figcaption></figure>
           </div>
         </div>
 
@@ -776,21 +777,21 @@
             <div class="stat"><p class="stat-num">0 of 7</p><p class="stat-text">earnings calls that mention falls as a resident safety issue</p></div>
           </div>
           <div class="quotes">
-            <figure class="quote"><blockquote>&ldquo;doubling down on our investments in operations and technology&rdquo;</blockquote><figcaption>CEO, Welltower. Q3 2026 earnings call</figcaption></figure>
-            <figure class="quote"><blockquote>&ldquo;The platform optimizes both labor and nonlabor costs against relative occupancy, acuity and care levels&rdquo;</blockquote><figcaption>CEO, Sonida Senior Living. Q1 2026 earnings call</figcaption></figure>
-            <figure class="quote"><blockquote>&ldquo;Labor is our single largest cost item, at approximately 65% of our facility operating expenses.&rdquo;</blockquote><figcaption>CFO, Brookdale Senior Living. Q4 2025 earnings call</figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;doubling down on our investments in operations and technology&rdquo;</blockquote><figcaption>CEO, Welltower. <a href="https://www.benzinga.com/news/26/10/62622115/welltower-q3-2026-earnings-call-transcript" target="_blank" rel="noopener">Q3 2026 earnings call</a></figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;The platform optimizes both labor and nonlabor costs against relative occupancy, acuity and care levels&rdquo;</blockquote><figcaption>CEO, Sonida Senior Living. <a href="https://www.fool.com/earnings/call-transcripts/2026/06/01/sonida-snda-q1-2026-earnings-transcript/" target="_blank" rel="noopener">Q1 2026 earnings call</a></figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;Labor is our single largest cost item, at approximately 65% of our facility operating expenses.&rdquo;</blockquote><figcaption>CFO, Brookdale Senior Living. <a href="https://www.fool.com/earnings/call-transcripts/2026/02/19/brookdale-bkd-q4-2025-earnings-call-transcript" target="_blank" rel="noopener">Q4 2025 earnings call</a></figcaption></figure>
           </div>
-          <p class="note source">Source: published transcripts, Welltower Q4 2025 and Q3 2026, Ventas Q1 and Q3 2026, Sonida Q1 and Q2 2026, Brookdale Q4 2025. Harrison Street impact page.</p>
+          <p class="note source">Source: published transcripts, Welltower <a href="https://www.fool.com/earnings/call-transcripts/2026/02/11/welltower-well-q4-2025-earnings-call-transcript/" target="_blank" rel="noopener">Q4 2025</a> and <a href="https://www.benzinga.com/news/26/10/62622115/welltower-q3-2026-earnings-call-transcript" target="_blank" rel="noopener">Q3 2026</a>, Ventas <a href="https://www.fool.com/earnings/call-transcripts/2026/04/28/ventas-vtr-q1-2026-earnings-call-transcript/" target="_blank" rel="noopener">Q1</a> and <a href="https://www.benzinga.com/news/26/10/62661629/ventas-q3-2026-earnings-call-transcript" target="_blank" rel="noopener">Q3 2026</a>, Sonida <a href="https://www.fool.com/earnings/call-transcripts/2026/06/01/sonida-snda-q1-2026-earnings-transcript/" target="_blank" rel="noopener">Q1</a> and <a href="https://s204.q4cdn.com/874984612/files/doc_financials/2026/q2/SONIDA_Q2-26_Earnings-Transcript.pdf" target="_blank" rel="noopener">Q2 2026</a>, Brookdale <a href="https://www.fool.com/earnings/call-transcripts/2026/02/19/brookdale-bkd-q4-2025-earnings-call-transcript" target="_blank" rel="noopener">Q4 2025</a>. <a href="https://www.harrisonst.com/impact/" target="_blank" rel="noopener">Harrison Street impact page</a>.</p>
         </div>
 
         <div class="part">
           <h3 class="label">Assisted living</h3>
           <p class="big-line">Operators already talk about assisted living differently.</p>
-          <p>Twelve quotes set assisted living apart from memory care. In memory care, operators talk about seeing what residents can't report. In assisted living, they talk about dignity, independence and level of care, and about residents who fear a fall that means they can't come back to their assisted living.</p>
+          <p>Twelve quotes set assisted living apart from memory care. In memory care, operators talk about seeing what residents can't report. In assisted living, they talk about dignity, independence and level of care, and about residents who fear a fall that means they can't come back to their community.</p>
           <div class="quotes">
-            <figure class="quote"><blockquote>&ldquo;where residents are higher-functioning and rightly protective of their independence&rdquo;</blockquote><figcaption>COO, Maplewood Senior Living, on assisted living. Senior Housing News, Jul 2026</figcaption></figure>
-            <figure class="quote"><blockquote>&ldquo;level of care, which again, I've always said, if we can figure that out, we win.&rdquo;</blockquote><figcaption>VP of Resident Services, Sagora Senior Living. Senior Living Foresight, Tech Tuesday</figcaption></figure>
-            <figure class="quote"><blockquote>&ldquo;currently we have it only in our [memory care]. We would love to have it in our Assisted Living&rdquo;</blockquote><figcaption>Operator leader, SafelyYou customer video (auto-captions)</figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;where residents are higher-functioning and rightly protective of their independence&rdquo;</blockquote><figcaption>COO, Maplewood Senior Living, on assisted living. <a href="https://seniorhousingnews.com/2026/07/29/how-senior-living-operators-fall-detection-tech-to-avoid-er-visits-blind-spots/" target="_blank" rel="noopener">Senior Housing News, Jul 2026</a></figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;level of care, which again, I've always said, if we can figure that out, we win.&rdquo;</blockquote><figcaption>VP of Resident Services, Sagora Senior Living. <a href="https://www.youtube.com/watch?v=YiayKDOqHks&amp;t=1733s" target="_blank" rel="noopener">Senior Living Foresight, Tech Tuesday</a></figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;currently we have it only in our [memory care]. We would love to have it in our Assisted Living&rdquo;</blockquote><figcaption>Operator leader, <a href="https://www.youtube.com/watch?v=sRDj1c2csPg&amp;t=86s" target="_blank" rel="noopener">SafelyYou customer video</a> (auto-captions)</figcaption></figure>
           </div>
         </div>
 
@@ -803,7 +804,7 @@
           </div>
           <p>Healthcare professionals want potential vendors to demonstrate their value from the beginning. In a survey of this group, of which 16% of respondents were senior living professionals, 64% of respondents labeled best-practice guides and how-to playbooks as valuable types of marketing content. Meanwhile, 53% said case studies with measurable outcomes were valuable.</p>
           <p>Healthcare professionals care less about self-made claims than those by trusted third parties. In the same survey, 63% of respondents said they trust the opinions of professional associations and accreditation bodies on vendors. Fifty-four percent named conferences their most valuable content source, and 47% named academic or research journals.</p>
-          <p class="note source">Source: <a href="https://seniorhousingnews.com/2026/06/09/new-survey-reveals-what-senior-living-health-care-companies-seek-while-choosing-partners/">WTWH Media survey of 905 health care professionals, via Senior Housing News</a>, Jun 2026</p>
+          <p class="note source">Source: <a href="https://seniorhousingnews.com/2026/06/09/new-survey-reveals-what-senior-living-health-care-companies-seek-while-choosing-partners/" target="_blank" rel="noopener">WTWH Media survey of 905 health care professionals, via Senior Housing News</a>, Jun 2026</p>
           <p class="note chart-title">Where each buyer pays attention</p>
           <div class="table-wrap">
             <table class="data-table">
@@ -831,6 +832,7 @@
             <div class="stat"><p class="stat-num">70%</p><p class="stat-text">female</p><p class="stat-source">Resonate, directional</p></div>
             <div class="stat"><p class="stat-num">26%</p><p class="stat-text">aged 55 to 64</p><p class="stat-source">Resonate, directional</p></div>
           </div>
+          <p class="note chart-title">What each role focuses on</p>
           <div class="rows">
             <div class="row"><div class="row-lab">CEO</div><div class="row-text">Capital partner relationships, risk, NOI, keeping good staff, resident experience</div></div>
             <div class="row"><div class="row-lab">COO</div><div class="row-text">Risk, care accountability, operational consistency, NOI</div></div>
@@ -845,6 +847,7 @@
             <div class="stat"><p class="stat-num">80%</p><p class="stat-text">male</p><p class="stat-source">Resonate, directional</p></div>
             <div class="stat"><p class="stat-num">50%</p><p class="stat-text">aged 65 or older</p><p class="stat-source">Resonate, directional</p></div>
           </div>
+          <p class="note chart-title">What each type of capital partner focuses on</p>
           <div class="rows">
             <div class="row"><div class="row-lab">REIT asset managers</div><div class="row-text">NOI across the portfolio, share price</div></div>
             <div class="row"><div class="row-lab">Private equity asset managers</div><div class="row-text">Sale price, risk across the portfolio</div></div>
@@ -855,18 +858,19 @@
           <h3 class="label">SafelyYou's assisted living accounts</h3>
           <p class="big-line">The best AL accounts trusted SafelyYou before they bought. Net new buyers don't yet.</p>
           <p>SafelyYou's strongest assisted living customers have three things in common, and, as your team has told us, nearly all of them started with SafelyYou in memory care. By the time assisted living came up, they already knew the product and trusted the team. The net new operators in play match on scale and ownership, but that trust hasn't been built yet. Awareness and trust have to come first, and for most of them, the first impression is what section 04 shows.</p>
+          <p class="note chart-title">What SafelyYou's best AL accounts have in common</p>
           <div class="rows">
             <div class="row"><div class="row-lab">Big and expanding</div><div class="row-text">Multi-community operators that keep adding SafelyYou over time.</div></div>
             <div class="row"><div class="row-lab">Privately held</div><div class="row-text">Mostly family, founder or owner led.</div></div>
             <div class="row"><div class="row-lab">Senior living, not health systems</div><div class="row-text">Hospitality-led AL and memory care operators.</div></div>
           </div>
           <p class="note source">Source: SafelyYou AL customer data, Nov 2026, in aggregate</p>
-          <p class="note source">This is our read from the data we had. SafelyYou's RevOps team recently ran a similar analysis with more data, so prioritizing net new organizations works best with that team.</p>
+          <p class="note source">This is our read from the data we have. SafelyYou's RevOps team recently ran a similar analysis with more data that Parallel Path hasn't been given access to.</p>
         </div>
 
         <div class="part">
           <h3 class="label">What it means for SafelyYou</h3>
-          <p>With net new operators and their capital partners, SafelyYou is starting from awareness, not trust. The first impression has to introduce assisted living and the money case together, including what falls cost in liability, and it will take more than one touch to earn the trust memory care customers already have.</p>
+          <p>With net new operators and their capital partners, SafelyYou is starting from awareness, not trust. It will take more than one touch to earn the trust memory care customers already have.</p>
         </div>
       </div>
     </div>
@@ -905,13 +909,13 @@
               <tbody>
                 <tr><th scope="row">Apple HomeKit Secure Video</th><td>Clips analyzed on the home hub, encrypted before upload</td><td>On by default</td><td>No reported failure found</td></tr>
                 <tr><th scope="row">Ring, 2021</th><td>End-to-end encryption</td><td>Opt-in</td><td>FTC found broad employee access to video. $5.8M settlement (2023)</td></tr>
-                <tr><th scope="row">Flock</th><td>&ldquo;Customers own 100% of their data&rdquo;</td><td>Sharing on by default</td><td>75% of customers in national lookup. 93 governments ended contracts in Aug 2026</td></tr>
+                <tr><th scope="row">Flock</th><td>&ldquo;Customers own 100% of their data&rdquo;</td><td>Sharing on by default</td><td>75% of customers in national lookup. More than 90 governments ended contracts in Aug 2026</td></tr>
                 <tr><th scope="row">Eufy</th><td>&ldquo;No clouds&rdquo;</td><td>Promised</td><td>Disproved by a researcher (2022), admitted (2023), NY attorney general settlement (2025)</td></tr>
-                <tr><th scope="row">Ring, 2026</th><td>New encryption scheme</td><td>On by default</td><td>Rolled out Aug 2026, after the Super Bowl backlash</td></tr>
+                <tr><th scope="row">Ring, 2026</th><td>New encryption scheme</td><td>On by default</td><td>Announced Aug 2026, after the Super Bowl backlash</td></tr>
               </tbody>
             </table>
           </div>
-          <p class="note source">Source: FTC, Ring and Flock newsrooms, Flock testimony to Congress (2025), Secure Justice, NY Attorney General, Apple Platform Security.</p>
+          <p class="note source">Source: <a href="https://www.ftc.gov/news-events/news/press-releases/2023/05/ftc-says-ring-employees-illegally-surveilled-customers-failed-stop-hackers-taking-control-users" target="_blank" rel="noopener">FTC</a>, Ring newsroom (<a href="https://ring.com/blog/products-innovation/ring-launches-video-end-to-end-encryption" target="_blank" rel="noopener">2021</a>, <a href="https://www.aboutamazon.com/news/devices/ring-take-encryption" target="_blank" rel="noopener">2026</a>), Flock newsroom (<a href="https://www.flocksafety.com/privacy-ethics-copy" target="_blank" rel="noopener">data ownership</a>, <a href="https://www.flocksafety.com/blog/flock-guardrails-address-lpr-privacy-concerns-and-police-transparency" target="_blank" rel="noopener">retention</a>), <a href="https://www.wyden.senate.gov/imo/media/doc/wyden_letter_to_ftc_on_flockpdf.pdf" target="_blank" rel="noopener">Sen. Wyden letter to the FTC (2025)</a>, Secure Justice via <a href="https://www.gadgetreview.com/flock-safety-offers-buyouts-as-cities-drop-its-cameras" target="_blank" rel="noopener">GadgetReview</a>, <a href="https://ag.ny.gov/press-release/2025/attorney-general-james-secures-450000-companies-selling-home-security-cameras" target="_blank" rel="noopener">NY Attorney General</a>, <a href="https://support.apple.com/guide/security/sec525461d19/web" target="_blank" rel="noopener">Apple Platform Security</a>.</p>
         </div>
 
         <div class="part">
@@ -919,10 +923,10 @@
           <p class="big-line">A default setting set off the Ring backlash.</p>
           <p>Ring's first Super Bowl spot, in February 2026, showed neighbors' cameras finding a lost dog. The feature behind it was already switched on by default for outdoor cameras. Within a day a US senator posted a reply, and four days later Ring dropped its planned Flock integration.</p>
           <div class="quotes">
-            <figure class="quote"><blockquote>&ldquo;This definitely isn't about dogs.&rdquo;</blockquote><figcaption>Sen. Ed Markey, the day after Ring's Super Bowl ad</figcaption></figure>
+            <figure class="quote"><blockquote>&ldquo;This definitely isn't about dogs.&rdquo;</blockquote><figcaption><a href="https://tech.yahoo.com/social-media/articles/social-media-users-vow-never-020338988.html" target="_blank" rel="noopener">Sen. Ed Markey</a>, the day after Ring's Super Bowl ad</figcaption></figure>
           </div>
           <div class="stats" style="--per-row: 1">
-            <div class="stat"><p class="stat-num">73%</p><p class="stat-text">of Americans say they have very little or no control over the data companies collect about them</p><p class="stat-source">Source: Pew Research Center, Oct 2023</p></div>
+            <div class="stat"><p class="stat-num">73%</p><p class="stat-text">of Americans say they have very little or no control over the data companies collect about them</p><p class="stat-source">Source: <a href="https://www.pewresearch.org/internet/2023/10/18/views-of-data-privacy-risks-personal-data-and-digital-privacy-laws/" target="_blank" rel="noopener">Pew Research Center, Oct 2023</a></p></div>
           </div>
         </div>
 
@@ -931,14 +935,14 @@
           <p class="big-line">The competitors arriving from Europe lead with privacy.</p>
           <p>Teton (Copenhagen) processes video on a computer in the room and sends out only anonymized animations and events. Nobi (Antwerp) analyzes images inside its lamp and uploads none. Both now pitch the US, and Teton says it's in pilots with major US asset owners, the capital partners SafelyYou also wants. In assisted living, where residents consent for themselves, a "no stored video" pitch is likely to land.</p>
           <div class="rows">
-            <div class="row"><div class="row-lab">Teton</div><div class="row-text">Founded in Copenhagen in 2020. Started in Danish hospital wards and care homes. Raised a $20M Series A in Sep 2025 and pitches predictive care and staffing in the US. <span class="soft">Teton press release, Sep 9, 2025</span></div></div>
-            <div class="row"><div class="row-lab">Nobi</div><div class="row-text">Founded in Antwerp in 2018. Grew in Belgian care homes, raised &euro;35M in Jan 2025, and now names the UK and US as its largest markets. <span class="soft">Nobi press releases, 2025</span></div></div>
+            <div class="row"><div class="row-lab">Teton</div><div class="row-text">Founded in Copenhagen in 2020. Started in Danish hospital wards and care homes. Raised a $20M Series A in Sep 2025 and pitches predictive care and staffing in the US. <span class="soft"><a href="https://www.businesswire.com/news/home/20250909663168/en/Teton.ai-Raises-$20-Million-to-Reinvent-Elderly-Care" target="_blank" rel="noopener">Teton press release, Sep 9, 2025</a>, <a href="https://www.teton.ai/company" target="_blank" rel="noopener">Teton company page</a></span></div></div>
+            <div class="row"><div class="row-lab">Nobi</div><div class="row-text">Founded in Antwerp in 2018. Grew in Belgian care homes, raised &euro;35M in Jan 2025, and now names the UK and US as key markets. <span class="soft"><a href="https://www.globenewswire.com/news-release/2025/01/28/3016061/0/en/Angelini-Ventures-co-leads-35-million-oversubscribed-Series-B-financing-in-Nobi-an-AgeTech-company-to-expand-AI-enabled-technology-across-senior-care-facilities-globally.html" target="_blank" rel="noopener">Nobi press release, Jan 2025</a>, <a href="https://www.belganewsagency.eu/antwerp-company-secures-investment-to-expand-fall-detection-lamps-for-elderly-care" target="_blank" rel="noopener">Belga News Agency</a></span></div></div>
           </div>
         </div>
 
         <div class="part">
           <h3 class="label">What it means for SafelyYou</h3>
-          <p>In assisted living, the resident is the one deciding whether to trust the camera. SafelyYou's public privacy story is mostly built in: consent before activation, no audio, no live streaming. That puts it closer to Apple than to Ring, as long as every line can be shown in the product's settings.</p>
+          <p>SafelyYou's public privacy story is mostly built in: no audio, no live streaming, only relevant events uploaded. That puts it closer to Apple than to Ring, as long as every line can be shown in the product's settings.</p>
         </div>
       </div>
     </div>
@@ -958,11 +962,11 @@
           <h3 class="label">Learnings</h3>
           <div class="lines">
             <div class="line"><p class="line-text">Buildings are full, so the pressure has moved to care, liability and NOI.</p><p class="line-note">The case for SafelyYou in assisted living has to be made in those terms. Section 02.</p></div>
-            <div class="line"><p class="line-text">Fall detection is moving from optional to expected.</p><p class="line-note">Insurers already ask about it, and the rules are moving toward more monitoring. Section 03.</p></div>
+            <div class="line"><p class="line-text">Fall detection is moving from optional to expected.</p><p class="line-note">Insurers already ask about monitoring technology, and the rules are moving toward more monitoring. Section 03.</p></div>
             <div class="line"><p class="line-text">Buyers know SafelyYou, mostly for memory care.</p><p class="line-note">AI names it first and buyers search for it by name. Nobody has claimed assisted living, SafelyYou included. Section 04.</p></div>
             <div class="line"><p class="line-text">Operators and capital partners use different words, and neither ties falls to NOI or liability.</p><p class="line-note">That link is open for SafelyYou to make. Section 05.</p></div>
-            <div class="line"><p class="line-text">Net new buyers haven't built trust with SafelyYou yet.</p><p class="line-note">The best AL accounts trusted SafelyYou from memory care first. Net new operators start from awareness. Section 05.</p></div>
-            <div class="line"><p class="line-text">Privacy promises hold when they're on by default.</p><p class="line-note">In assisted living, the resident decides whether to trust the camera. Section 06.</p></div>
+            <div class="line"><p class="line-text">SafelyYou hasn't built trust with net new buyers yet.</p><p class="line-note">The best AL accounts trusted SafelyYou from memory care first. Net new operators start from awareness. Section 05.</p></div>
+            <div class="line"><p class="line-text">Privacy promises hold when they're on by default.</p><p class="line-note">No audio, no live streaming, only fall video kept. Section 06.</p></div>
           </div>
         </div>
 
