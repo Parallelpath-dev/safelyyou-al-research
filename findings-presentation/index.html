@@ -99,37 +99,6 @@ body { padding: 12px; font-family: var(--ui); }
   }
   .fs-deck.is-live .fs-slide.is-on { display: block; }
 }
-/* The edge arrows while presenting. They show when the mouse moves and
-   fade when it rests, and take the colors of the slide in front. */
-.fs-nav { display: none; }
-@media screen { html.fs-live .fs-nav { display: block; } }
-.fs-nav-btn {
-  position: fixed;
-  top: 50%;
-  z-index: 20;
-  width: 28px;
-  height: 28px;
-  margin-top: -14px;
-  padding: 0;
-  display: grid;
-  place-items: center;
-  border: 1px solid color-mix(in srgb, var(--ink) 16%, transparent);
-  border-radius: 50%;
-  background: color-mix(in srgb, var(--card) 88%, transparent);
-  color: var(--ink);
-  cursor: pointer;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.25s ease;
-}
-.fs-nav-btn.prev { left: 12px; }
-.fs-nav-btn.next { right: 12px; }
-html.fs-nav-on .fs-nav-btn, .fs-nav-btn:focus-visible { opacity: 1; pointer-events: auto; }
-html.fs-nav-on .fs-nav-btn:disabled { opacity: 0.28; cursor: default; }
-.fs-nav-btn:not(:disabled):hover { background: var(--card); border-color: color-mix(in srgb, var(--ink) 34%, transparent); }
-.fs-nav-btn:focus-visible { outline: 2px solid var(--ink); outline-offset: 2px; }
-.fs-nav-btn svg { width: 13px; height: 13px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
-html.on-deep .fs-nav-btn { --ink: var(--paper); --card: var(--deep); }
 
 /* ── 2. Type ─────────────────────────────────────────────────────
    Serif for headings: the slide's name, the one large line, and the
@@ -597,7 +566,6 @@ html.on-deep .fs-nav-btn { --ink: var(--paper); --card: var(--deep); }
    by 9 inches, the colors kept, in the theme showing. */
 @page { size: 16in 9in; margin: 0; }
 @media print {
-  .fs-nav { display: none !important; }
   html, body { background: none; margin: 0 !important; padding: 0 !important; height: auto; }
   * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
   .fs-deck { display: block; max-width: none; margin: 0; }
@@ -659,7 +627,7 @@ html.on-deep .fs-nav-btn { --ink: var(--paper); --card: var(--deep); }
 .fs-body.at-left .fs-display { font-size: calc(44 * var(--u)); line-height: 1.18; }
 .fs-split.half.base { align-items: baseline; }
 .fs-text strong { font-weight: 600; }
-.fs-shot.fit.bare { background: none; overflow: visible; }
+.fs-shot.fit.bare { background: none; }
 .fs-shot.fit.bare img { filter: drop-shadow(0 0 calc(1 * var(--u)) rgba(43,36,30,0.9)) drop-shadow(0 calc(22 * var(--u)) calc(40 * var(--u)) rgba(43,36,30,0.22)); }
 .sy-grids { display: flex; justify-content: center; align-items: center; gap: calc(56 * var(--u)); min-height: 0; }
 .sy-grid { height: 100%; max-height: calc(800 * var(--u)); width: auto; background: #f3ece1; overflow: hidden; box-shadow: 0 0 0 calc(1 * var(--u)) rgba(43,36,30,0.12); }
@@ -2107,17 +2075,10 @@ document.addEventListener('DOMContentLoaded', function () {
 /* Runs the deck. It sits at the end of the body so the folios are in
    place before pp-theme.js looks for the theme buttons.
 
-   Next: right or down arrow, space, Page Down, a scroll on a trackpad
-   or mouse wheel, a click on the slide, or the arrow at the right edge.
-   Back: left or up arrow, Page Up, a scroll the other way, or the arrow
-   at the left edge. Home and End. F for full screen. A swipe either way
-   on a touch screen. One scroll moves one slide, however long it runs.
-   The edge arrows show when the mouse moves and fade when it rests.
+   Next: right or down arrow, space, Page Down. Back: left or up arrow,
+   Page Up. Home and End. F for full screen. A swipe on a touch screen.
    The address ends in the page number, #5 on page 5. The cover is
-   page 1 and shows no number.
-
-   A step sends an fs-step event on the deck first, with the direction
-   in detail. The LinkedIn pile cancels it to step through its posts. */
+   page 1 and shows no number. */
 (function () {
   var deck = document.querySelector('[data-fs-deck]');
   if (!deck) return;
@@ -2140,38 +2101,6 @@ document.addEventListener('DOMContentLoaded', function () {
   var mq = window.matchMedia('(min-width: 821px) and (min-height: 480px)');
   var live = false, cur = 0;
 
-  /* The edge arrows. Written once, shown only while presenting. */
-  var nav = document.createElement('div');
-  nav.className = 'fs-nav';
-  nav.innerHTML =
-    '<button type="button" class="fs-nav-btn prev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>' +
-    '<button type="button" class="fs-nav-btn next" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>';
-  document.body.appendChild(nav);
-  var prevB = nav.querySelector('.prev'), nextB = nav.querySelector('.next');
-
-  /* One step back or forward, unless the slide keeps it. */
-  function step(d) {
-    var ev;
-    try { ev = new CustomEvent('fs-step', { cancelable: true, detail: d }); }
-    catch (x) { ev = document.createEvent('CustomEvent'); ev.initCustomEvent('fs-step', false, true, d); }
-    if (deck.dispatchEvent(ev)) show(cur + d);
-  }
-
-  var navT = 0;
-  function wake(ms) {
-    if (!live) return;
-    root.classList.add('fs-nav-on');
-    clearTimeout(navT);
-    navT = setTimeout(function rest() {
-      if (nav.matches(':hover')) { navT = setTimeout(rest, 1200); return; }
-      root.classList.remove('fs-nav-on');
-    }, ms || 2200);
-  }
-  /* A mouse click leaves no focus ring behind. Tab and Enter keep it. */
-  prevB.addEventListener('click', function (e) { step(-1); wake(); if (e.detail) prevB.blur(); });
-  nextB.addEventListener('click', function (e) { step(1); wake(); if (e.detail) nextB.blur(); });
-  window.addEventListener('mousemove', function () { wake(); }, { passive: true });
-
   function fromHash() {
     var m = /^#(\d+)$/.exec(location.hash);
     if (!m) return null;
@@ -2183,8 +2112,6 @@ document.addEventListener('DOMContentLoaded', function () {
     cur = Math.max(0, Math.min(slides.length - 1, i));
     slides.forEach(function (s, k) { s.classList.toggle('is-on', k === cur); });
     root.classList.toggle('on-deep', live && slides[cur].classList.contains('fs-cover'));
-    prevB.disabled = cur === 0;
-    nextB.disabled = cur === slides.length - 1;
     if (quiet) return;
     try { history.replaceState(null, '', '#' + (cur + 1)); } catch (e) {}
   }
@@ -2194,7 +2121,6 @@ document.addEventListener('DOMContentLoaded', function () {
     deck.classList.toggle('is-live', on);
     root.classList.toggle('fs-live', on);
     show(cur, true);
-    if (on) wake(3200); else root.classList.remove('fs-nav-on');
     if (!on && cur) slides[cur].scrollIntoView();
   }
 
@@ -2215,60 +2141,19 @@ document.addEventListener('DOMContentLoaded', function () {
     }
     if (!d && to === null) return;
     e.preventDefault();
-    if (d) step(d); else show(to);
-  });
-
-  /* A scroll moves one slide. A trackpad keeps sending scroll events
-     while it coasts, each smaller than the last, so after a step the
-     deck lets the coast run out without moving again. A new swipe
-     during the coast shows as a sudden jump in speed, or a turn the
-     other way, and moves the next slide at once. A pinch to zoom comes
-     with the control key and is left alone. */
-  var wSum = 0, wLock = false, wT = 0, wLast = 0, wAt = 0, wDir = 0;
-  window.addEventListener('wheel', function (e) {
-    if (!live || e.ctrlKey) return;
-    e.preventDefault();
-    var dl = Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX;
-    if (e.deltaMode === 1) dl *= 32;
-    else if (e.deltaMode === 2) dl *= 800;
-    var a = Math.abs(dl), now = Date.now();
-    clearTimeout(wT);
-    wT = setTimeout(function () { wLock = false; wSum = 0; wLast = 0; }, 120);
-    if (wLock) {
-      var fresh = now - wAt > 180 && a > 3 && (a > wLast * 1.4 + 3 || (dl > 0 ? 1 : -1) !== wDir);
-      wLast = a;
-      if (!fresh) return;
-      wLock = false; wSum = 0;
-    }
-    wLast = a;
-    wSum += dl;
-    if (Math.abs(wSum) < 24) return;
-    wLock = true; wAt = now; wDir = wSum > 0 ? 1 : -1; wSum = 0;
-    step(wDir);
-  }, { passive: false });
-
-  /* A click on the slide moves forward. The LinkedIn pile is a button
-     of its own and keeps its click. */
-  deck.addEventListener('click', function (e) {
-    if (!live || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (e.target.closest('a, button, input, select, textarea, label, summary, video, audio, iframe, [role="button"], [data-fs-stay]')) return;
-    if (window.getSelection && String(window.getSelection())) return;
-    step(1);
+    show(d ? cur + d : to);
   });
 
   var tx = 0, ty = 0;
   window.addEventListener('touchstart', function (e) {
     if (!live || e.touches.length !== 1) return;
     tx = e.touches[0].clientX; ty = e.touches[0].clientY;
-    wake();
   }, { passive: true });
-  /* A swipe left or up moves forward, right or down moves back. */
   window.addEventListener('touchend', function (e) {
     if (!live || !e.changedTouches.length) return;
     var dx = e.changedTouches[0].clientX - tx, dy = e.changedTouches[0].clientY - ty;
-    var v = Math.abs(dx) >= Math.abs(dy) ? dx : dy;
-    if (Math.abs(v) < 50) return;
-    step(v < 0 ? 1 : -1);
+    if (Math.abs(dx) < 50 || Math.abs(dx) < Math.abs(dy)) return;
+    show(cur + (dx < 0 ? 1 : -1));
   }, { passive: true });
 
   window.addEventListener('hashchange', function () {
@@ -2288,9 +2173,9 @@ document.addEventListener('DOMContentLoaded', function () {
 
 <script>
 /* The LinkedIn posts on the digital ad slide. The deck's next and back
-   steps (keys, scroll, edge arrows, swipe) go through the posts first
-   and move to the next slide only after the last post, or back from the
-   first. A click on the post steps forward too. The side column shows the caption of the post in front. */
+   keys step through the posts first and move to the next slide only
+   after the last post, or back from the first. A click on the post steps
+   forward too. The side column shows the caption of the post in front. */
 (function () {
   var boxes = [];
   document.querySelectorAll('[data-sy-ads]').forEach(function (box) {
@@ -2320,15 +2205,20 @@ document.addEventListener('DOMContentLoaded', function () {
     draw();
     boxes.push({ slide: box.closest('.fs-slide'), go: go });
   });
-  /* The deck asks before each step. */
-  var deck = document.querySelector('[data-fs-deck]');
-  if (deck) deck.addEventListener('fs-step', function (e) {
+  /* Runs before the deck's own key handler. */
+  window.addEventListener('keydown', function (e) {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (!document.documentElement.classList.contains('fs-live')) return;
+    var k = e.key, d = 0;
+    if (k === 'ArrowRight' || k === 'ArrowDown' || k === 'PageDown' || k === ' ') d = 1;
+    else if (k === 'ArrowLeft' || k === 'ArrowUp' || k === 'PageUp') d = -1;
+    if (!d) return;
     for (var i = 0; i < boxes.length; i++) {
       if (!boxes[i].slide.classList.contains('is-on')) continue;
-      if (boxes[i].go(e.detail)) e.preventDefault();
+      if (boxes[i].go(d)) { e.preventDefault(); e.stopImmediatePropagation(); }
       return;
     }
-  });
+  }, true);
 })();
 </script>
 
